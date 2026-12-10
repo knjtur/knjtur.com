@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Formulário DS-160 Online — KNJ TUR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#ffffff; --surface2:#fdfaf3; --ink:#16130e; --muted:#6b655a; --line:#e3ddd0;
+  --orange:#f88800; --orange-dark:#c96e00; --orange-soft:#fff1de; --black:#111111; --ok:#1a7a3a; --ok-bg:#e6f4ea;
+  --err:#b42318; --err-bg:#fef0ef; --warn-bg:#fff7e6;
+  --radius:16px; --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141210; --surface:#1e1b17; --surface2:#24201a; --ink:#f2ede3; --muted:#a89f8f; --line:#3a352c; --orange-soft:#3a2a12; --ok-bg:#17351f; --err-bg:#3d1a16; --warn-bg:#332a12; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Philosopher",serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.brand{font-family:"Philosopher",serif}
+button,input,select,textarea,label,span,p,div,footer{font-family:"Philosopher",serif}
+a{color:var(--orange-dark)}
+.topbar{background:var(--black);color:#fff;padding:18px 20px 16px}
+.topbar-inner{max-width:980px;margin:0 auto}
+.brand{font-size:28px;letter-spacing:.02em;line-height:1}
+.brand b{color:var(--orange);font-weight:700}
+.topbar p{margin:6px 0 0;color:#cfc9bd;font-size:14px;line-height:1.45;max-width:640px}
+.topbar .tag{display:inline-block;margin-top:10px;background:var(--orange);color:#111;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+.notice{background:var(--warn-bg);border:1px solid #ecd9a8;border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.55;margin-bottom:18px}
+.notice strong{color:var(--ink)}
+.progress-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px;position:sticky;top:10px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.progress-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.progress-top strong{font-size:15px}
+.progress-top span{font-size:13px;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;background:var(--orange);transition:width .3s}
+.doc-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.chip.ok{background:var(--ok-bg);border-color:#9fd3ab;color:var(--ok)}
+.chip.miss{background:var(--err-bg);border-color:#f0b3ad;color:var(--err)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:16px}
+section.card>h2{margin:0 0 4px;font-size:22px;line-height:1.15}
+section.card>p.desc{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.5}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--black);color:#fff;align-items:center;justify-content:center;font-family:"Philosopher",serif;font-size:14px;font-weight:700;vertical-align:2px;margin-right:8px}
+@media(prefers-color-scheme:dark){.num{background:var(--orange);color:#111}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px;line-height:1.3}
+.field label .req{color:var(--orange-dark)}
+.field .hint{font-weight:400;color:var(--muted);font-size:12.5px;display:block;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+  width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(248,136,0,.35);border-color:var(--orange)}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--err);background:var(--err-bg)}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-pill{position:relative}
+.radio-pill input{position:absolute;opacity:0;inset:0}
+.radio-pill span{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;cursor:pointer;background:var(--surface)}
+.radio-pill input:checked+span{background:var(--black);color:#fff;border-color:var(--black)}
+.radio-pill input:focus-visible+span{outline:3px solid rgba(248,136,0,.5)}
+@media(prefers-color-scheme:dark){.radio-pill input:checked+span{background:var(--orange);color:#111;border-color:var(--orange)}}
+.cond{display:none;margin-top:12px}
+.cond.show{display:block}
+.subbox{border:1px dashed var(--line);border-radius:12px;padding:14px;background:var(--surface2);margin-top:14px}
+.subbox h3{margin:0 0 12px;font-size:17px}
+.upload{border:2px dashed #cfc6b4;border-radius:14px;padding:16px;background:var(--surface2)}
+.upload.required-missing{border-color:var(--err);background:var(--err-bg)}
+.upload.done{border-color:var(--ok);border-style:solid;background:var(--ok-bg)}
+.upload h3{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.badge{font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--black);color:#fff;white-space:nowrap}
+.badge.req{background:var(--err);color:#fff}
+.badge.okb{background:var(--ok);color:#fff}
+.badge.cond{background:#6b655a;color:#fff}
+.upload p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.upload-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 18px;background:var(--orange);color:#111;font-weight:700;border:none;border-radius:10px;cursor:pointer;font-size:15px;width:100%}
+.upload-btn:active{transform:scale(.99)}
+.preview{display:none;margin-top:12px;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.preview.show{display:flex}
+.preview img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.preview .meta{flex:1;min-width:0}
+.preview .meta strong{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preview .meta span{font-size:12.5px;color:var(--muted)}
+.remove-btn{min-height:44px;min-width:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--err);font-weight:700;cursor:pointer}
+.docs-grid{display:grid;gap:14px}
+#upload-passaporteValido{border-width:2.5px;border-color:var(--orange)}
+#upload-passaporteValido.required-missing{border-color:var(--err);box-shadow:0 0 0 3px rgba(180,35,24,.12)}
+.alert{display:none;border-radius:12px;padding:16px;margin-bottom:16px;line-height:1.55;font-size:14.5px}
+.alert.show{display:block}
+.alert.err{background:var(--err-bg);border:1px solid #f0b3ad;color:var(--ink)}
+.alert.ok{background:var(--ok-bg);border:1px solid #9fd3ab}
+.alert ul{margin:8px 0 0;padding-left:20px}
+.alert li{margin:3px 0}
+.finish{background:var(--black);color:#fff;border-radius:var(--radius);padding:22px 18px;margin-bottom:16px}
+.finish h2{margin:0 0 6px;font-size:24px;color:#fff}
+.finish p{margin:0 0 16px;color:#cfc9bd;line-height:1.55;font-size:14.5px}
+.btn-generate{width:100%;min-height:56px;border:none;border-radius:12px;background:var(--orange);color:#111;font-weight:800;font-size:17px;cursor:pointer;padding:14px}
+.btn-generate:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{width:100%;min-height:48px;margin-top:10px;border-radius:12px;background:transparent;color:#fff;border:1.5px solid #4a453c;font-weight:700;cursor:pointer;padding:12px}
+.small{font-size:12.5px;color:var(--muted);line-height:1.5}
+footer{max-width:980px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
+footer strong{color:var(--ink)}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}.topbar{padding:16px}.brand{font-size:25px}section.card{padding:18px 14px}.progress-card{top:6px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">KNJ <b>TUR</b> <span style="font-size:15px;color:#fff;font-family:'Philosopher',serif;font-weight:700;letter-spacing:.04em">— Agência de Turismo</span></div>
+    <p>Formulário para o visto americano (DS-160). Preencha todos os campos, anexe as fotos dos documentos pedidos e, no final, gere o PDF para enviar à KNJ TUR.</p>
+    <span class="tag">Preenchimento obrigatório — não envie com dados faltantes</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice"><strong>Antes de começar:</strong> tenha em mãos o passaporte válido, RG ou CNH e, se tiver, o passaporte vencido e o visto anterior. <strong>A foto do passaporte válido (atual) é obrigatória sem exceção — sem ela, o formulário não finaliza e o PDF não é gerado.</strong> O botão de gerar o PDF só é liberado quando <strong>todos os campos obrigatórios</strong> estiverem preenchidos e <strong>todos os documentos exigidos</strong> estiverem anexados — incluindo a certidão de divórcio, se o seu estado civil for divorciado(a), e a foto do visto anterior, se você já teve visto.</div>
+
+  <div class="progress-card" aria-live="polite">
+    <div class="progress-top"><strong id="progressTitle">Progresso do formulário</strong><span id="progressText">0% concluído</span></div>
+    <div class="bar"><i id="progressBar"></i></div>
+    <div class="doc-mini" id="docChips"></div>
+  </div>
+
+  <div class="alert err" id="errorBox" role="alert"></div>
+  <div class="alert ok" id="successBox" role="status"></div>
+
+  <form id="dsForm" novalidate>
+
+  <!-- 1 TIPO -->
+  <section class="card" id="sec-tipo">
+    <h2><span class="num">1</span>Tipo de solicitação</h2>
+    <p class="desc">Marque o que se aplica ao seu caso.</p>
+    <div class="grid">
+      <div class="field full"><label>Tipo de visto <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="tipoSolicitacao" value="Primeiro visto" required><span>Primeiro visto</span></label>
+          <label class="radio-pill"><input type="radio" name="tipoSolicitacao" value="Renovação"><span>Renovação</span></label>
+        </div>
+      </div>
+      <div class="field full"><label>Em qual posto de atendimento você vai tirar o visto? <span class="req">*</span><span class="hint">Cidade onde você fará o atendimento (CASV / Consulado) para o visto americano.</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="postoAtendimento" value="São Paulo" required><span>São Paulo</span></label>
+          <label class="radio-pill"><input type="radio" name="postoAtendimento" value="Rio de Janeiro"><span>Rio de Janeiro</span></label>
+          <label class="radio-pill"><input type="radio" name="postoAtendimento" value="Porto Alegre"><span>Porto Alegre</span></label>
+          <label class="radio-pill"><input type="radio" name="postoAtendimento" value="Recife"><span>Recife</span></label>
+        </div>
+      </div>
+      <div class="field"><label>Já teve visto negado ou foi deportado(a)? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="vistoNegado" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="vistoNegado" value="Sim"><span>Sim</span></label>
+        </div>
+      </div>
+      <div class="field"><label>Já teve passaporte roubado? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="passaporteRoubado" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="passaporteRoubado" value="Sim"><span>Sim</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 DADOS PESSOAIS -->
+  <section class="card">
+    <h2><span class="num">2</span>Dados pessoais</h2>
+    <p class="desc">Exatamente como está no passaporte.</p>
+    <div class="grid">
+      <div class="field full"><label for="nomeCompleto">Nome completo <span class="req">*</span></label><input id="nomeCompleto" name="nomeCompleto" type="text" required autocomplete="name" placeholder="Nome completo"></div>
+      <div class="field full"><label>Já teve outro nome? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="outroNomeSN" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="outroNomeSN" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condOutroNome"><div class="field" style="margin-top:10px"><label for="nomeAnterior">Nome anterior</label><input id="nomeAnterior" name="nomeAnterior" type="text" placeholder="Nome anterior completo"></div></div>
+      </div>
+      <div class="field"><label for="dataNascimento">Data de nascimento <span class="req">*</span></label><input id="dataNascimento" name="dataNascimento" type="date" required></div>
+      <div class="field"><label for="cpf">CPF <span class="req">*</span></label><input id="cpf" name="cpf" type="text" inputmode="numeric" required placeholder="000.000.000-00"></div>
+      <div class="field"><label for="rg">RG <span class="req">*</span></label><input id="rg" name="rg" type="text" required placeholder="RG"></div>
+      <div class="field"><label for="estadoCivil">Estado civil <span class="req">*</span></label>
+        <select id="estadoCivil" name="estadoCivil" required>
+          <option value="">Selecione…</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option><option>Separado(a)</option>
+        </select>
+        <span class="hint">Se marcar Divorciado(a), a certidão de divórcio vira documento obrigatório na etapa de anexos.</span>
+      </div>
+      <div class="field"><label for="cidadeNascimento">Cidade de nascimento <span class="req">*</span></label><input id="cidadeNascimento" name="cidadeNascimento" type="text" required></div>
+      <div class="field"><label for="estadoNascimento">Estado de nascimento <span class="req">*</span></label><input id="estadoNascimento" name="estadoNascimento" type="text" required placeholder="Ex.: SP"></div>
+      <div class="field"><label for="nacionalidade">Nacionalidade <span class="req">*</span></label><input id="nacionalidade" name="nacionalidade" type="text" required value="Brasileira"></div>
+      <div class="field"><label>Tem outra nacionalidade? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="outraNacSN" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="outraNacSN" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condOutraNac"><div class="field" style="margin-top:10px"><label for="outraNacionalidade">Qual país?</label><input id="outraNacionalidade" name="outraNacionalidade" type="text"></div></div>
+      </div>
+      <div class="field"><label>Prestou serviço militar? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="servicoMilitar" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="servicoMilitar" value="Sim"><span>Sim</span></label>
+        </div>
+      </div>
+      <div class="field"><label for="redesSociais">Redes sociais <span class="hint">Instagram, Facebook etc. — usuário de cada uma</span></label><input id="redesSociais" name="redesSociais" type="text" placeholder="Ex.: Instagram @seuusuario"></div>
+    </div>
+  </section>
+
+  <!-- 3 ENDEREÇO -->
+  <section class="card">
+    <h2><span class="num">3</span>Endereço e contatos</h2>
+    <div class="grid">
+      <div class="field full"><label for="enderecoRua">Rua e número <span class="req">*</span></label><input id="enderecoRua" name="enderecoRua" type="text" required autocomplete="street-address"></div>
+      <div class="field"><label for="enderecoBairro">Bairro <span class="req">*</span></label><input id="enderecoBairro" name="enderecoBairro" type="text" required></div>
+      <div class="field"><label for="enderecoCep">CEP <span class="req">*</span></label><input id="enderecoCep" name="enderecoCep" type="text" inputmode="numeric" required placeholder="00000-000"></div>
+      <div class="field"><label for="enderecoCidade">Cidade <span class="req">*</span></label><input id="enderecoCidade" name="enderecoCidade" type="text" required></div>
+      <div class="field"><label for="enderecoEstado">Estado <span class="req">*</span></label><input id="enderecoEstado" name="enderecoEstado" type="text" required placeholder="Ex.: SP"></div>
+      <div class="field"><label for="telefone">Telefone / WhatsApp <span class="req">*</span></label><input id="telefone" name="telefone" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000"></div>
+      <div class="field"><label for="email">E-mail <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
+    </div>
+  </section>
+
+  <!-- 4 FAMILIARES -->
+  <section class="card">
+    <h2><span class="num">4</span>Dados familiares</h2>
+    <p class="desc">Cônjuge (se houver), pai e mãe.</p>
+    <div class="grid">
+      <div class="field full"><label for="conjugeNome">Nome completo do cônjuge</label><input id="conjugeNome" name="conjugeNome" type="text" placeholder="Deixe em branco se não tiver cônjuge"></div>
+      <div class="field"><label for="conjugeNasc">Data de nascimento do cônjuge</label><input id="conjugeNasc" name="conjugeNasc" type="date"></div>
+      <div class="field"><label for="conjugeCidade">Cidade / estado de nascimento do cônjuge</label><input id="conjugeCidade" name="conjugeCidade" type="text"></div>
+      <div class="field"><label for="paiNome">Nome completo do pai <span class="req">*</span></label><input id="paiNome" name="paiNome" type="text" required></div>
+      <div class="field"><label for="paiNasc">Data de nascimento do pai</label><input id="paiNasc" name="paiNasc" type="date"></div>
+      <div class="field"><label for="maeNome">Nome completo da mãe <span class="req">*</span></label><input id="maeNome" name="maeNome" type="text" required></div>
+      <div class="field"><label for="maeNasc">Data de nascimento da mãe</label><input id="maeNasc" name="maeNasc" type="date"></div>
+    </div>
+  </section>
+
+  <!-- 5 VIAGEM -->
+  <section class="card">
+    <h2><span class="num">5</span>Dados da viagem</h2>
+    <div class="grid">
+      <div class="field"><label for="dataViagem">Data pretendida da viagem <span class="req">*</span></label><input id="dataViagem" name="dataViagem" type="date" required></div>
+      <div class="field"><label for="diasPermanencia">Dias de permanência <span class="req">*</span></label><input id="diasPermanencia" name="diasPermanencia" type="number" min="1" required placeholder="Ex.: 10"></div>
+      <div class="field"><label for="motivoViagem">Motivo da viagem <span class="req">*</span></label><input id="motivoViagem" name="motivoViagem" type="text" required placeholder="Ex.: Turismo"></div>
+      <div class="field"><label for="cidadePretendida">Cidade pretendida nos EUA <span class="req">*</span></label><input id="cidadePretendida" name="cidadePretendida" type="text" required placeholder="Ex.: Orlando, FL"></div>
+      <div class="field full"><label for="acomp1">Acompanhante 1 — nome e parentesco</label><input id="acomp1" name="acomp1" type="text" placeholder="Nome completo — parentesco"></div>
+      <div class="field"><label for="acomp2">Acompanhante 2 — nome e parentesco</label><input id="acomp2" name="acomp2" type="text"></div>
+      <div class="field"><label for="acomp3">Acompanhante 3 — nome e parentesco</label><input id="acomp3" name="acomp3" type="text"></div>
+      <div class="field full"><label>Quem paga a viagem? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="quemPaga" value="Eu mesmo" required><span>Eu mesmo</span></label>
+          <label class="radio-pill"><input type="radio" name="quemPaga" value="Outro"><span>Outro</span></label>
+        </div>
+        <div class="cond" id="condPagante">
+          <div class="grid" style="margin-top:10px">
+            <div class="field full"><label for="paganteNome">Nome completo de quem paga</label><input id="paganteNome" name="paganteNome" type="text"></div>
+            <div class="field"><label for="paganteEmail">E-mail de quem paga</label><input id="paganteEmail" name="paganteEmail" type="email"></div>
+            <div class="field"><label for="paganteTel">Telefone de quem paga</label><input id="paganteTel" name="paganteTel" type="tel"></div>
+            <div class="field"><label for="paganteParentesco">Grau de parentesco</label><input id="paganteParentesco" name="paganteParentesco" type="text"></div>
+          </div>
+        </div>
+      </div>
+      <div class="field full"><label>Conhece alguém nos EUA? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="conheceEUA" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="conheceEUA" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condConhece"><div class="grid" style="margin-top:10px">
+          <div class="field"><label for="conheceNome">Nome da pessoa nos EUA</label><input id="conheceNome" name="conheceNome" type="text"></div>
+          <div class="field"><label for="conheceSituacao">Situação dela nos EUA</label><select id="conheceSituacao" name="conheceSituacao"><option value="">Selecione…</option><option>Legal</option><option>Ilegal</option><option>Não sei</option></select></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 EMPREGO ATUAL -->
+  <section class="card">
+    <h2><span class="num">6</span>Emprego atual</h2>
+    <p class="desc">Se estiver aposentado(a), desempregado(a) ou for estudante, escreva isso no campo “Empresa” e detalhe nas funções.</p>
+    <div class="grid">
+      <div class="field full"><label for="empNome">Nome da empresa <span class="req">*</span></label><input id="empNome" name="empNome" type="text" required></div>
+      <div class="field full"><label for="empEndereco">Endereço da empresa <span class="req">*</span></label><input id="empEndereco" name="empEndereco" type="text" required></div>
+      <div class="field"><label for="empBairro">Bairro</label><input id="empBairro" name="empBairro" type="text"></div>
+      <div class="field"><label for="empCep">CEP</label><input id="empCep" name="empCep" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="empCidade">Cidade / Estado</label><input id="empCidade" name="empCidade" type="text"></div>
+      <div class="field"><label for="empTelefone">Telefone da empresa</label><input id="empTelefone" name="empTelefone" type="tel"></div>
+      <div class="field"><label for="empCargo">Cargo <span class="req">*</span></label><input id="empCargo" name="empCargo" type="text" required></div>
+      <div class="field"><label for="empRenda">Renda mensal (R$) <span class="req">*</span></label><input id="empRenda" name="empRenda" type="text" inputmode="decimal" required placeholder="Ex.: 5.000,00"></div>
+      <div class="field"><label for="empEntrada">Data de entrada</label><input id="empEntrada" name="empEntrada" type="date"></div>
+      <div class="field full"><label for="empFuncoes">Descreva suas funções <span class="req">*</span></label><textarea id="empFuncoes" name="empFuncoes" required placeholder="O que você faz no dia a dia nesse trabalho"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 7 EMPREGO ANTERIOR -->
+  <section class="card">
+    <h2><span class="num">7</span>Emprego anterior <span style="font-size:14px;color:var(--muted);font-family:'Philosopher',serif">— últimos 5 anos, se houver</span></h2>
+    <div class="grid">
+      <div class="field full"><label for="antEmpresa">Empresa</label><input id="antEmpresa" name="antEmpresa" type="text"></div>
+      <div class="field full"><label for="antEndereco">Endereço</label><input id="antEndereco" name="antEndereco" type="text"></div>
+      <div class="field"><label for="antBairro">Bairro</label><input id="antBairro" name="antBairro" type="text"></div>
+      <div class="field"><label for="antCep">CEP</label><input id="antCep" name="antCep" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="antCidade">Cidade</label><input id="antCidade" name="antCidade" type="text"></div>
+      <div class="field"><label for="antEstado">Estado</label><input id="antEstado" name="antEstado" type="text"></div>
+      <div class="field"><label for="antTelefone">Telefone</label><input id="antTelefone" name="antTelefone" type="tel"></div>
+      <div class="field"><label for="antCargo">Cargo</label><input id="antCargo" name="antCargo" type="text"></div>
+      <div class="field"><label for="antRenda">Renda mensal (R$)</label><input id="antRenda" name="antRenda" type="text" inputmode="decimal"></div>
+      <div class="field"><label for="antEntrada">Entrada</label><input id="antEntrada" name="antEntrada" type="date"></div>
+      <div class="field"><label for="antSaida">Saída</label><input id="antSaida" name="antSaida" type="date"></div>
+      <div class="field full"><label for="antFuncoes">Funções</label><textarea id="antFuncoes" name="antFuncoes" style="min-height:72px"></textarea></div>
+    </div>
+  </section>
+
+  <!-- 8 ESCOLARIDADE -->
+  <section class="card">
+    <h2><span class="num">8</span>Escolaridade</h2>
+    <p class="desc">Ensino médio ou superior — a instituição mais recente.</p>
+    <div class="grid">
+      <div class="field full"><label for="escolaNome">Nome da instituição <span class="req">*</span></label><input id="escolaNome" name="escolaNome" type="text" required></div>
+      <div class="field full"><label for="escolaEndereco">Endereço</label><input id="escolaEndereco" name="escolaEndereco" type="text"></div>
+      <div class="field"><label for="escolaBairro">Bairro</label><input id="escolaBairro" name="escolaBairro" type="text"></div>
+      <div class="field"><label for="escolaCep">CEP</label><input id="escolaCep" name="escolaCep" type="text" inputmode="numeric"></div>
+      <div class="field"><label for="escolaCidade">Cidade</label><input id="escolaCidade" name="escolaCidade" type="text"></div>
+      <div class="field"><label for="escolaEstado">Estado</label><input id="escolaEstado" name="escolaEstado" type="text"></div>
+      <div class="field"><label for="escolaTelefone">Telefone</label><input id="escolaTelefone" name="escolaTelefone" type="tel"></div>
+      <div class="field"><label for="escolaCurso">Curso <span class="req">*</span></label><input id="escolaCurso" name="escolaCurso" type="text" required placeholder="Ex.: Ensino Médio, Administração…"></div>
+      <div class="field full"><label for="escolaPeriodo">Período (início e término) <span class="req">*</span></label><input id="escolaPeriodo" name="escolaPeriodo" type="text" required placeholder="Ex.: 01/2015 a 12/2017 ou em andamento"></div>
+    </div>
+  </section>
+
+  <!-- 9 HISTÓRICO -->
+  <section class="card">
+    <h2><span class="num">9</span>Viagens, idiomas e visto anterior</h2>
+    <div class="grid">
+      <div class="field full"><label>Viajou para outro país nos últimos 5 anos? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="viajouFora" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="viajouFora" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condViajou"><div class="field" style="margin-top:10px"><label for="quaisPaises">Quais países?</label><input id="quaisPaises" name="quaisPaises" type="text" placeholder="Ex.: Argentina, França, Japão"></div></div>
+      </div>
+      <div class="field full"><label>Já foi para os Estados Unidos? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="jaFoiEUA" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="jaFoiEUA" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condEUA">
+          <div class="subbox"><h3>Últimas 3 viagens aos EUA</h3>
+            <div class="grid3">
+              <div class="field"><label for="eua1Data">Viagem 1 — Data</label><input id="eua1Data" type="date"></div>
+              <div class="field"><label for="eua1Cidade">Cidade</label><input id="eua1Cidade" type="text"></div>
+              <div class="field"><label for="eua1Periodo">Período</label><input id="eua1Periodo" type="text" placeholder="Ex.: 10 dias"></div>
+              <div class="field"><label for="eua2Data">Viagem 2 — Data</label><input id="eua2Data" type="date"></div>
+              <div class="field"><label for="eua2Cidade">Cidade</label><input id="eua2Cidade" type="text"></div>
+              <div class="field"><label for="eua2Periodo">Período</label><input id="eua2Periodo" type="text"></div>
+              <div class="field"><label for="eua3Data">Viagem 3 — Data</label><input id="eua3Data" type="date"></div>
+              <div class="field"><label for="eua3Cidade">Cidade</label><input id="eua3Cidade" type="text"></div>
+              <div class="field"><label for="eua3Periodo">Período</label><input id="eua3Periodo" type="text"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field full"><label>Fala outro idioma? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="outroIdiomaSN" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="outroIdiomaSN" value="Sim"><span>Sim</span></label>
+        </div>
+        <div class="cond" id="condIdioma"><div class="field" style="margin-top:10px"><label for="qualIdioma">Qual idioma?</label><input id="qualIdioma" name="qualIdioma" type="text" placeholder="Ex.: Inglês, Espanhol"></div></div>
+      </div>
+      <div class="field full"><label>Já teve visto americano? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="teveVisto" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="teveVisto" value="Sim"><span>Sim</span></label>
+        </div>
+        <p class="hint" style="color:var(--muted);font-size:13px;margin:8px 0 0">Se marcar <strong>Sim</strong>, a foto do visto anterior vira obrigatória na etapa de documentos — sem ela, o PDF não é gerado.</p>
+        <div class="cond" id="condVisto">
+          <div class="grid" style="margin-top:10px">
+            <div class="field"><label for="vistoNumero">Número do visto</label><input id="vistoNumero" name="vistoNumero" type="text"></div>
+            <div class="field"><label for="vistoEmissao">Data de emissão</label><input id="vistoEmissao" name="vistoEmissao" type="date"></div>
+            <div class="field"><label for="vistoVencimento">Data de vencimento</label><input id="vistoVencimento" name="vistoVencimento" type="date"></div>
+          </div>
+        </div>
+      </div>
+      <div class="field full"><label>Possui passaporte vencido (anterior)? <span class="req">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="temPassVencido" value="Não" required><span>Não</span></label>
+          <label class="radio-pill"><input type="radio" name="temPassVencido" value="Sim"><span>Sim</span></label>
+        </div>
+        <p class="hint" style="color:var(--muted);font-size:13px;margin:8px 0 0">Se marcar <strong>Sim</strong>, a foto do passaporte vencido vira obrigatória.</p>
+      </div>
+      <div class="field full"><label for="infoExtras">Informações extras</label><textarea id="infoExtras" name="infoExtras" placeholder="Alguma informação importante que queira acrescentar?"></textarea></div>
+      <div class="field full"><label for="assinatura">Nome completo para assinatura <span class="req">*</span></label><input id="assinatura" name="assinatura" type="text" required placeholder="Digite seu nome completo como assinatura"></div>
+    </div>
+  </section>
+
+  <!-- 10 DOCUMENTOS -->
+  <section class="card" id="sec-docs">
+    <h2><span class="num">10</span>Documentos — fotos obrigatórias</h2>
+    <p class="desc">Tire fotos legíveis, sem cortes e sem reflexo. Formatos aceitos: JPG, PNG ou foto da câmera do celular. <strong>A foto do passaporte válido é obrigatória para todos, sem exceção.</strong> <strong>Sem todos os documentos exigidos — a começar pelo passaporte válido — o formulário não finaliza e o PDF não é gerado.</strong></p>
+    <div class="docs-grid" id="docsGrid"></div>
+  </section>
+
+  </form>
+
+  <div class="finish">
+    <h2>Gerar o PDF do formulário</h2>
+    <p id="finishHint">Preencha tudo e anexe os documentos para liberar o botão. O PDF gerado traz todas as respostas e, nas páginas finais, as fotos dos documentos anexados — é esse arquivo que você envia para a KNJ TUR.</p>
+    <button class="btn-generate" id="btnGenerate" type="button">Gerar PDF do DS-160</button>
+    <button class="btn-secondary" id="btnCheck" type="button">Ver o que ainda falta</button>
+    <p class="small" style="color:#a89f8f;margin-top:12px">Seus dados ficam só neste aparelho enquanto você preenche — nada é enviado automaticamente. Depois de gerar, envie o PDF para a KNJ TUR pelo WhatsApp (11) 99408-5822 ou e-mail kenji@knjtur.com.</p>
+  </div>
+
+</div>
+<footer><strong style="font-family:'Philosopher',serif">KNJ TUR — Agência de Turismo</strong><br>WhatsApp (11) 99408-5822 • kenji@knjtur.com • www.knjtur.com<br>Indaiatuba e Sorocaba / SP</footer>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById('dsForm');
+
+  // ---------- Document definitions ----------
+  // Each doc: id, title, desc, requiredWhen(): 'always' | 'conditional' | false-ish
+  var DOCS = [
+    { id:'passaporteValido', title:'Passaporte válido (atual)', desc:'OBRIGATÓRIO SEM EXCEÇÃO: foto da página com seus dados e foto do passaporte atual, bem legível. Sem esta foto, o formulário NÃO finaliza e o PDF NÃO é gerado — para ninguém.', badge:'Obrigatório sem exceção',
+      isRequired:function(){ return true; }, alwaysRequired:true },
+    { id:'passaporteVencido', title:'Passaporte vencido', desc:'Foto da página de dados do passaporte anterior/vencido. Envie também os carimbos, se tiver.', badge:'Se tiver passaporte vencido',
+      isRequired:function(){ return radioVal('temPassVencido')==='Sim'; },
+      showWhen:function(){ return radioVal('temPassVencido')==='Sim'; } },
+    { id:'rgCnh', title:'RG ou CNH', desc:'Foto do RG ou da CNH (frente e verso, se for RG — pode juntar numa foto só ou anexar a mais nítida).', badge:'Obrigatório',
+      isRequired:function(){ return true; } },
+    { id:'divorcio', title:'Certidão de divórcio', desc:'Foto da certidão de casamento com averbação do divórcio. Obrigatória para quem é divorciado(a).', badge:'Se for divorciado(a)',
+      isRequired:function(){ return document.getElementById('estadoCivil').value==='Divorciado(a)'; },
+      showWhen:function(){ return document.getElementById('estadoCivil').value==='Divorciado(a)'; } },
+    { id:'vistoAnterior', title:'Visto americano anterior', desc:'Foto do visto anterior no passaporte — e dos carimbos de entrada/saída, se tiver. Obrigatória para quem já teve visto.', badge:'Se já teve visto',
+      isRequired:function(){ return radioVal('teveVisto')==='Sim'; },
+      showWhen:function(){ return radioVal('teveVisto')==='Sim'; } }
+  ];
+  var files = {}; // id -> {dataUrl, name, type}
+
+  function radioVal(name){
+    var el = form.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : '';
+  }
+
+  // ---------- Build upload cards ----------
+  var grid = document.getElementById('docsGrid');
+  DOCS.forEach(function(doc){
+    var wrap = document.createElement('div');
+    wrap.className='upload'; wrap.id='upload-'+doc.id;
+    wrap.innerHTML =
+      '<h3>'+escapeHtml(doc.title)+' <span class="badge" data-badge></span></h3>'+
+      '<p>'+escapeHtml(doc.desc)+'</p>'+
+      '<label class="upload-btn" for="file-'+doc.id+'">📷 &nbsp;Anexar foto do documento</label>'+
+      '<input type="file" id="file-'+doc.id+'" accept="image/*,.pdf" style="display:none">'+
+      '<div class="preview" data-preview><img alt="Prévia do documento anexado"><div class="meta"><strong data-fname></strong><span data-finfo></span></div><button type="button" class="remove-btn" data-remove>Remover</button></div>';
+    grid.appendChild(wrap);
+    var input = wrap.querySelector('input[type=file]');
+    input.addEventListener('change', function(){
+      var f = input.files && input.files[0];
+      if(!f) return;
+      if(f.type==='application/pdf'){
+        files[doc.id]={dataUrl:null,name:f.name,type:'pdf',file:f};
+        // read pdf as dataurl too for embedding note (we just list it in PDF)
+        var r=new FileReader(); r.onload=function(){ files[doc.id].dataUrl=r.result; refresh(); }; r.readAsDataURL(f);
+      } else if(f.type.indexOf('image/')===0){
+        var reader=new FileReader();
+        reader.onload=function(){ files[doc.id]={dataUrl:reader.result,name:f.name,type:'image'}; refresh(); };
+        reader.readAsDataURL(f);
+      } else {
+        alertBox('Formato não aceito em "'+doc.title+'". Envie uma foto (JPG/PNG) do documento.');
+        input.value='';
+      }
+      refresh();
+    });
+    wrap.querySelector('[data-remove]').addEventListener('click', function(){
+      delete files[doc.id]; input.value=''; refresh();
+    });
+  });
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  // ---------- Conditional fields ----------
+  function bindCond(radioName, condId, showVal){
+    var els = form.querySelectorAll('input[name="'+radioName+'"]');
+    function upd(){
+      var c=document.getElementById(condId);
+      if(c) c.classList.toggle('show', radioVal(radioName)===showVal);
+      if(window.__dsReady) refresh();
+    }
+    els.forEach(function(e){ e.addEventListener('change', upd); });
+    upd();
+  }
+  bindCond('outroNomeSN','condOutroNome','Sim');
+  bindCond('outraNacSN','condOutraNac','Sim');
+  bindCond('quemPaga','condPagante','Outro');
+  bindCond('conheceEUA','condConhece','Sim');
+  bindCond('viajouFora','condViajou','Sim');
+  bindCond('jaFoiEUA','condEUA','Sim');
+  bindCond('outroIdiomaSN','condIdioma','Sim');
+  bindCond('teveVisto','condVisto','Sim');
+  document.getElementById('estadoCivil').addEventListener('change', refresh);
+  form.querySelectorAll('input[name="temPassVencido"]').forEach(function(e){ e.addEventListener('change', refresh); });
+  form.querySelectorAll('input[name="teveVisto"]').forEach(function(e){ e.addEventListener('change', refresh); });
+
+  // ---------- Validation ----------
+  function requiredFields(){
+    // [element or radio name, label]
+    var list=[];
+    function addText(id,label){ var el=document.getElementById(id); if(el) list.push({kind:'text',el:el,label:label}); }
+    function addRadio(name,label){ list.push({kind:'radio',name:name,label:label}); }
+    addRadio('tipoSolicitacao','Tipo de solicitação');
+    addRadio('postoAtendimento','Posto de atendimento do visto');
+    addRadio('vistoNegado','Visto negado / deportado');
+    addRadio('passaporteRoubado','Passaporte roubado');
+    addText('nomeCompleto','Nome completo');
+    addRadio('outroNomeSN','Já teve outro nome');
+    if(radioVal('outroNomeSN')==='Sim') addText('nomeAnterior','Nome anterior');
+    addText('dataNascimento','Data de nascimento');
+    addText('cpf','CPF'); addText('rg','RG'); addText('estadoCivil','Estado civil');
+    addText('cidadeNascimento','Cidade de nascimento'); addText('estadoNascimento','Estado de nascimento');
+    addText('nacionalidade','Nacionalidade');
+    addRadio('outraNacSN','Outra nacionalidade');
+    if(radioVal('outraNacSN')==='Sim') addText('outraNacionalidade','Qual a outra nacionalidade');
+    addRadio('servicoMilitar','Serviço militar');
+    addText('enderecoRua','Rua e número'); addText('enderecoBairro','Bairro'); addText('enderecoCep','CEP');
+    addText('enderecoCidade','Cidade'); addText('enderecoEstado','Estado do endereço');
+    addText('telefone','Telefone'); addText('email','E-mail');
+    addText('paiNome','Nome do pai'); addText('maeNome','Nome da mãe');
+    addText('dataViagem','Data da viagem'); addText('diasPermanencia','Dias de permanência');
+    addText('motivoViagem','Motivo da viagem'); addText('cidadePretendida','Cidade pretendida');
+    addRadio('quemPaga','Quem paga a viagem');
+    if(radioVal('quemPaga')==='Outro'){ addText('paganteNome','Nome de quem paga'); }
+    addRadio('conheceEUA','Conhece alguém nos EUA');
+    addText('empNome','Empresa atual'); addText('empEndereco','Endereço da empresa');
+    addText('empCargo','Cargo'); addText('empRenda','Renda mensal'); addText('empFuncoes','Funções no emprego atual');
+    addText('escolaNome','Instituição de ensino'); addText('escolaCurso','Curso'); addText('escolaPeriodo','Período escolar');
+    addRadio('viajouFora','Viajou para outro país (5 anos)');
+    if(radioVal('viajouFora')==='Sim') addText('quaisPaises','Quais países visitou');
+    addRadio('jaFoiEUA','Já foi para os EUA');
+    addRadio('outroIdiomaSN','Fala outro idioma');
+    if(radioVal('outroIdiomaSN')==='Sim') addText('qualIdioma','Qual idioma');
+    addRadio('teveVisto','Já teve visto');
+    addRadio('temPassVencido','Possui passaporte vencido');
+    addText('assinatura','Assinatura (nome completo)');
+    return list;
+  }
+
+  function validate(mark){
+    var missing=[];
+    requiredFields().forEach(function(item){
+      if(item.kind==='text'){
+        var v=(item.el.value||'').trim();
+        var bad=!v;
+        if(item.el.type==='email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) bad=true;
+        if(mark) item.el.classList.toggle('invalid', bad);
+        if(bad) missing.push(item.label);
+      } else {
+        if(!radioVal(item.name)) missing.push(item.label);
+      }
+    });
+    var missingDocs=[];
+    DOCS.forEach(function(d){ if(d.isRequired() && !files[d.id]) missingDocs.push(d.title); });
+    // Trava dura — passaporte válido é sempre obrigatório, sem exceção,
+    // independente de qualquer outra resposta do formulário:
+    if(!files['passaporteValido'] && missingDocs.indexOf('Passaporte válido (atual)')===-1){
+      missingDocs.unshift('Passaporte válido (atual)');
+    }
+    return {missing:missing, missingDocs:missingDocs, semPassaporteValido: !files['passaporteValido']};
+  }
+
+  // ---------- Refresh UI ----------
+  var progressBar=document.getElementById('progressBar');
+  var progressText=document.getElementById('progressText');
+  var docChips=document.getElementById('docChips');
+  var btnGenerate=document.getElementById('btnGenerate');
+  var finishHint=document.getElementById('finishHint');
+
+  function refresh(){
+    // Upload cards visibility + state
+    DOCS.forEach(function(doc){
+      var card=document.getElementById('upload-'+doc.id);
+      var visible = doc.showWhen ? doc.showWhen() : true;
+      card.style.display = visible ? '' : 'none';
+      var req = doc.isRequired();
+      var has = !!files[doc.id];
+      card.classList.toggle('done', has);
+      card.classList.toggle('required-missing', req && !has);
+      var badge=card.querySelector('[data-badge]');
+      if(has){ badge.textContent='✓ Anexado'; badge.className='badge okb'; }
+      else if(req){ badge.textContent='Obrigatório — falta anexar'; badge.className='badge req'; }
+      else { badge.textContent=doc.badge; badge.className='badge cond'; }
+      var prev=card.querySelector('[data-preview]');
+      if(has){
+        prev.classList.add('show');
+        prev.querySelector('[data-fname]').textContent=files[doc.id].name;
+        prev.querySelector('[data-finfo]').textContent = files[doc.id].type==='pdf' ? 'PDF anexado' : 'Foto anexada';
+        var img=prev.querySelector('img');
+        if(files[doc.id].type==='image' && files[doc.id].dataUrl){ img.src=files[doc.id].dataUrl; img.style.display=''; }
+        else { img.removeAttribute('src'); img.style.display='none'; }
+      } else prev.classList.remove('show');
+    });
+    // Chips
+    docChips.innerHTML='';
+    DOCS.forEach(function(doc){
+      if(doc.showWhen && !doc.showWhen() && !files[doc.id]) return;
+      var chip=document.createElement('span');
+      var has=!!files[doc.id], req=doc.isRequired();
+      chip.className='chip '+(has?'ok':(req?'miss':''));
+      chip.textContent=(has?'✓ ':'')+doc.title+(req&&!has?' — falta':'');
+      docChips.appendChild(chip);
+    });
+    // Progress: fields + docs
+    var req=requiredFields();
+    var filled=0;
+    req.forEach(function(item){
+      if(item.kind==='text'){ if((item.el.value||'').trim()) filled++; }
+      else if(radioVal(item.name)) filled++;
+    });
+    var totalDocs=DOCS.filter(function(d){return d.isRequired();}).length;
+    var doneDocs=DOCS.filter(function(d){return d.isRequired() && files[d.id];}).length;
+    var total=req.length+totalDocs, done=filled+doneDocs;
+    var pct= total? Math.round(done/total*100):0;
+    progressBar.style.width=pct+'%';
+    progressText.textContent=pct+'% concluído — '+done+' de '+total+' itens';
+    var v=validate(false);
+    var ready = v.missing.length===0 && v.missingDocs.length===0;
+    btnGenerate.disabled=!ready;
+    finishHint.textContent = ready
+      ? 'Tudo preenchido e todos os documentos anexados — incluindo a foto do passaporte válido. Toque abaixo para gerar o PDF com suas respostas e as fotos dos documentos.'
+      : (!files['passaporteValido'] ? 'Falta a foto do passaporte válido (obrigatória sem exceção) — sem ela o PDF não é gerado. ' : '') + 'Ainda falta: '+ (v.missing.length? v.missing.length+' campo(s) obrigatório(s)':'') + (v.missing.length&&v.missingDocs.length?' e ':'') + (v.missingDocs.length? 'documento(s): '+v.missingDocs.join(', '):'') + '. O botão libera quando estiver tudo completo.';
+    return ready;
+  }
+
+  form.addEventListener('input', refresh);
+  form.addEventListener('change', refresh);
+
+  function alertBox(html){
+    var b=document.getElementById('errorBox');
+    b.innerHTML=html; b.classList.add('show');
+    b.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function clearAlerts(){
+    document.getElementById('errorBox').classList.remove('show');
+    document.getElementById('successBox').classList.remove('show');
+  }
+
+  document.getElementById('btnCheck').addEventListener('click', function(){
+    clearAlerts();
+    var v=validate(true);
+    if(v.missing.length===0 && v.missingDocs.length===0){
+      var s=document.getElementById('successBox');
+      s.innerHTML='<strong>Tudo certo!</strong> Todos os campos obrigatórios estão preenchidos e todos os documentos exigidos foram anexados. Você já pode gerar o PDF.';
+      s.classList.add('show'); s.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    var html='<strong>Falta pouco — confira o que ainda precisa:</strong>';
+    if(v.missing.length) html+='<br><br><strong>Campos obrigatórios:</strong><ul>'+v.missing.map(function(m){return '<li>'+escapeHtml(m)+'</li>';}).join('')+'</ul>';
+    if(v.missingDocs.length) html+='<br><strong>Documentos que faltam anexar:</strong><ul>'+v.missingDocs.map(function(m){return '<li>'+escapeHtml(m)+'</li>';}).join('')+'</ul>';
+    alertBox(html);
+  });
+
+  // ---------- PDF generation ----------
+  function fmtDate(v){
+    if(!v) return '—';
+    var p=v.split('-'); if(p.length!==3) return v;
+    return p[2]+'/'+p[1]+'/'+p[0];
+  }
+  function val(id){ var el=document.getElementById(id); return el? (el.value||'').trim() : ''; }
+  function valD(id){ return fmtDate(val(id)); }
+
+  btnGenerate.addEventListener('click', function(){
+    clearAlerts();
+    // Trava 1 — passaporte válido: verificação direta, antes de qualquer outra.
+    if(!files['passaporteValido']){
+      alertBox('<strong>Não foi possível gerar o PDF: falta a foto do passaporte válido.</strong><br>A foto do passaporte válido (atual) é obrigatória sem exceção. Anexe a foto na etapa 10 — Documentos para conseguir finalizar.');
+      var pc=document.getElementById('upload-passaporteValido');
+      if(pc) pc.scrollIntoView({behavior:'smooth',block:'center'});
+      refresh();
+      return;
+    }
+    var v=validate(true);
+    if(v.missing.length || v.missingDocs.length){
+      var html='<strong>Não foi possível gerar o PDF.</strong> O formulário só finaliza com tudo preenchido e todos os documentos anexados.';
+      if(v.missing.length) html+='<br><br><strong>Campos faltantes:</strong> '+v.missing.map(escapeHtml).join(', ')+'.';
+      if(v.missingDocs.length) html+='<br><strong>Documentos faltantes:</strong> '+v.missingDocs.map(escapeHtml).join(', ')+'.';
+      alertBox(html);
+      refresh();
+      return;
+    }
+    generatePDF();
+  });
+
+  function generatePDF(){
+    // Trava 2 — última barreira dentro da geração: sem a foto do passaporte
+    // válido anexada, nenhum PDF é criado, em nenhuma hipótese.
+    if(!files['passaporteValido']){
+      alertBox('<strong>PDF bloqueado:</strong> a foto do passaporte válido (atual) não foi anexada. Ela é obrigatória sem exceção.');
+      refresh();
+      return;
+    }
+    btnGenerate.disabled=true; btnGenerate.textContent='Gerando PDF…';
+    try{
+      var jsPDF = window.jspdf.jsPDF;
+      var pdf = new jsPDF({unit:'mm', format:'a4'});
+      var W=210, M=16, maxW=W-M*2, y=18;
+      function pageBg(){
+        pdf.setFillColor(247,243,234); pdf.rect(0,0,W,297,'F');
+        pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(107,101,90);
+        pdf.text('KNJ TUR  •  WhatsApp (11) 99408-5822  •  kenji@knjtur.com  •  www.knjtur.com  •  Indaiatuba e Sorocaba / SP', W/2, 290, {align:'center'});
+      }
+      function ensure(space){ if(y+ (space||10) > 282){ pdf.addPage(); pageBg(); y=18; } }
+      function title(t){
+        ensure(14);
+        pdf.setTextColor(201,110,0); pdf.setFont('times','bold'); pdf.setFontSize(13.5);
+        pdf.text(t.toUpperCase(), M, y+1.5);
+        pdf.setDrawColor(248,136,0); pdf.setLineWidth(0.7); pdf.line(M, y+4, W-M, y+4);
+        pdf.setTextColor(22,19,14); y+=12;
+      }
+      function line(label, value){
+        if(value===undefined||value===null||String(value).trim()==='' ) value='—';
+        ensure(8);
+        pdf.setFontSize(9); pdf.setFont('helvetica','bold'); pdf.setTextColor(110,100,85);
+        var labelTxt=(label+':').toUpperCase();
+        pdf.text(labelTxt, M, y);
+        var lw=pdf.getTextWidth(labelTxt)+2;
+        pdf.setFont('helvetica','normal'); pdf.setTextColor(20,20,20); pdf.setFontSize(10.5);
+        var lines=pdf.splitTextToSize(String(value), maxW-lw);
+        pdf.text(lines[0], M+lw, y);
+        for(var i=1;i<lines.length;i++){ y+=5.2; ensure(6); pdf.text(lines[i], M, y); }
+        y+=6.4;
+      }
+      function gap(){ y+=3; }
+
+      // Header — padrão KNJ dos formulários: fundo claro (creme), marca e detalhes em laranja, sem faixa preta
+      pageBg();
+      pdf.setTextColor(248,136,0); pdf.setFont('times','bold'); pdf.setFontSize(24);
+      pdf.text('KNJ TUR', M, 16);
+      pdf.setTextColor(201,110,0); pdf.setFontSize(10.5); pdf.setFont('helvetica','bold');
+      pdf.text('AGÊNCIA DE TURISMO  •  FORMULÁRIO VISTO AMERICANO (DS-160)', M, 22.5);
+      pdf.setTextColor(107,101,90); pdf.setFont('helvetica','normal'); pdf.setFontSize(8.5);
+      pdf.text('Preenchido online em '+new Date().toLocaleString('pt-BR'), M, 27.5);
+      pdf.setDrawColor(248,136,0); pdf.setLineWidth(0.9); pdf.line(M,31,W-M,31);
+      pdf.setTextColor(22,19,14); y=40;
+
+      title('Tipo de solicitação');
+      line('Tipo', radioVal('tipoSolicitacao'));
+      line('Posto de atendimento', radioVal('postoAtendimento'));
+      line('Visto negado / deportado', radioVal('vistoNegado'));
+      line('Passaporte roubado', radioVal('passaporteRoubado'));
+
+      title('Dados pessoais');
+      line('Nome completo', val('nomeCompleto'));
+      line('Já teve outro nome', radioVal('outroNomeSN') + (val('nomeAnterior')? ' — '+val('nomeAnterior'):''));
+      line('Data de nascimento', valD('dataNascimento'));
+      line('CPF', val('cpf')); line('RG', val('rg')); line('Estado civil', val('estadoCivil'));
+      line('Cidade / Estado de nascimento', val('cidadeNascimento')+' / '+val('estadoNascimento'));
+      line('Nacionalidade', val('nacionalidade'));
+      line('Outra nacionalidade', radioVal('outraNacSN') + (val('outraNacionalidade')? ' — '+val('outraNacionalidade'):''));
+      line('Serviço militar', radioVal('servicoMilitar'));
+      line('Redes sociais', val('redesSociais'));
+
+      title('Endereço e contatos');
+      line('Endereço', val('enderecoRua')+', '+val('enderecoBairro')+' — '+val('enderecoCidade')+'/'+val('enderecoEstado')+' — CEP '+val('enderecoCep'));
+      line('Telefone', val('telefone')); line('E-mail', val('email'));
+
+      title('Dados familiares');
+      line('Cônjuge', val('conjugeNome'));
+      line('Nascimento do cônjuge', (val('conjugeNasc')? valD('conjugeNasc'):'—') + (val('conjugeCidade')? ' — '+val('conjugeCidade'):''));
+      line('Pai', val('paiNome') + (val('paiNasc')? ' — nasc. '+valD('paiNasc'):''));
+      line('Mãe', val('maeNome') + (val('maeNasc')? ' — nasc. '+valD('maeNasc'):''));
+
+      title('Dados da viagem');
+      line('Data da viagem', valD('dataViagem'));
+      line('Dias de permanência', val('diasPermanencia'));
+      line('Motivo', val('motivoViagem'));
+      line('Cidade pretendida', val('cidadePretendida'));
+      line('Acompanhante 1', val('acomp1')); line('Acompanhante 2', val('acomp2')); line('Acompanhante 3', val('acomp3'));
+      line('Quem paga', radioVal('quemPaga'));
+      if(radioVal('quemPaga')==='Outro'){
+        line('Pagante', val('paganteNome'));
+        line('E-mail do pagante', val('paganteEmail'));
+        line('Telefone do pagante', val('paganteTel'));
+        line('Parentesco do pagante', val('paganteParentesco'));
+      }
+      line('Conhece alguém nos EUA', radioVal('conheceEUA') + (val('conheceNome')? ' — '+val('conheceNome'):'') + (val('conheceSituacao')? ' ('+val('conheceSituacao')+')':''));
+
+      title('Emprego atual');
+      line('Empresa', val('empNome'));
+      line('Endereço', val('empEndereco') + (val('empBairro')? ', '+val('empBairro'):'') + (val('empCidade')? ' — '+val('empCidade'):'') + (val('empCep')? ' — CEP '+val('empCep'):''));
+      line('Telefone', val('empTelefone'));
+      line('Cargo', val('empCargo')); line('Renda mensal', val('empRenda')? 'R$ '+val('empRenda'):'—');
+      line('Data de entrada', valD('empEntrada'));
+      line('Funções', val('empFuncoes'));
+
+      if(val('antEmpresa')){
+        title('Emprego anterior (últimos 5 anos)');
+        line('Empresa', val('antEmpresa'));
+        line('Endereço', val('antEndereco') + (val('antBairro')? ', '+val('antBairro'):'') + (val('antCidade')? ' — '+val('antCidade'):'') + (val('antEstado')? '/'+val('antEstado'):'') + (val('antCep')? ' — CEP '+val('antCep'):''));
+        line('Telefone', val('antTelefone')); line('Cargo', val('antCargo'));
+        line('Renda mensal', val('antRenda')? 'R$ '+val('antRenda'):'—');
+        line('Entrada / Saída', valD('antEntrada')+' a '+valD('antSaida'));
+        line('Funções', val('antFuncoes'));
+      }
+
+      title('Escolaridade');
+      line('Instituição', val('escolaNome'));
+      line('Endereço', val('escolaEndereco') + (val('escolaBairro')? ', '+val('escolaBairro'):'') + (val('escolaCidade')? ' — '+val('escolaCidade'):'') + (val('escolaEstado')? '/'+val('escolaEstado'):'') + (val('escolaCep')? ' — CEP '+val('escolaCep'):''));
+      line('Telefone', val('escolaTelefone'));
+      line('Curso', val('escolaCurso')); line('Período', val('escolaPeriodo'));
+
+      title('Informações adicionais');
+      line('Viajou p/ outro país (5 anos)', radioVal('viajouFora') + (val('quaisPaises')? ' — '+val('quaisPaises'):''));
+      line('Já foi para os EUA', radioVal('jaFoiEUA'));
+      [['eua1Data','eua1Cidade','eua1Periodo','Viagem EUA 1'],['eua2Data','eua2Cidade','eua2Periodo','Viagem EUA 2'],['eua3Data','eua3Cidade','eua3Periodo','Viagem EUA 3']].forEach(function(t){
+        if(val(t[1])||val(t[0])) line(t[3], valD(t[0])+' — '+val(t[1])+' — '+val(t[2]));
+      });
+      line('Fala outro idioma', radioVal('outroIdiomaSN') + (val('qualIdioma')? ' — '+val('qualIdioma'):''));
+      line('Já teve visto', radioVal('teveVisto'));
+      if(radioVal('teveVisto')==='Sim'){
+        line('Número do visto', val('vistoNumero'));
+        line('Emissão / Vencimento', valD('vistoEmissao')+' a '+valD('vistoVencimento'));
+      }
+      line('Possui passaporte vencido', radioVal('temPassVencido'));
+      line('Informações extras', val('infoExtras'));
+      gap();
+      title('Documentos anexados');
+      DOCS.forEach(function(d){
+        if(files[d.id]) line(d.title, 'Anexado — '+files[d.id].name+' (foto nas páginas finais)');
+        else if(d.isRequired()) line(d.title, 'NÃO ANEXADO');
+      });
+      gap(); ensure(16);
+      pdf.setFontSize(9); pdf.setFont('helvetica','normal'); pdf.setTextColor(110,100,85);
+      pdf.text('Assinatura do requerente:', M, y); y+=8;
+      pdf.setFont('times','italic'); pdf.setFontSize(16); pdf.setTextColor(20,20,20);
+      pdf.text(val('assinatura')||val('nomeCompleto'), M, y); y+=4;
+      pdf.setDrawColor(180,170,150); pdf.line(M,y,M+90,y);
+
+      // ---- Document image pages ----
+      var imgDocs = DOCS.filter(function(d){ return files[d.id] && files[d.id].type==='image' && files[d.id].dataUrl; });
+      var pending = imgDocs.length;
+      function finishSave(){
+        var nome=(val('nomeCompleto')||'DS160').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
+        pdf.save('DS160-KNJ-'+nome+'.pdf');
+        btnGenerate.textContent='Gerar PDF do DS-160';
+        refresh();
+        var s=document.getElementById('successBox');
+        s.innerHTML='<strong>PDF gerado!</strong> O arquivo foi baixado neste aparelho com todas as suas respostas e as fotos dos documentos. Agora envie esse PDF para a KNJ TUR pelo WhatsApp <strong>(11) 99408-5822</strong> ou pelo e-mail <strong>kenji@knjtur.com</strong>.';
+        s.classList.add('show'); s.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+      if(!pending){ finishSave(); return; }
+      imgDocs.forEach(function(d){
+        var img=new Image();
+        img.onload=function(){
+          pdf.addPage(); pageBg();
+          pdf.setTextColor(201,110,0); pdf.setFont('times','bold'); pdf.setFontSize(14);
+          pdf.text('DOCUMENTO — '+d.title.toUpperCase(), M, 14);
+          pdf.setDrawColor(248,136,0); pdf.setLineWidth(0.7); pdf.line(M,17.5,W-M,17.5);
+          pdf.setTextColor(22,19,14);
+          // fit image in 178 x 235 box starting y=30
+          var boxW=178, boxH=238, iw=img.width, ih=img.height, scale=Math.min(boxW/iw, boxH/ih);
+          var wMm=iw*scale, hMm=ih*scale, x=(W-wMm)/2;
+          var fmt = files[d.id].dataUrl.indexOf('image/png')>-1 ? 'PNG':'JPEG';
+          try{ pdf.addImage(files[d.id].dataUrl, fmt, x, 30, wMm, hMm); }catch(e){}
+          pdf.setFontSize(8.5); pdf.setFont('helvetica','normal'); pdf.setTextColor(110,100,85);
+          pdf.text('Arquivo: '+files[d.id].name+'  •  Requerente: '+(val('nomeCompleto')||''), M, 278);
+          pending--; if(pending===0) finishSave();
+        };
+        img.onerror=function(){ pending--; if(pending===0) finishSave(); };
+        img.src=files[d.id].dataUrl;
+      });
+      // PDFs attached: note page
+      DOCS.filter(function(d){return files[d.id]&&files[d.id].type==='pdf';}).forEach(function(d){
+        pdf.addPage(); pageBg();
+        pdf.setTextColor(201,110,0); pdf.setFont('times','bold'); pdf.setFontSize(14); pdf.text('DOCUMENTO — '+d.title.toUpperCase(), M, 24);
+        pdf.setDrawColor(248,136,0); pdf.setLineWidth(0.7); pdf.line(M,27.5,W-M,27.5);
+        pdf.setTextColor(22,19,14); pdf.setFont('helvetica','normal'); pdf.setFontSize(11);
+        pdf.text(pdf.splitTextToSize('O cliente anexou este documento como PDF ("'+files[d.id].name+'"). Envie esse arquivo junto com este formulário para a KNJ TUR.', maxW), M, 36);
+      });
+    }catch(err){
+      btnGenerate.disabled=false; btnGenerate.textContent='Gerar PDF do DS-160';
+      alertBox('<strong>Algo deu errado ao gerar o PDF.</strong> Tente de novo. Se persistir, fale com a KNJ TUR no WhatsApp (11) 99408-5822.');
+    }
+  }
+
+  window.__dsReady=true;
+  refresh();
+})();
+</script>
+</body>
+</html>

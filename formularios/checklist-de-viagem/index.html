@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Checklist de Viagem KNJ TUR</title>
+    <meta name="description" content="Checklist de Viagem KNJ TUR — marque os itens da sua viagem, adicione os seus e guarde os PDFs em um só lugar." />
+    <meta name="application-name" content="Checklist de Viagem KNJ TUR" />
+    <meta name="apple-mobile-web-app-title" content="Checklist de Viagem KNJ TUR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KNJ TUR" />
+    <meta property="og:title" content="Checklist de Viagem KNJ TUR" />
+    <meta property="og:description" content="Checklist de Viagem KNJ TUR — marque os itens da sua viagem, adicione os seus e guarde os PDFs em um só lugar." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Checklist de Viagem KNJ TUR" />
+    <meta name="twitter:description" content="Checklist de Viagem KNJ TUR — marque os itens da sua viagem, adicione os seus e guarde os PDFs em um só lugar." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        color-scheme: light;
+        --bg: #f7f3ea;
+        --surface: #fffdf8;
+        --surface-2: #efe9db;
+        --ink: #16161a;
+        --ink-soft: #55534c;
+        --line: #e0d9c8;
+        --brand: #f88800;
+        --brand-ink: #8a4b00;
+        --brand-soft: #fdeeda;
+        --ok: #1e7d46;
+        --danger: #b3261e;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(60,48,20,.07), 0 8px 24px rgba(60,48,20,.07);
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Header ---------- */
+      .top {
+        background: var(--surface);
+        color: var(--ink);
+        border-bottom: 3px solid var(--brand);
+        margin: 0 -16px;
+        padding: 26px 20px 24px;
+      }
+      .brand-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .brand {
+        font-family: "Philosopher", serif;
+        font-weight: 700;
+        font-size: 1.65rem;
+        letter-spacing: .04em;
+        color: var(--brand);
+        line-height: 1;
+      }
+      .brand-sub { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+      .top h1 {
+        font-family: "Philosopher", serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 6vw, 2.6rem);
+        line-height: 1.12;
+        margin: 18px 0 8px;
+      }
+      .top .lede { margin: 0; color: var(--ink-soft); max-width: 34em; }
+      .saved-note { margin: 10px 0 0; font-size: .88rem; color: var(--ink-soft); display: flex; align-items: center; gap: 7px; }
+      .saved-note svg { flex: none; }
+      .saved-note .flash { color: var(--brand-ink); font-weight: 700; opacity: 0; transition: opacity .3s; }
+      .saved-note .flash.on { opacity: 1; }
+
+      .progress-card {
+        margin-top: 20px;
+        background: var(--brand-soft);
+        border: 1px solid var(--brand);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+      }
+      .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+      .progress-top .big { font-family: "Philosopher", serif; font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+      .progress-top .of { color: var(--ink-soft); font-size: .95rem; text-align: right; }
+      .bar { height: 10px; border-radius: 99px; background: #f3ddba; margin-top: 12px; overflow: hidden; }
+      .bar > div { height: 100%; width: 0%; background: var(--brand); border-radius: 99px; transition: width .35s ease; }
+      .progress-done { margin: 10px 0 0; font-size: .92rem; color: var(--ink-soft); }
+      .progress-done strong { color: var(--brand-ink); }
+
+      /* ---------- Sections ---------- */
+      section.panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-top: 20px;
+        overflow: hidden;
+      }
+      .panel-head {
+        display: flex; align-items: center; gap: 12px;
+        padding: 16px 18px 12px;
+      }
+      .panel-head .num {
+        font-family: "Philosopher", serif; font-weight: 700;
+        background: var(--brand); color: #16161a;
+        width: 34px; height: 34px; border-radius: 10px;
+        display: grid; place-items: center; font-size: 1.05rem; flex: none;
+      }
+      .panel-head h2 {
+        font-family: "Philosopher", serif;
+        font-size: 1.3rem; font-weight: 700; margin: 0; line-height: 1.2; flex: 1;
+      }
+      .panel-head .count {
+        font-size: .85rem; font-weight: 700; color: var(--brand-ink);
+        background: var(--brand-soft); border-radius: 99px; padding: 4px 11px; white-space: nowrap;
+      }
+      .panel-head .count.complete { background: var(--ok); color: #fff; }
+
+      ul.items { list-style: none; margin: 0; padding: 2px 10px 8px; }
+      li.item { border-top: 1px solid var(--line); }
+      li.item:first-child { border-top: 0; }
+      li.item label {
+        display: flex; align-items: center; gap: 13px;
+        min-height: 52px; padding: 9px 8px; cursor: pointer;
+      }
+      li.item input[type="checkbox"] {
+        appearance: none; -webkit-appearance: none;
+        width: 26px; height: 26px; flex: none; margin: 0;
+        border: 2px solid var(--ink-soft); border-radius: 8px;
+        background: transparent; cursor: pointer; position: relative;
+      }
+      li.item input[type="checkbox"]:checked { background: var(--brand); border-color: var(--brand); }
+      li.item input[type="checkbox"]:checked::after {
+        content: ""; position: absolute; left: 8px; top: 3px;
+        width: 6px; height: 12px;
+        border: solid #16161a; border-width: 0 3px 3px 0; transform: rotate(45deg);
+      }
+      li.item input[type="checkbox"]:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+      li.item .txt { flex: 1; }
+      li.item.done .txt { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+      li.item .del {
+        flex: none; border: 0; background: transparent; color: var(--ink-soft);
+        width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+        display: grid; place-items: center; padding: 0;
+      }
+      li.item .del:hover { color: var(--danger); background: var(--surface-2); }
+      .custom-tag { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink); display: block; }
+
+      form.add-form { display: flex; gap: 9px; padding: 12px 16px 16px; border-top: 1px dashed var(--line); }
+      form.add-form input[type="text"] {
+        flex: 1; min-width: 0; font: inherit; font-size: 1rem;
+        padding: 9px 13px; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      }
+      form.add-form input[type="text"]:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer;
+        border-radius: 10px; border: 0; padding: 9px 16px;
+        display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+        min-height: 44px;
+      }
+      .btn-brand { background: var(--brand); color: #16161a; }
+      .btn-brand:active { filter: brightness(.93); }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn-danger { background: var(--danger); color: #fff; }
+
+      /* ---------- PDFs ---------- */
+      .docs-body { padding: 4px 18px 18px; }
+      .docs-body p { margin: 6px 0 14px; color: var(--ink-soft); }
+      .file-drop {
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .file-drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .file-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+      .file-row {
+        display: flex; align-items: center; gap: 12px;
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+        background: var(--bg);
+      }
+      .file-row .fic {
+        width: 42px; height: 42px; flex: none; border-radius: 10px;
+        background: var(--brand-soft); color: var(--brand-ink);
+        display: grid; place-items: center;
+      }
+      .file-row .fmeta { flex: 1; min-width: 0; }
+      .file-row .fname { font-weight: 700; overflow-wrap: anywhere; line-height: 1.25; }
+      .file-row .fsub { font-size: .85rem; color: var(--ink-soft); }
+      .file-row .factions { display: flex; gap: 6px; flex: none; }
+      .file-row .factions a, .file-row .factions button {
+        min-height: 40px; min-width: 40px; padding: 8px 12px;
+        border-radius: 9px; font: inherit; font-size: .9rem; font-weight: 700;
+        display: inline-flex; align-items: center; text-decoration: none; cursor: pointer;
+      }
+      .file-row .open { background: var(--brand); color: #16161a; border: 0; }
+      .file-row .rm { background: transparent; border: 1px solid var(--line); color: var(--ink-soft); }
+      .file-row .rm:hover { color: var(--danger); }
+      .docs-empty { color: var(--ink-soft); font-size: .95rem; border: 1.5px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; margin-top: 14px; }
+      .docs-warn { color: var(--danger); font-weight: 600; margin-top: 10px; display: none; }
+
+      /* ---------- Contacts ---------- */
+      .contacts-body { padding: 2px 18px 18px; display: grid; gap: 14px; }
+      .contact { border-top: 1px solid var(--line); padding-top: 14px; }
+      .contact:first-child { border-top: 0; padding-top: 4px; }
+      .contact .cname { font-weight: 700; display: flex; align-items: center; gap: 9px; }
+      .contact .cname svg { color: var(--brand-ink); flex: none; }
+      .contact .crow { display: flex; gap: 9px; margin-top: 8px; }
+      .contact input[type="tel"] {
+        flex: 1; min-width: 0; font: inherit; font-size: 1rem;
+        padding: 9px 13px; border-radius: 10px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      }
+      .contact input[type="tel"]:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+      .contact a.call {
+        flex: none; display: inline-flex; align-items: center; gap: 7px;
+        background: var(--ok); color: #fff; text-decoration: none; font-weight: 700;
+        padding: 9px 15px; border-radius: 10px; min-height: 44px;
+      }
+      .contact a.call.disabled { background: var(--surface-2); color: var(--ink-soft); pointer-events: none; }
+
+      /* ---------- Footer ---------- */
+      .warning {
+        margin-top: 24px; border-radius: var(--radius);
+        background: var(--brand-soft);
+        border: 1.5px solid var(--brand);
+        padding: 18px;
+        display: flex; gap: 14px; align-items: flex-start;
+      }
+      .warning svg { flex: none; color: var(--brand-ink); margin-top: 2px; }
+      .warning p { margin: 0; font-weight: 600; }
+      .warning p strong { display: block; font-family: "Philosopher", serif; font-size: 1.08rem; margin-bottom: 3px; color: var(--brand-ink); }
+
+      .footer-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+      .footer-actions .credit { color: var(--ink-soft); font-size: .9rem; }
+      .footer-actions .credit strong { color: var(--brand-ink); font-family: "Philosopher", serif; }
+
+      /* ---------- Modal ---------- */
+      .modal-back {
+        position: fixed; inset: 0; background: rgba(10,10,12,.55);
+        display: none; align-items: flex-end; justify-content: center; z-index: 50;
+        padding: 16px 16px max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .modal-back.open { display: flex; }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 16px;
+        padding: 22px; width: 100%; max-width: 440px; box-shadow: var(--shadow);
+      }
+      .modal h3 { font-family: "Philosopher", serif; margin: 0 0 8px; font-size: 1.3rem; }
+      .modal p { margin: 0 0 18px; color: var(--ink-soft); }
+      .modal .mrow { display: flex; gap: 10px; }
+      .modal .mrow .btn { flex: 1; }
+
+      @media (min-width: 640px) {
+        .modal-back { align-items: center; }
+        .top { border-radius: 0 0 18px 18px; }
+      }
+      @media print {
+        body { background: #fff; }
+        .top { background: #fff; color: #000; margin: 0; padding: 0 0 8px; }
+        .top .lede, .saved-note, .brand-sub { color: #444; }
+        .progress-card { background: #fff; border-color: #ccc; }
+        .progress-top .big { color: #000; }
+        .progress-top .of, .progress-done { color: #444; }
+        form.add-form, .file-drop, .footer-actions .btn, li.item .del, .contact a.call { display: none !important; }
+        section.panel { box-shadow: none; break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand-row">
+          <span class="brand">KNJ TUR</span>
+          <span class="brand-sub">Agência de Turismo</span>
+        </div>
+        <h1>Checklist de Viagem KNJ TUR</h1>
+        <p class="lede">Sua lista de preparação já vem pronta com o modelo da KNJ TUR. Marque o que já fez, adicione o que faltar e guarde aqui os PDFs da sua viagem.</p>
+        <p class="saved-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Tudo fica salvo neste aparelho, no seu navegador.
+          <span class="flash" id="savedFlash">Salvo ✓</span>
+        </p>
+        <div class="progress-card" aria-live="polite">
+          <div class="progress-top">
+            <span class="big" id="progressPct">0%</span>
+            <span class="of" id="progressText">0 de 51 itens feitos</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="Progresso do checklist" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><div id="progressBar"></div></div>
+          <p class="progress-done" id="progressMsg">Bora começar? Marque o primeiro item.</p>
+        </div>
+      </header>
+
+      <main id="sections"></main>
+
+      <section class="panel" id="docsPanel" aria-labelledby="docsTitle">
+        <div class="panel-head">
+          <span class="num" aria-hidden="true">§</span>
+          <h2 id="docsTitle">Documentos da viagem em PDF</h2>
+          <span class="count" id="docsCount">0 arquivos</span>
+        </div>
+        <div class="docs-body">
+          <p>Guarde aqui os PDFs da viagem — passagens, vouchers, seguro, reservas — para abrir quando precisar, mesmo sem internet.</p>
+          <div class="file-drop">
+            <label class="btn btn-brand" for="fileInput">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Adicionar PDF
+            </label>
+            <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple />
+            <span style="color:var(--ink-soft); font-size:.9rem;">Os arquivos ficam salvos neste aparelho.</span>
+          </div>
+          <p class="docs-warn" id="docsWarn"></p>
+          <div class="docs-empty" id="docsEmpty">Nenhum PDF adicionado ainda.</div>
+          <ul class="file-list" id="fileList"></ul>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="contactsTitle">
+        <div class="panel-head">
+          <span class="num" aria-hidden="true">5</span>
+          <h2 id="contactsTitle">Contatos emergenciais</h2>
+        </div>
+        <div class="contacts-body" id="contactsBody"></div>
+      </section>
+
+      <div class="warning" role="note">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <p><strong>Antes de sair de casa</strong>Imprevistos e emergências acontecem. Lembre-se de deixar uma troca de roupa em sua bagagem de mão e anotar telefones emergenciais em caso de perda ou roubo de celular.</p>
+      </div>
+
+      <div class="footer-actions">
+        <span class="credit">Preparado para você pela <strong>KNJ TUR</strong> · Boa viagem!</span>
+        <button type="button" class="btn btn-ghost" id="resetBtn">Recomeçar checklist</button>
+      </div>
+    </div>
+
+    <div class="modal-back" id="modalBack">
+      <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+        <h3 id="modalTitle">Recomeçar o checklist?</h3>
+        <p id="modalText">Isso desmarca todos os itens, apaga os itens que você adicionou, os telefones preenchidos e os PDFs guardados neste aparelho. Não dá para desfazer.</p>
+        <div class="mrow">
+          <button type="button" class="btn btn-ghost" id="modalCancel">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="modalConfirm">Sim, recomeçar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ============ Modelo KNJ TUR (PDF) ============ */
+        var CATEGORIES = [
+          {
+            id: "acoes", num: "1", title: "Ações",
+            items: [
+              "Liberar cartões de crédito para o exterior",
+              "Ativar dados móveis internacional",
+              "Aviso de férias no e-mail corporativo",
+              "Desligar gás, água e eletrodomésticos",
+              "Tirar fotos de documentos",
+              "Verificar contas no período da viagem",
+              "Compra de moeda estrangeira",
+              "Cartão de viagem internacional (Wise, Nomad ou similar)"
+            ]
+          },
+          {
+            id: "documentos", num: "2", title: "Documentos",
+            items: [
+              "Passaporte / RG / CIN / validade",
+              "Visto / ESTA (EUA) / eTA (Canadá) / ETA (Reino Unido) / ETIAS e EES (União Europeia)",
+              "Passagens aéreas",
+              "Ticket de trem / passe",
+              "Carteira de motorista / PID",
+              "Seguro viagem / convênio médico",
+              "Receitas médicas",
+              "Vouchers / hospedagens / passeios",
+              "Locação de veículo",
+              "Ingressos",
+              "Carteira de vacina / febre amarela",
+              "Nota fiscal de equipamento"
+            ]
+          },
+          {
+            id: "roupas", num: "3", title: "Roupas e itens pessoais",
+            items: [
+              "Medicamentos / band-aid",
+              "Lenços umedecidos",
+              "Desodorante / perfume",
+              "Protetor solar / labial",
+              "Repelente",
+              "Itens de higiene bucal",
+              "Absorventes",
+              "Roupas íntimas",
+              "Capa de chuva",
+              "Chapéu / boné / lenço",
+              "Toalha / canga / saída de praia",
+              "Secador de cabelo / barbeador",
+              "Gel / pomada",
+              "Chinelo / tênis / sapato",
+              "Meia / cachecol / gorro / touca",
+              "Lentes de contato",
+              "Roupa de inverno",
+              "Roupa de verão",
+              "Sunga / biquíni / shorts"
+            ]
+          },
+          {
+            id: "acessorios", num: "4", title: "Acessórios",
+            items: [
+              "Fone de ouvido",
+              "Protetor auricular",
+              "Almofada de pescoço",
+              "Cadeado / balança de bagagem",
+              "Adaptador de tomada",
+              "Carregadores de eletrônicos",
+              "Power Bank (somente na bagagem de mão)",
+              "Bateria portátil",
+              "Câmeras / lentes e tripés",
+              "Óculos de grau e de sol",
+              "Kindle / tablet / notebook",
+              "Mochila / doleira"
+            ]
+          }
+        ];
+
+        var CONTACTS = [
+          { id: "knj", name: "KNJ TUR", phone: "+55 (11) 9 9408-5822" },
+          { id: "seguro", name: "Seguro Viagem", phone: "" },
+          { id: "help", name: "Help Center", phone: "" },
+          { id: "fam1", name: "Contato Familiar", phone: "" },
+          { id: "fam2", name: "Contato Familiar 2", phone: "" }
+        ];
+
+        /* ============ Estado (salvo neste aparelho) ============ */
+        var LS_KEY = "knj-checklist-cliente-v1";
+        var state = { done: {}, custom: [], contacts: {} };
+        try {
+          var raw = localStorage.getItem(LS_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state.done = parsed.done || {};
+              state.custom = Array.isArray(parsed.custom) ? parsed.custom : [];
+              state.contacts = parsed.contacts || {};
+            }
+          }
+        } catch (e) { /* armazenamento indisponível: segue só em memória */ }
+
+        var flashTimer = null;
+        function save() {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+          var f = document.getElementById("savedFlash");
+          f.classList.add("on");
+          clearTimeout(flashTimer);
+          flashTimer = setTimeout(function () { f.classList.remove("on"); }, 1400);
+        }
+
+        function uid() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+        function digits(s) { return (s || "").replace(/\D/g, ""); }
+
+        /* ============ Render: categorias ============ */
+        var sectionsEl = document.getElementById("sections");
+
+        function buildSections() {
+          sectionsEl.innerHTML = "";
+          CATEGORIES.forEach(function (cat) {
+            var panel = document.createElement("section");
+            panel.className = "panel";
+            panel.setAttribute("aria-labelledby", "h-" + cat.id);
+
+            var head = document.createElement("div");
+            head.className = "panel-head";
+            head.innerHTML = "";
+            var num = document.createElement("span");
+            num.className = "num"; num.setAttribute("aria-hidden", "true"); num.textContent = cat.num;
+            var h2 = document.createElement("h2");
+            h2.id = "h-" + cat.id; h2.textContent = cat.title;
+            var count = document.createElement("span");
+            count.className = "count"; count.id = "count-" + cat.id;
+            head.appendChild(num); head.appendChild(h2); head.appendChild(count);
+            panel.appendChild(head);
+
+            var ul = document.createElement("ul");
+            ul.className = "items"; ul.id = "list-" + cat.id;
+            panel.appendChild(ul);
+
+            var form = document.createElement("form");
+            form.className = "add-form";
+            form.setAttribute("data-cat", cat.id);
+            var input = document.createElement("input");
+            input.type = "text"; input.maxLength = 120;
+            input.placeholder = "Adicionar item em " + cat.title.toLowerCase() + "…";
+            input.setAttribute("aria-label", "Novo item em " + cat.title);
+            var btn = document.createElement("button");
+            btn.type = "submit"; btn.className = "btn btn-brand"; btn.textContent = "Adicionar";
+            form.appendChild(input); form.appendChild(btn);
+            form.addEventListener("submit", function (ev) {
+              ev.preventDefault();
+              var text = input.value.trim();
+              if (!text) return;
+              state.custom.push({ id: uid(), cat: cat.id, text: text });
+              input.value = "";
+              save(); renderItems(); input.focus();
+            });
+            panel.appendChild(form);
+            sectionsEl.appendChild(panel);
+          });
+        }
+
+        function allItems() {
+          var list = [];
+          CATEGORIES.forEach(function (cat) {
+            cat.items.forEach(function (text, i) {
+              list.push({ id: cat.id + "-" + i, cat: cat.id, text: text, custom: false });
+            });
+          });
+          state.custom.forEach(function (c) {
+            list.push({ id: c.id, cat: c.cat, text: c.text, custom: true });
+          });
+          return list;
+        }
+
+        function renderItems() {
+          var items = allItems();
+          CATEGORIES.forEach(function (cat) {
+            var ul = document.getElementById("list-" + cat.id);
+            ul.innerHTML = "";
+            var catItems = items.filter(function (it) { return it.cat === cat.id; });
+            catItems.forEach(function (it) {
+              var li = document.createElement("li");
+              li.className = "item" + (state.done[it.id] ? " done" : "");
+              var label = document.createElement("label");
+              var cb = document.createElement("input");
+              cb.type = "checkbox"; cb.checked = !!state.done[it.id];
+              cb.setAttribute("aria-label", it.text);
+              cb.addEventListener("change", function () {
+                if (cb.checked) state.done[it.id] = true; else delete state.done[it.id];
+                save(); renderItems();
+              });
+              var span = document.createElement("span");
+              span.className = "txt"; span.textContent = it.text;
+              label.appendChild(cb); label.appendChild(span);
+              li.appendChild(label);
+              if (it.custom) {
+                var wrap = document.createElement("span");
+                wrap.className = "custom-tag"; wrap.textContent = "Seu item";
+                span.insertBefore(wrap, span.firstChild);
+                var del = document.createElement("button");
+                del.type = "button"; del.className = "del";
+                del.setAttribute("aria-label", "Remover item: " + it.text);
+                del.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+                del.addEventListener("click", function () {
+                  state.custom = state.custom.filter(function (c) { return c.id !== it.id; });
+                  delete state.done[it.id];
+                  save(); renderItems();
+                });
+                li.appendChild(del);
+                li.style.display = "flex"; li.style.alignItems = "center";
+                label.style.flex = "1";
+              }
+              ul.appendChild(li);
+            });
+            var doneCount = catItems.filter(function (it) { return state.done[it.id]; }).length;
+            var countEl = document.getElementById("count-" + cat.id);
+            countEl.textContent = doneCount + " de " + catItems.length;
+            countEl.classList.toggle("complete", catItems.length > 0 && doneCount === catItems.length);
+          });
+          renderProgress(items);
+        }
+
+        function renderProgress(items) {
+          var total = items.length;
+          var done = items.filter(function (it) { return state.done[it.id]; }).length;
+          var pct = total ? Math.round((done / total) * 100) : 0;
+          document.getElementById("progressPct").textContent = pct + "%";
+          document.getElementById("progressText").textContent = done + " de " + total + " itens feitos";
+          document.getElementById("progressBar").style.width = pct + "%";
+          document.getElementById("progressBarWrap").setAttribute("aria-valuenow", String(pct));
+          var msg = document.getElementById("progressMsg");
+          if (done === 0) msg.innerHTML = "Bora começar? Marque o primeiro item.";
+          else if (done === total) msg.innerHTML = "<strong>Tudo pronto!</strong> Boa viagem — a KNJ TUR deseja uma ótima experiência.";
+          else if (pct >= 50) msg.innerHTML = "Mais da metade pronta. <strong>Faltam " + (total - done) + " itens.</strong>";
+          else msg.innerHTML = "Bom ritmo! <strong>Faltam " + (total - done) + " itens.</strong>";
+        }
+
+        /* ============ Contatos emergenciais ============ */
+        function buildContacts() {
+          var body = document.getElementById("contactsBody");
+          body.innerHTML = "";
+          CONTACTS.forEach(function (c) {
+            var savedPhone = state.contacts[c.id] != null ? state.contacts[c.id] : c.phone;
+            var div = document.createElement("div");
+            div.className = "contact";
+            var name = document.createElement("div");
+            name.className = "cname";
+            name.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>';
+            var nameTxt = document.createElement("span");
+            nameTxt.textContent = c.name;
+            name.appendChild(nameTxt);
+            var row = document.createElement("div");
+            row.className = "crow";
+            var input = document.createElement("input");
+            input.type = "tel"; input.inputMode = "tel"; input.autocomplete = "tel";
+            input.value = savedPhone;
+            input.placeholder = "Digite o telefone";
+            input.setAttribute("aria-label", "Telefone de " + c.name);
+            var call = document.createElement("a");
+            call.className = "call";
+            call.textContent = "Ligar";
+            function syncCall() {
+              var d = digits(input.value);
+              if (d.length >= 8) {
+                call.href = "tel:+" + (d.indexOf("55") === 0 ? d : "55" + d);
+                call.classList.remove("disabled");
+              } else {
+                call.removeAttribute("href");
+                call.classList.add("disabled");
+              }
+            }
+            input.addEventListener("input", function () {
+              state.contacts[c.id] = input.value;
+              save(); syncCall();
+            });
+            syncCall();
+            row.appendChild(input); row.appendChild(call);
+            div.appendChild(name); div.appendChild(row);
+            body.appendChild(div);
+          });
+        }
+
+        /* ============ PDFs (IndexedDB neste aparelho) ============ */
+        var DB_NAME = "knj-checklist-docs", STORE = "pdfs";
+        var dbPromise = null;
+        function openDB() {
+          if (dbPromise) return dbPromise;
+          dbPromise = new Promise(function (resolve, reject) {
+            if (!("indexedDB" in window)) { reject(new Error("sem idb")); return; }
+            var req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function () {
+              req.result.createObjectStore(STORE, { keyPath: "id" });
+            };
+            req.onsuccess = function () { resolve(req.result); };
+            req.onerror = function () { reject(req.error); };
+          });
+          return dbPromise;
+        }
+        function idbAll() {
+          return openDB().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var out = [];
+              var tx = db.transaction(STORE, "readonly");
+              var cur = tx.objectStore(STORE).openCursor();
+              cur.onsuccess = function () {
+                var c = cur.result;
+                if (c) { out.push(c.value); c.continue(); } else resolve(out);
+              };
+              cur.onerror = function () { reject(cur.error); };
+            });
+          });
+        }
+        function idbPut(rec) {
+          return openDB().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction(STORE, "readwrite");
+              tx.objectStore(STORE).put(rec);
+              tx.oncomplete = resolve; tx.onerror = function () { reject(tx.error); };
+            });
+          });
+        }
+        function idbDel(id) {
+          return openDB().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction(STORE, "readwrite");
+              tx.objectStore(STORE).delete(id);
+              tx.oncomplete = resolve; tx.onerror = function () { reject(tx.error); };
+            });
+          });
+        }
+        function idbClear() {
+          return openDB().then(function (db) {
+            return new Promise(function (resolve, reject) {
+              var tx = db.transaction(STORE, "readwrite");
+              tx.objectStore(STORE).clear();
+              tx.oncomplete = resolve; tx.onerror = function () { reject(tx.error); };
+            });
+          }).catch(function () {});
+        }
+
+        var memoryFiles = []; // fallback se o IndexedDB não estiver disponível
+        var useMemory = false;
+
+        function fmtSize(bytes) {
+          if (bytes < 1024) return bytes + " B";
+          if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+          return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+        }
+        function fmtDate(ts) {
+          try {
+            return new Date(ts).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+          } catch (e) { return ""; }
+        }
+
+        function renderFiles(files) {
+          var list = document.getElementById("fileList");
+          var empty = document.getElementById("docsEmpty");
+          var count = document.getElementById("docsCount");
+          list.innerHTML = "";
+          count.textContent = files.length + (files.length === 1 ? " arquivo" : " arquivos");
+          empty.style.display = files.length ? "none" : "block";
+          files.slice().sort(function (a, b) { return a.added - b.added; }).forEach(function (f) {
+            var li = document.createElement("li");
+            li.className = "file-row";
+            var ic = document.createElement("span");
+            ic.className = "fic";
+            ic.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+            var meta = document.createElement("div");
+            meta.className = "fmeta";
+            var nm = document.createElement("div");
+            nm.className = "fname"; nm.textContent = f.name;
+            var sub = document.createElement("div");
+            sub.className = "fsub"; sub.textContent = "PDF · " + fmtSize(f.size) + " · adicionado em " + fmtDate(f.added);
+            meta.appendChild(nm); meta.appendChild(sub);
+            var actions = document.createElement("div");
+            actions.className = "factions";
+            var open = document.createElement("a");
+            open.className = "open"; open.textContent = "Abrir";
+            open.href = URL.createObjectURL(f.blob);
+            open.target = "_blank"; open.rel = "noopener";
+            open.setAttribute("aria-label", "Abrir " + f.name);
+            var rm = document.createElement("button");
+            rm.type = "button"; rm.className = "rm"; rm.textContent = "Remover";
+            rm.setAttribute("aria-label", "Remover " + f.name);
+            rm.addEventListener("click", function () {
+              if (useMemory) {
+                memoryFiles = memoryFiles.filter(function (x) { return x.id !== f.id; });
+                renderFiles(memoryFiles);
+              } else {
+                idbDel(f.id).then(loadFiles).catch(loadFiles);
+              }
+            });
+            actions.appendChild(open); actions.appendChild(rm);
+            li.appendChild(ic); li.appendChild(meta); li.appendChild(actions);
+            list.appendChild(li);
+          });
+        }
+
+        function loadFiles() {
+          if (useMemory) { renderFiles(memoryFiles); return; }
+          idbAll().then(renderFiles).catch(function () {
+            useMemory = true; renderFiles(memoryFiles);
+          });
+        }
+
+        document.getElementById("fileInput").addEventListener("change", function (ev) {
+          var warn = document.getElementById("docsWarn");
+          warn.style.display = "none"; warn.textContent = "";
+          var files = Array.prototype.slice.call(ev.target.files || []);
+          var pdfs = files.filter(function (f) {
+            return f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+          });
+          if (files.length && !pdfs.length) {
+            warn.textContent = "Só arquivos PDF podem ser adicionados.";
+            warn.style.display = "block";
+          }
+          var chain = Promise.resolve();
+          pdfs.forEach(function (file) {
+            chain = chain.then(function () {
+              var rec = { id: uid(), name: file.name, size: file.size, added: Date.now(), blob: file };
+              if (useMemory) { memoryFiles.push(rec); renderFiles(memoryFiles); return null; }
+              return idbPut(rec).then(loadFiles).catch(function () {
+                useMemory = true; memoryFiles.push(rec); renderFiles(memoryFiles);
+              });
+            });
+          });
+          chain.then(function () { ev.target.value = ""; });
+        });
+
+        /* ============ Recomeçar ============ */
+        var modalBack = document.getElementById("modalBack");
+        document.getElementById("resetBtn").addEventListener("click", function () {
+          modalBack.classList.add("open");
+          document.getElementById("modalCancel").focus();
+        });
+        document.getElementById("modalCancel").addEventListener("click", function () {
+          modalBack.classList.remove("open");
+        });
+        modalBack.addEventListener("click", function (ev) {
+          if (ev.target === modalBack) modalBack.classList.remove("open");
+        });
+        document.getElementById("modalConfirm").addEventListener("click", function () {
+          state = { done: {}, custom: [], contacts: {} };
+          try { localStorage.removeItem(LS_KEY); } catch (e) {}
+          memoryFiles = [];
+          idbClear().then(loadFiles);
+          renderItems(); buildContacts();
+          modalBack.classList.remove("open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        /* ============ Início ============ */
+        buildSections();
+        renderItems();
+        buildContacts();
+        loadFiles();
+      })();
+    </script>
+  </body>
+</html>
