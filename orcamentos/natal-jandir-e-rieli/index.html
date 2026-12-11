@@ -213,6 +213,25 @@ html:not([data-theme="dark"]) .hotel .mini div{background:#f8f1df;border-color:#
 html:not([data-theme="dark"]) .hotel .site-link{background:#fff8ec;color:#9a5200}
 html:not([data-theme="dark"]) .hotel .p-lbl,html:not([data-theme="dark"]) .hotel .p-pp,html:not([data-theme="dark"]) .hotel .regime-box .rp{color:#9a5200}
 html:not([data-theme="dark"]) .hotel .regime-box{border-color:#d2bf96;color:#40392d}
+
+.hotel .mini .rev{margin:10px 0 0;padding-top:10px;border-top:1px dashed #d2bf96;font-size:.9rem}
+.hotel .mini .rev a{font-weight:700}
+html[data-theme="dark"] .hotel .mini .rev{border-top-color:#3d3a33}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.compare-card{background:var(--card);border:1.5px solid #c6ad7d;border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 26px rgba(92,69,33,.10)}
+.compare-card .cmp-num{margin:0 auto}
+.compare-card h3{font-size:1.28rem;text-align:center;text-wrap:balance}
+.compare-card dl{margin:0;display:grid;gap:12px}
+.compare-card dt{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-dark)}
+.compare-card dd{margin:3px 0 0;color:var(--ink-soft);font-size:.93rem}
+.compare-card .c-price{font-size:1.45rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.compare-card .c-pp{color:var(--orange-dark);font-weight:700;font-size:.9rem}
+.compare-card .profile{margin-top:auto;background:#fff8ec;border:1.5px solid var(--orange);border-radius:12px;padding:14px 15px;font-size:.93rem;color:var(--ink-soft)}
+.compare-card .profile b{display:block;color:var(--ink);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+html[data-theme="dark"] .compare-card{background:var(--card);border-color:var(--line);box-shadow:0 12px 32px rgba(0,0,0,.16)}
+html[data-theme="dark"] .compare-card .c-price{color:#fff}
+html[data-theme="dark"] .compare-card .profile{background:#1c150a}
+@media(max-width:900px){.compare-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -269,6 +288,12 @@ html:not([data-theme="dark"]) .hotel .regime-box{border-color:#d2bf96;color:#403
 <section id="hoteis">
  <div class="sec-head"><h2>Resort por resort</h2><p>Fotos reais — o hotel, o quarto e o banheiro. Deslize ou use as setas do carrossel. O quarto indicado é o do orçamento; as fotos mostram o hotel e acomodações dele.</p></div>
  <div class="cards" id="cards"></div>
+</section>
+
+
+<section id="quadro-comparativo">
+ <div class="sec-head"><h2>Quadro comparativo: qual combina com vocês</h2><p>Os três resorts lado a lado, com a infraestrutura do site oficial e o que as avaliações recentes mostram. As notas são as gerais de cada fonte — Tripadvisor e Decolar não separam a nota dos últimos 6 meses — conferidas em 11/12/2026.</p></div>
+ <div class="compare-grid" id="compare-grid"></div>
 </section>
 
 <section id="natal">
@@ -372,6 +397,11 @@ var hotels=[
   desc:"Na Via Costeira, em Natal, o resort oferece ampla área de lazer e atividades para toda a família, com apartamentos novos e modernos. No orçamento, Apartamento Superior sem vista mar, em regime all inclusive.",
   near:["Praia da Via Costeira, em frente ao resort","Parque das Dunas, do outro lado da Via Costeira, com as trilhas do Bosque dos Namorados","Ponta Negra e o Morro do Careca, seguindo a orla"],
   total:"R$ 13.515,08",pp:"R$ 6.757,54",c10:"10x de R$ 1.351,51",b12:"12x de R$ 1.126,26",extra:"",
+  diff:["Resort novo: inaugurado em 01/02/2025, pé na areia na Via Costeira, com 360 quartos, 4 bares e 4 espaços gourmet, segundo o site oficial","Piscina de borda infinita aquecida, piscina principal com o Bar Marés — bebida sem sair da água —, piscina central aquecida e piscina infantil","All inclusive com refeições, petiscos, bebidas alcoólicas e não alcoólicas, coquetéis e destilados; o Jacumã, de cozinha contemporânea, funciona com reserva para estadias de 5 noites ou mais","Equipe de esporte e lazer, entretenimento diário, salão de jogos, Espaço Kids, academia climatizada e sauna a vapor inclusa; o SPA é pago, com agendamento"],
+  rev:'Nas avaliações datadas de <b style="display:inline;text-transform:none;letter-spacing:0;font-size:.9rem">setembro a dezembro de 2026</b> que lemos, os hóspedes elogiam a equipe educada e prestativa, a comida variada e farta, as noites temáticas, a música ao vivo, os quartos e as piscinas limpos e a recreação. Notas gerais das fontes, de todas as avaliações: <a href="https://www.tripadvisor.pt/Hotel_Review-g303518-d23815191-Reviews-Costeira_Palace_Beach_Resort_All_Inclusive-Natal_State_of_Rio_Grande_do_Norte.html" target="_blank" rel="noopener">Tripadvisor 4,7 (536 avaliações)</a> e <a href="https://www.decolar.com/hoteis/h-307162/costeira-palace-beach-resort-all-inclusive-natal?from_source=site&rid=4971&clickedPrice=BRL_1184&search_id=083264d0-a2c8-4be2-abf7-eb14dab32c84" target="_blank" rel="noopener">Decolar 8,9 (381 usuários)</a>.',
+  short:"Inaugurado em 2025, pé na areia, 4 bares e 4 espaços gourmet, piscinas aquecidas e de borda infinita, entretenimento diário, academia e sauna inclusa.",
+  revShort:"Avaliações de set a dez/2026 elogiam equipe, comida variada, música ao vivo e limpeza. Notas gerais: Tripadvisor 4,7 (536 avaliações) · Decolar 8,9 (381 usuários) — as mais altas das três opções nas duas fontes.",
+  profile:"Para o casal que quer o resort como destino: hotel novo, all inclusive completo e estrutura para passar o dia sem sair, sem se preocupar com conta de comida e bebida.",
   photos:[["costeira-resort.jpg","Vista aérea do Costeira Palace Beach Resort, na Via Costeira, com as piscinas e a praia"],["costeira-piscina.jpg","Piscina do Costeira Palace Beach Resort de frente para o mar"],["costeira-aerea.jpg","Fachada do Costeira Palace Beach Resort, com o mar ao fundo"],["costeira-quarto.jpg","Apartamento do Costeira Palace Beach Resort, em Natal"],["costeira-banheiro.webp","Banheiro do apartamento do Costeira Palace Beach Resort"],["costeira-banheiro-2.webp","Box do chuveiro do banheiro do Costeira Palace Beach Resort"]]},
  {id:"marsol",n:2,name:"Marsol Beach Resort",area:"Via Costeira",room:"Apartamento Standard vista parcial mar",regime:"Café da manhã, meia ou completa",addr:"Av. Senador Dinarte Mariz, 1567 · Natal — RN",
   site:"http://www.hotelmarsol.com.br/",siteLabel:"hotelmarsol.com.br",tag:"Menor valor",
@@ -379,12 +409,22 @@ var hotels=[
   near:["Praia da Via Costeira, em frente ao hotel","Parque das Dunas, do outro lado da Via Costeira, com as trilhas do Bosque dos Namorados","Ponta Negra e o Morro do Careca, seguindo a orla"],
   total:"R$ 7.744,32",pp:"R$ 3.872,16",c10:"10x de R$ 774,43",b12:"12x de R$ 645,36",
   extra:'<div class="regime-box"><b class="t">Meia pensão · adicional de R$ 980,00 para o casal</b><span class="rt">R$ 8.724,32</span> <span class="rp">R$ 4.362,16 por pessoa</span><br />Cartão 10x de R$ 872,43 · boleto 12x de R$ 727,03</div><div class="regime-box"><b class="t">Pensão completa · adicional de R$ 1.634,75 para o casal</b><span class="rt">R$ 9.379,07</span> <span class="rp">R$ 4.689,54 por pessoa</span><br />Cartão 10x de R$ 937,91 · boleto 12x de R$ 781,59</div>',
+  diff:["Parque aquático com 4 piscinas, sendo 2 para crianças, além de jacuzzi e equipe de recreação, segundo o site oficial","Restaurante Barreira D'Água, com buffet de culinária regional, Bar da piscina Raio de Sol e Praça Estrela do Mar, de petiscos e grelhados","Espaço Fitness, playground, Espaço Kids, área de jogos e quadra de futebol, tênis e vôlei de praia, em construção horizontal com área verde","Liberdade de regime: só café da manhã, meia pensão ou pensão completa — no site oficial, meia e completa são sem bebidas"],
+  rev:'Nas avaliações datadas de <b style="display:inline;text-transform:none;letter-spacing:0;font-size:.9rem">setembro a dezembro de 2026</b> que lemos, os hóspedes elogiam a recreação, os funcionários educados, a música ao vivo, as piscinas limpas, a hidroginástica e a alimentação. Notas gerais das fontes, de todas as avaliações: <a href="https://www.tripadvisor.pt/Hotel_Review-g303518-d307196-Reviews-or220-Hotel_Marsol_Beach_Resort-Natal_State_of_Rio_Grande_do_Norte.html" target="_blank" rel="noopener">Tripadvisor 4,5 de 5 (5.281 avaliações)</a> e <a href="https://www.decolar.com/hoteis/h-307433/marsol-beach-resort-natal?from_source=site&rid=4971&clickedPrice=BRL_403&search_id=5dce036a-eb9d-4121-9a5b-dc9ba1e86483" target="_blank" rel="noopener">Decolar 7,9 (1.650 usuários)</a>.',
+  short:"Parque aquático com 4 piscinas e jacuzzi, restaurante de buffet regional, bar da piscina, Espaço Fitness e quadras, em área verde de construção horizontal.",
+  revShort:"Avaliações de set a dez/2026 elogiam recreação, funcionários, música ao vivo e piscinas limpas. Notas gerais: Tripadvisor 4,5 de 5 (5.281 avaliações) · Decolar 7,9 (1.650 usuários).",
+  profile:"Para quem quer economizar e passear: é o menor valor do pacote, e com só o café da manhã vocês ficam livres para almoçar e jantar onde o passeio levar — ou fecham meia ou pensão completa se preferirem previsibilidade.",
   photos:[["marsol-piscina.jpg","Piscinas do Marsol Beach Resort entre coqueiros, com o mar ao fundo"],["marsol-quarto.jpg","Apartamento Standard do Marsol Beach Resort, em Natal, com vista para os coqueiros e o mar"],["marsol-quarto-2.jpg","Outro ângulo do Apartamento Standard do Marsol Beach Resort, com bancada, TV e frigobar"],["marsol-banheiro.webp","Banheiro do Apartamento Standard do Marsol Beach Resort, com bancada, espelho e box"]]},
  {id:"el-aram",n:3,name:"El Aram Imirá Beach Resort",area:"Via Costeira",room:"Standard Vista Jardim",regime:"All inclusive",addr:"Via Costeira Senador Dinarte Medeiros Mariz · Natal — RN",
   site:"https://elaramhoteis.com.br/hotel/hotel-all-inclusive-natal/",siteLabel:"elaramhoteis.com.br",tag:"",
   desc:"Resort à beira-mar, na Via Costeira de Natal, em regime all inclusive. No orçamento, quarto Standard Vista Jardim.",
   near:["Praia da Via Costeira, em frente ao resort","Parque das Dunas, do outro lado da Via Costeira, com as trilhas do Bosque dos Namorados","Ponta Negra e o Morro do Careca, seguindo a orla"],
   total:"R$ 9.957,00",pp:"R$ 4.978,50",c10:"10x de R$ 995,70",b12:"12x de R$ 829,75",extra:"",
+  diff:["Beira-mar na Via Costeira, com piscinas e bar molhado, restaurante, Wi-Fi gratuito e recepção 24 horas, segundo o site oficial","All inclusive 24 horas no site do hotel: Palhoça Petiscaria das 10h às 19h, bar da piscina das 10h às 19h, lanche da tarde e pizzaria das 18h às 5h","Música ao vivo de terça a domingo, karaokê na quinta e show de mágica no sábado","All inclusive por um valor bem abaixo do Costeira Palace neste orçamento"],
+  rev:'Nas avaliações datadas de <b style="display:inline;text-transform:none;letter-spacing:0;font-size:.9rem">dezembro de 2026</b> que conseguimos ler, os hóspedes elogiam os funcionários educados e prestativos, a recreação e a hidroginástica; as fontes não expuseram um conjunto amplo de avaliações datadas de junho a novembro para este hotel. Notas gerais das fontes, de todas as avaliações: <a href="https://www.tripadvisor.pt/Hotel_Review-g303518-d455998-Reviews-El_Aram_Imira_Beach_Resort-Natal_State_of_Rio_Grande_do_Norte.html" target="_blank" rel="noopener">Tripadvisor 4 de 5 (3.138 avaliações)</a> e <a href="https://www.decolar.com/hoteis/h-307419/el-aram-imira-beach-resort-natal" target="_blank" rel="noopener">Decolar 6,9 (1.518 usuários)</a>, com custo/benefício 8 na Decolar.',
+  short:"Beira-mar, piscinas com bar molhado, petiscaria, pizzaria das 18h às 5h e música ao vivo de terça a domingo.",
+  revShort:"Avaliações datadas de dez/2026 elogiam funcionários, recreação e hidroginástica. Notas gerais: Tripadvisor 4 de 5 (3.138 avaliações) · Decolar 6,9 (1.518 usuários) — as mais baixas das três, com custo/benefício 8 na Decolar.",
+  profile:"Para quem quer all inclusive gastando menos: comida e bebida resolvidas, pizzaria até a madrugada e preço de custo-benefício, sabendo que as avaliações gerais ficam abaixo das outras duas opções.",
   photos:[["el-aram-aerea.webp","Vista aérea do El Aram Imirá Beach Resort e da praia na Via Costeira, em Natal"],["el-aram-piscina.jpg","Piscina do El Aram Imirá Beach Resort à beira-mar, na Via Costeira, em Natal"],["el-aram-comum.jpg","Área comum do El Aram Imirá Beach Resort, com vista para o mar"],["el-aram-quarto.jpg","Quarto Standard Vista Jardim do El Aram Imirá Beach Resort, em Natal"],["el-aram-banheiro.jpg","Banheiro do quarto do El Aram Imirá Beach Resort, com bancada de granito preto, espelho e secador de cabelo"]]}
 ];
 
@@ -406,7 +446,7 @@ document.getElementById("cards").innerHTML=hotels.map(function(h){
   '<div class="hotel-body"><div class="hotel-head"><h3>'+h.name+'</h3><p class="addr">'+h.addr+'</p></div>'+
   '<div class="badges"><span class="badge hot">'+h.room+'</span><span class="badge">'+h.regime+'</span><span class="badge">7 noites</span><span class="badge">'+h.area+'</span></div>'+
   '<p class="desc">'+h.desc+'</p>'+
-  '<div class="mini"><div><b>O que tem para fazer perto</b><ul>'+near+'</ul></div></div>'+
+  '<div class="mini"><div><b>Diferenciais</b><ul>'+h.diff.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul><p class="rev">'+h.rev+'</p></div><div><b>O que tem para fazer perto</b><ul>'+near+'</ul></div></div>'+
   '<a class="site-link" href="'+h.site+'" target="_blank" rel="noopener">Site oficial do hotel · '+h.siteLabel+'</a>'+
   '<div class="price"><div class="p-lbl">Pacote completo · 2 adultos'+(h.id==="marsol"?' · com café da manhã':'')+'</div>'+
   '<div class="p-total">'+h.total+'</div><div class="p-pp">'+h.pp+' <small style="color:var(--ink-soft);font-weight:600;font-size:.85rem">por pessoa</small></div>'+
@@ -415,6 +455,16 @@ document.getElementById("cards").innerHTML=hotels.map(function(h){
   '<div><span>Boleto Santander / Multicrédito</span><b>'+h.b12+'</b></div>'+
   '<div><span>Sem entrada e sem juros</span><b>voos + hotel + traslado</b></div></div>'+h.extra+
   '</div></div></article>';
+}).join("");
+
+document.getElementById("compare-grid").innerHTML=hotels.map(function(h){
+ return '<article class="compare-card"><div class="cmp-num">'+h.n+'</div><h3>'+h.name+'</h3><dl>'+
+ '<div><dt>Regime</dt><dd>'+h.regime+(h.id==="marsol"?' — meia e completa sem bebidas, segundo o site oficial':'')+'</dd></div>'+
+ '<div><dt>Quarto do orçamento</dt><dd>'+h.room+' · 7 noites</dd></div>'+
+ '<div><dt>Infraestrutura e diferenciais</dt><dd>'+h.short+'</dd></div>'+
+ '<div><dt>Avaliações recentes</dt><dd>'+h.revShort+'</dd></div>'+
+ '<div><dt>Valor do pacote · 2 adultos'+(h.id==="marsol"?' · com café':'')+'</dt><dd><span class="c-price">'+h.total+'</span><br /><span class="c-pp">'+h.pp+' por pessoa</span><br />Cartão '+h.c10+' · boleto '+h.b12+(h.id==="marsol"?'<br />Meia pensão R$ 8.724,32 · pensão completa R$ 9.379,07':'')+'</dd></div>'+
+ '</dl><div class="profile"><b>Atende melhor</b>'+h.profile+'</div></article>';
 }).join("");
 
 document.querySelectorAll("[data-carousel]").forEach(function(c){
