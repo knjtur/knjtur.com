@@ -55,6 +55,15 @@ h1 .alt{display:block;color:#D96F00;font-style:italic;font-weight:700}
 .intro{max-width:620px;margin:20px auto 0;font-size:17.5px;line-height:1.6;color:#3D372C}
 .intro strong{color:var(--ink)}
 
+/* ---------- Aviso gov.br ---------- */
+.govbr-alert{
+  margin:28px auto 0;max-width:920px;text-align:center;
+  background:var(--orange-soft);border:1.5px solid var(--orange);border-radius:var(--radius);
+  padding:20px 28px;color:#3D2A08;font-size:16.5px;line-height:1.65;
+}
+.govbr-alert strong{color:var(--orange-dark)}
+@media (max-width:640px){.govbr-alert{padding:17px 18px;font-size:16px}}
+
 /* ---------- Progresso ---------- */
 .progress-card{
   position:sticky;top:10px;z-index:30;margin:26px 0 18px;
@@ -256,6 +265,8 @@ footer .place{margin:6px 0 0}
 
 <main class="wrap">
 
+  <p class="govbr-alert"><strong>Novo a partir de 14/12/2026:</strong> o pedido de passaporte é feito em formulário integrado ao gov.br. Cada solicitante precisa ter conta gov.br própria, nível bronze ou superior, inclusive crianças e adolescentes, cada um com o seu cadastro. Não envie sua senha para ninguém; a KNJ TUR orienta você no atendimento.</p>
+
   <div class="progress-card" aria-live="polite">
     <div class="progress-top">
       <strong id="progressTitle">Dados do solicitante</strong>
@@ -263,7 +274,7 @@ footer .place{margin:6px 0 0}
     </div>
     <div class="bar" role="progressbar" aria-label="Progresso do preenchimento" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0" id="progressBarWrap"><i id="progressBar"></i></div>
     <div class="progress-sub">
-      <span id="docsCount">Documentos marcados: 0 de 6</span>
+      <span id="docsCount">Documentos marcados: 0 de 7</span>
       <button type="button" class="link-btn" id="toggleMissing" aria-expanded="false">Ver o que falta</button>
     </div>
     <div class="missing-panel" id="missingPanel"></div>
@@ -423,6 +434,7 @@ footer .place{margin:6px 0 0}
     ["endereco","Endereço"],["cep","CEP"],["cidade","Cidade"],["uf","UF"]
   ];
   var DOCUMENTOS = [
+    "Conta gov.br própria ativa, nível bronze ou superior (crianças e adolescentes também, cada um com a sua).",
     "Documentos originais — cópias não são aceitas, nem autenticadas",
     "Documento de identidade original com foto (RG, CNH ou Carteira de Trabalho)",
     "CPF — se não estiver no documento",
