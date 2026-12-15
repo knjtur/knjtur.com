@@ -364,7 +364,13 @@ section[id]{scroll-margin-top:72px}
 .preview{background:rgba(255,255,255,.94)}
 html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
-  </head>
+  <meta http-equiv="Cache-Control" content="no-cache">
+<style>/* KNJ 2026-12-15 revisao: barra sempre visivel, sem depender de cache/JS */
+.knj-topbar{display:block!important;position:sticky!important;top:0!important;z-index:65!important;visibility:visible!important;opacity:1!important}
+.knj-topbar nav{display:flex!important;visibility:visible!important}
+.knj-topbar nav a{display:inline-flex!important}
+</style>
+</head>
   <body>
 
     <!-- Logo KNJ TUR fixo no canto superior esquerdo -->
