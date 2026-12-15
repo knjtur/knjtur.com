@@ -297,6 +297,45 @@ html[data-theme="dark"] .hprice{background:#0e0d0b;border-color:var(--orange)}
 @media(max-width:860px){.carousel .track img{height:250px}}
 @media(max-width:560px){.carousel .track img{height:228px}.hotel-body{padding:19px 17px 21px}.hprice{padding:18px 14px}.hprice .p-total{font-size:clamp(1.8rem,9vw,2.2rem)}}
 .price .p-grid{max-width:760px}.price .p-grid .v{font-size:clamp(1.7rem,4vw,2.2rem)}
+
+/* Paleta e voos/bagagem restaurados do código original Talita e cotações antigas */
+:root{--bg:#f6f3ec;--bg-soft:#efe9db;--card:#fff;--card-2:#faf6ec;--line:#e3ddd0;--ink:#16130e;--ink-soft:#4a453c;--ink-mute:#6b655a;--orange:#f88800;--orange-dark:#b86200;--warn-bg:#fff1de;--ok:#147a3d}
+html[data-theme="dark"]{--bg:#0b0b0c;--bg-soft:#121214;--card:#17171a;--card-2:#1d1d21;--line:#2b2b30;--ink:#f5f1e8;--ink-soft:#c9c4b8;--ink-mute:#9a958a;--orange:#f88800;--orange-dark:#ffb35c;--warn-bg:#1c150a;--ok:#7fc97f}
+body{background:var(--bg);color:var(--ink)}
+.hero::after{background:linear-gradient(180deg,rgba(246,243,236,.86) 0%,rgba(246,243,236,.78) 45%,rgba(246,243,236,.95) 86%,#f6f3ec 99%)}
+html[data-theme="dark"] .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.68) 0%,rgba(5,5,6,.44) 48%,rgba(11,11,12,.96) 100%)}
+.panel,.hotel,html:not([data-theme="dark"]) .hotel,.day,.stay,.tour,.attr,.cmp{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.flight,.tl,.pay-card,.p-grid>div{background:var(--card-2);border:1px solid var(--line)}
+.mini div,html:not([data-theme="dark"]) .mini div{background:var(--bg-soft);border:1px solid var(--line)}
+.fact{background:rgba(255,255,255,.92);border:1px solid var(--line)}
+html[data-theme="dark"] .fact{background:rgba(15,15,17,.82);border-color:rgba(255,255,255,.16);color:var(--ink)}
+.price,.hprice,.flight-price{background:#fff8ec;border:1.5px solid var(--orange)}
+.alert,.bag,.missing{background:#fff1de;border:1.5px solid var(--orange)}
+html[data-theme="dark"] .price,html[data-theme="dark"] .hprice,html[data-theme="dark"] .flight-price{background:#0e0d0b;border-color:var(--orange)}
+html[data-theme="dark"] .alert,html[data-theme="dark"] .bag,html[data-theme="dark"] .missing{background:#1c150a;border-color:var(--orange);color:var(--ink)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .hotel,html[data-theme="dark"] .day,html[data-theme="dark"] .stay,html[data-theme="dark"] .tour{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .flight,html[data-theme="dark"] .tl,html[data-theme="dark"] .pay-card,html[data-theme="dark"] .p-grid>div{background:var(--card-2);border-color:var(--line)}
+footer{border-top:1px solid var(--line);color:var(--ink-mute)}
+.site-link{border:1.5px solid var(--orange);color:var(--orange-dark);background:transparent}
+.flight{border-radius:14px;padding:22px;text-align:center}
+.flight .k{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dark)}
+.flight h3{font-size:1.35rem;margin:6px 0 14px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.route .code{font-size:clamp(1rem,2.2vw,1.38rem);font-weight:700;line-height:1.15;white-space:nowrap}
+.route .time{font-size:1.2rem;font-weight:700;color:var(--orange-dark);margin-top:4px}
+.route .arrow{color:var(--orange);font-size:1.4rem;font-weight:700}
+.flight .meta{margin:16px 0 0;color:var(--ink-soft);font-size:.92rem}
+.flight-bag{margin:18px auto 0;text-align:center;color:var(--ink-soft);font-size:.98rem}
+.flight-bag b{color:var(--ink)}
+.flight-price{margin-top:20px;border-radius:14px;padding:20px;text-align:center}
+#bagagem .alert{margin-top:0;margin-bottom:20px;padding:18px 20px;font-size:1.02rem;color:var(--ink)}
+.bag-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#bagagem .bag{margin-top:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink)}
+#bagagem .bag h3{font-size:1.3rem}#bagagem .bag .dims{font-size:1.35rem;font-weight:700;color:var(--orange-dark);margin:10px 0 4px}
+#bagagem .bag p{color:var(--ink-soft);margin:7px auto 0;max-width:42ch;font-size:.94rem}
+#bagagem .bag svg{margin:4px auto 8px}
+@media(max-width:860px){.bag-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.flight{padding:20px 16px}.route{gap:6px}.route .code{font-size:clamp(.82rem,4vw,.98rem)}}
 </style>
 </head>
 <body>
@@ -336,23 +375,31 @@ html[data-theme="dark"] .hprice{background:#0e0d0b;border-color:var(--orange)}
 <main class="wrap">
 
 <section id="voos">
- <div class="sec-head"><h2>Voos</h2>
- <p>Voos diretos da LATAM para 6 adultos, em classe econômica, família LIG.</p></div>
- <div class="flights">
-  <article class="flight">
-   <div class="k">Ida · Terça-feira · 13/07/2027</div>
-   <h3>LATAM · LA 4742</h3>
-   <div class="leg"><div><div class="code">GRU<br />Guarulhos</div><div class="time">06h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">SLZ<br />São Luís</div><div class="time">10h20</div></div></div>
-   <p class="flight-details"><b>Voo direto · 3h25</b><br />Econômica · família LIG<br />Bagagem por adulto: artigo pessoal de até 10 kg (45 × 35 × 20 cm) e bagagem de mão de até 12 kg (55 × 35 × 25 cm). <b>Sem bagagem despachada.</b></p>
-  </article>
-  <article class="flight">
-   <div class="k">Volta · Terça-feira · 20/07/2027</div>
-   <h3>LATAM · LA 4501</h3>
-   <div class="leg"><div><div class="code">SLZ<br />São Luís</div><div class="time">18h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">GRU<br />Guarulhos</div><div class="time">22h35</div></div></div>
-   <p class="flight-details"><b>Voo direto · 3h40</b><br />Econômica · família LIG<br />Bagagem por adulto: artigo pessoal de até 10 kg (45 × 35 × 20 cm) e bagagem de mão de até 12 kg (55 × 35 × 25 cm). <b>Sem bagagem despachada.</b></p>
-  </article>
+ <div class="sec-head"><h2>Os voos</h2><p>LATAM, econômica, família LIG, sem escalas nos dois trechos.</p></div>
+ <div class="panel">
+  <div class="flights">
+   <article class="flight"><div class="k">Ida · terça-feira, 13/07/2027</div><h3>LATAM · LA 4742 · direto</h3>
+    <div class="route"><div><div class="code">GRU Guarulhos</div><div class="time">06h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">SLZ São Luís</div><div class="time">10h20</div></div></div>
+    <p class="meta">Sem escalas · 3h25 de voo</p></article>
+   <article class="flight"><div class="k">Volta · terça-feira, 20/07/2027</div><h3>LATAM · LA 4501 · direto</h3>
+    <div class="route"><div><div class="code">SLZ São Luís</div><div class="time">18h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">GRU Guarulhos</div><div class="time">22h35</div></div></div>
+    <p class="meta">Sem escalas · 3h40 de voo</p></article>
+  </div>
+  <p class="flight-bag"><b>Bagagem:</b> 1 artigo pessoal + 1 bagagem de mão por passageiro · <b>sem bagagem despachada</b></p>
+  <div class="flight-price"><div class="p-lbl">Valor dos voos · 6 adultos</div><div class="v">R$ 13.364,52</div><p>R$ 2.227,42 por pessoa. Valor dos voos apresentado separadamente dos serviços terrestres.</p></div>
  </div>
- <div class="flight-price"><div class="p-lbl">Valor dos voos · 6 adultos</div><div class="v">R$ 13.364,52</div><p>R$ 2.227,42 por pessoa. Valor dos voos apresentado separadamente dos serviços terrestres.</p></div>
+</section>
+
+<section id="bagagem">
+ <div class="sec-head"><h2>Bagagem: atenção</h2><p>Confira o que já está incluído na passagem.</p></div>
+ <div class="panel">
+  <div class="alert"><b>Este orçamento não tem bagagem despachada.</b><br />Cada passageiro leva <b>1 bagagem de mão + 1 artigo pessoal</b>, nas regras da LATAM.</div>
+  <div class="bag-grid">
+   <article class="bag"><svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg><h3>Bagagem de mão</h3><div class="dims">55 × 35 × 25 cm · até 12 kg</div><p>Altura × comprimento × largura, <b>incluindo bolsos, rodinhas e alças</b>. Vai no compartimento superior da cabine.</p></article>
+   <article class="bag"><svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><path d="M28 30c0-14 30-14 30 0" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="16" y="30" width="54" height="62" rx="14" fill="#16130e"/><rect x="29" y="58" width="28" height="24" rx="7" fill="#f88800"/></svg><h3>Artigo pessoal</h3><div class="dims">45 × 35 × 20 cm · até 10 kg</div><p>Bolsa ou mochila, incluindo bolsos e alças. Vai <b>embaixo do assento da frente</b>.</p></article>
+  </div>
+  <p class="note">Regras de bagagem de mão e artigo pessoal da <a href="https://www.latamairlines.com/es/pt/experiencia/prepare-sua-viagem/bagagem/bagagem-de-mao" target="_blank" rel="noopener">LATAM Airlines</a>, conferidas em 15/12/2026; podem mudar até a viagem.</p>
+ </div>
 </section>
 
 
