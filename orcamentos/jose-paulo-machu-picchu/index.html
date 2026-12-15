@@ -437,6 +437,13 @@ section[id]{scroll-margin-top:72px}
 .hero-inner{padding-top:42px!important}
 @media(max-width:860px){.knj-topbar-brand{display:none}.hero-inner{padding-top:36px!important}}
 @media(max-width:560px){.knj-topbar-inner{padding:5px 66px 5px 68px;min-height:56px}.knj-topbar nav a{font-size:.72rem;letter-spacing:.09em;padding:9px 9px}.fixed-logo{left:10px!important}.theme-btn{right:10px!important}section[id]{scroll-margin-top:68px}}
+
+.knj-topbar{position:sticky}
+.knj-topbar-more{position:absolute;top:50%;right:68px;transform:translateY(-50%);z-index:66;display:none;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;border:1px solid var(--orange);border-radius:50%;background:var(--card);color:var(--orange-dark,var(--orange-soft));cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.knj-topbar.has-more .knj-topbar-more{display:inline-flex}
+.knj-topbar.has-more .knj-topbar-inner{padding-right:104px}
+.knj-topbar-more:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:560px){.knj-topbar-more{right:62px}.knj-topbar.has-more .knj-topbar-inner{padding-right:98px}}
 </style>
 </head>
 <body>
@@ -456,7 +463,7 @@ section[id]{scroll-margin-top:72px}
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="Mudar para fundo preto" title="Fundo preto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#voos">Passagens</a><a href="#comparativo">Resumo</a><a href="#resumo-passeios">Valores</a><a href="#hoteis">Hotéis</a><a href="#machu-picchu">Machu Picchu</a><a href="#vinicunca">Vinicunca</a><a href="#pagamento">Pagamento</a><a href="#condicoes">Condições</a></nav></div></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#voos">Passagens</a><a href="#comparativo">Resumo</a><a href="#resumo-passeios">Valores</a><a href="#hoteis">Hotéis</a><a href="#machu-picchu">Machu Picchu</a><a href="#vinicunca">Vinicunca</a><a href="#pagamento">Pagamento</a><a href="#condicoes">Condições</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <header class="hero">
  <img class="bg" src="https://images.pexels.com/photos/1570610/pexels-photo-1570610.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" alt="Machu Picchu, Cusco" />
  <div class="hero-inner">
@@ -622,6 +629,13 @@ document.querySelectorAll(".visual-carousel").forEach(function(c){
  window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 });
 
+</script>
+<script>
+(function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
+function fit(){var max=nav.scrollWidth-nav.clientWidth;bar.classList.toggle("has-more",max>4&&nav.scrollLeft<max-4);}
+btn.addEventListener("click",function(){nav.scrollBy({left:Math.max(140,nav.clientWidth*.6),behavior:"smooth"});});
+nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{passive:true});
+window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
 </script>
 </body>
 </html>
