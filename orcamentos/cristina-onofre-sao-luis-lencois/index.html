@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="Orçamento KNJ TUR — São Luís e Lençóis Maranhenses, cliente Cristina Onofre: voos e pacote privativo de serviços, 13 a 20 de julho de 2027, 8 dias e 7 noites, 6 adultos." />
+<meta name="description" content="Orçamento KNJ TUR — São Luís e Lençóis Maranhenses, cliente Cristina Onofre: voos, hospedagens e pacote privativo de serviços, 13 a 20 de julho de 2027, 8 dias e 7 noites, 6 adultos." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Orçamento — São Luís e Lençóis Maranhenses | KNJ TUR" />
 <meta property="og:description" content="Cliente Cristina Onofre: 13 a 20 de julho de 2027, 8 dias e 7 noites, 6 adultos." />
@@ -261,6 +261,42 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
 .flight-price{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;text-align:center}
 .flight-price .v{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;line-height:1.1}
 .flight-price p{color:var(--ink-soft);margin:6px 0 0}
+
+/* Hotéis Cristina 2026-12-15: padrão KNJ, contornos originais */
+.panel,.flight,.day,.tl,.stay,.tour,.p-grid>div,.fact,.badge,html[data-theme="dark"] .panel,html[data-theme="dark"] .flight,html[data-theme="dark"] .day,html[data-theme="dark"] .tl,html[data-theme="dark"] .stay,html[data-theme="dark"] .tour,html[data-theme="dark"] .p-grid>div,html[data-theme="dark"] .badge{border:1px solid var(--line)}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
+html:not([data-theme="dark"]) .hotel{background:#f2ead9;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+html[data-theme="dark"] .hotel{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.carousel{position:relative;background:#222}
+.carousel .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel .track::-webkit-scrollbar{display:none}
+.carousel .track img{flex:0 0 100%;width:100%;height:285px;object-fit:cover;scroll-snap-align:start}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,10,11,.66);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;z-index:3}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
+.car-count{position:absolute;right:12px;bottom:10px;background:rgba(10,10,11,.8);color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;z-index:3}
+.hotel-body{padding:23px;display:flex;flex-direction:column;gap:16px;flex:1}
+.hotel-head{text-align:center}.hotel h3{font-size:1.5rem;text-wrap:balance}
+.hotel .when{color:var(--orange-dark);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-bottom:6px}
+.desc{color:var(--ink-soft);font-size:.96rem;margin:0}
+.mini{display:grid;gap:10px}
+.mini div{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.92rem;color:var(--ink-soft)}
+html:not([data-theme="dark"]) .mini div{background:rgba(255,255,255,.55)}
+.mini b{color:var(--ink);display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.mini ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.site-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--orange);color:var(--orange-dark);text-decoration:none;font-weight:700;border-radius:12px;padding:9px 16px;text-align:center}
+html[data-theme="dark"] .site-link{color:#ffb35c}
+.hprice{margin-top:auto;background:#fff8ec;border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
+html[data-theme="dark"] .hprice{background:#0e0d0b;border-color:var(--orange)}
+.hprice .p-total{font-size:2.2rem}
+.p-pp{font-size:1.1rem;font-weight:700;color:var(--orange-dark);margin-top:4px}
+.dest{margin-top:38px}.dest:first-of-type{margin-top:0}
+.dest>h3{font-size:clamp(1.35rem,3vw,1.7rem);text-align:center;margin-bottom:6px}
+.dest>.dest-sub{text-align:center;color:var(--ink-soft);margin:0 auto 20px;max-width:72ch}
+.note{font-size:.92rem;color:var(--ink-mute);text-align:center;margin:22px auto 0;max-width:82ch}
+@media(min-width:861px){.cards>.hotel:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}}
+@media(max-width:860px){.carousel .track img{height:250px}}
+@media(max-width:560px){.carousel .track img{height:228px}.hotel-body{padding:19px 17px 21px}.hprice{padding:18px 14px}.hprice .p-total{font-size:clamp(1.8rem,9vw,2.2rem)}}
+.price .p-grid{max-width:760px}.price .p-grid .v{font-size:clamp(1.7rem,4vw,2.2rem)}
 </style>
 </head>
 <body>
@@ -287,7 +323,7 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
   <p class="brand"><b>KNJ TUR</b> &nbsp;·&nbsp; Agência de Turismo</p>
   <h1>São Luís e <em>Lençóis Maranhenses</em></h1>
   <p class="client">Cliente: <b>Cristina Onofre</b></p>
-  <p class="sub"><b>Orçamento</b> com voos e pacote privativo de serviços em São Luís, Barreirinhas, Atins e Santo Amaro do Maranhão, com traslados e passeios dia a dia.</p>
+  <p class="sub"><b>Orçamento</b> com voos, hospedagens e pacote privativo de serviços em São Luís, Barreirinhas, Atins e Santo Amaro do Maranhão, com traslados e passeios dia a dia.</p>
   <div class="hero-facts">
    <div class="fact"><span>13 a 20/07/2027</span> · 8 dias e 7 noites</div>
    <div class="fact"><span>6 adultos</span></div>
@@ -305,25 +341,35 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
  <div class="flights">
   <article class="flight">
    <div class="k">Ida · Terça-feira · 13/07/2027</div>
-   <h3>LATAM LA4742</h3>
+   <h3>LATAM · LA 4742</h3>
    <div class="leg"><div><div class="code">GRU<br />Guarulhos</div><div class="time">06h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">SLZ<br />São Luís</div><div class="time">10h20</div></div></div>
-   <p class="flight-details"><b>Voo direto · 3h25</b><br />Econômica · família LIG<br />Sem bagagem despachada indicada por adulto</p>
+   <p class="flight-details"><b>Voo direto · 3h25</b><br />Econômica · família LIG<br />Bagagem por adulto: artigo pessoal de até 10 kg (45 × 35 × 20 cm) e bagagem de mão de até 12 kg (55 × 35 × 25 cm). <b>Sem bagagem despachada.</b></p>
   </article>
   <article class="flight">
    <div class="k">Volta · Terça-feira · 20/07/2027</div>
-   <h3>LATAM LA4501</h3>
+   <h3>LATAM · LA 4501</h3>
    <div class="leg"><div><div class="code">SLZ<br />São Luís</div><div class="time">18h55</div></div><div class="arrow" aria-hidden="true">→</div><div><div class="code">GRU<br />Guarulhos</div><div class="time">22h35</div></div></div>
-   <p class="flight-details"><b>Voo direto · 3h40</b><br />Econômica · família LIG<br />Sem bagagem despachada indicada por adulto</p>
+   <p class="flight-details"><b>Voo direto · 3h40</b><br />Econômica · família LIG<br />Bagagem por adulto: artigo pessoal de até 10 kg (45 × 35 × 20 cm) e bagagem de mão de até 12 kg (55 × 35 × 25 cm). <b>Sem bagagem despachada.</b></p>
   </article>
  </div>
  <div class="flight-price"><div class="p-lbl">Valor dos voos · 6 adultos</div><div class="v">R$ 13.364,52</div><p>R$ 2.227,42 por pessoa. Valor dos voos apresentado separadamente dos serviços terrestres.</p></div>
+</section>
+
+
+<section id="hospedagens">
+ <div class="sec-head"><h2>Hospedagens</h2>
+ <p>Opções por destino, do menor para o maior valor, para 6 adultos em 3 quartos duplos. Valores por quarto duplo e por pessoa, com café da manhã, apresentados separadamente dos voos e dos serviços terrestres.</p></div>
+ <div class="dest"><h3>São Luís</h3><p class="dest-sub">13 a 15 de julho de 2027 · 2 noites</p><div class="cards"><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://dimg04.c-ctrip.com/images/0224o120009tjn3mfD55A_C_750_340_Q70.jpg" alt="Frente do Rede Andrade SLZ" loading="lazy" /><img src="https://z.cdrst.com/foto/hotel-sf/c6a6/granderesp/rede-andrade-slz-habitacion-13fe706b.jpg" alt="Quarto twin do Rede Andrade SLZ" loading="lazy" /><img src="https://images.trvl-media.com/lodging/7000000/6110000/6107000/6106985/5b483ef7.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Rede Andrade SLZ" loading="lazy" /><img src="https://images.trvl-media.com/lodging/7000000/6110000/6107000/6106985/581e9edb.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Rede Andrade SLZ" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">São Luís · 13 a 15/07/2027 · 2 noites</div><h3>Rede Andrade SLZ</h3><p class="addr">Av. Coronel Colares Moreira, 14, Jardim Renascença, São Luís</p></div><div class="mini"><div><b>Quarto cotado</b>Apartamento Standard Duplo Twin, com <b>2 camas twin</b>.</div><div><b>Diferenciais</b><ul><li>Piscina externa e academia</li><li>Recepção 24 horas e Wi-Fi</li><li>Quartos com ar-condicionado, frigobar e banheiro privativo</li></ul></div><div><b>Por perto</b>Tropical Shopping a cerca de 9 minutos a pé e Lagoa da Jansen na região do Renascença.</div></div><a class="site-link" href="https://redeandradeslz.com.br/" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 526,40</div><div class="p-pp">R$ 263,20 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://irp.cdn-website.com/765993dd/dms3rep/multi/opt/brisamar-banner-1920w.webp" alt="Vista externa do Brisamar Hotel e Spa" loading="lazy" /><img src="https://images.trvl-media.com/lodging/3000000/2360000/2353700/2353693/6f8d67de.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Brisamar Hotel e Spa" loading="lazy" /><img src="https://images.trvl-media.com/lodging/3000000/2360000/2353700/2353693/5a41a01d.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Brisamar Hotel e Spa" loading="lazy" /><img src="https://images.trvl-media.com/lodging/3000000/2360000/2353700/2353693/a8d849df.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Banheiro do Brisamar Hotel e Spa" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">São Luís · 13 a 15/07/2027 · 2 noites</div><h3>Brisamar Hotel &amp; Spa São Luís</h3><p class="addr">Av. São Marcos, 12, Ponta d’Areia, São Luís</p></div><div class="mini"><div><b>Quarto cotado</b>Apartamento Standard.</div><div><b>Diferenciais</b><ul><li>De frente para a orla da Ponta d’Areia, com piscinas adulto e infantil, sauna e bar</li><li>SPA Serena, com serviços à parte</li><li>Restaurante Casa de Juja e serviço de quarto 24 horas</li><li>Quartos com varanda privativa e ar-condicionado</li></ul></div><div><b>Por perto</b>Lagoa da Jansen a cerca de 7 minutos a pé e Centro Histórico a cerca de 5 km.</div></div><a class="site-link" href="http://www.brisamar.com.br/" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 1.391,71</div><div class="p-pp">R$ 695,86 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://irp.cdn-website.com/fb21f8a1/dms3rep/multi/opt/BT+Sao+Luis+Piscina+%283%29-1920w.jpg" alt="Piscina e prédio do Blue Tree Premium São Luís" loading="lazy" /><img src="https://images.trvl-media.com/lodging/2000000/1560000/1550400/1550314/d401f334.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto Classic Twin do Blue Tree Premium São Luís" loading="lazy" /><img src="https://images.trvl-media.com/lodging/2000000/1560000/1550400/1550314/5a6a67bf.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto Classic do Blue Tree Premium São Luís" loading="lazy" /><img src="https://z.cdrst.com/foto/hotel-sf/bcc6/granderesp/blue-tree-premium-sao-luis-general-15c0a4dd.jpg" alt="Banheiro do Blue Tree Premium São Luís" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">São Luís · 13 a 15/07/2027 · 2 noites</div><h3>Blue Tree Premium São Luís</h3><p class="addr">Avenida Nagib Haickel, 01, Praia do Calhau, São Luís</p></div><div class="mini"><div><b>Quarto cotado</b>Classic Twin, com <b>2 camas twin</b>.</div><div><b>Diferenciais</b><ul><li>Piscina com bar, fitness center e bosque de frente para o mar</li><li>Restaurante, lobby bar e serviço de quarto 24 horas</li><li>Quadra de tênis e campo de futebol e vôlei, conforme condições do hotel</li></ul></div><div><b>Por perto</b>Na região da Praia do Calhau, com restaurantes a poucos minutos a pé.</div></div><a class="site-link" href="https://www.bluetree.com.br/hotel/blue-tree-towers-sao-luis" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 1.664,65</div><div class="p-pp">R$ 832,33 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article></div></div>
+ <div class="dest"><h3>Barreirinhas</h3><p class="dest-sub">15 a 17 de julho de 2027 · 2 noites</p><div class="cards"><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://images.trvl-media.com/lodging/5000000/4140000/4132500/4132425/9de1babe.jpg?impolicy=resizecrop&amp;rw=297&amp;ra=fit" alt="Área externa do Gran Lençóis Flat Residence" loading="lazy" /><img src="https://images.trvl-media.com/lodging/5000000/4140000/4132500/4132425/a864dc7f.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Gran Lençóis Flat Residence" loading="lazy" /><img src="https://images.trvl-media.com/lodging/5000000/4140000/4132500/4132425/35c33f99.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Gran Lençóis Flat Residence" loading="lazy" /><img src="https://images.trvl-media.com/lodging/5000000/4140000/4132500/4132425/9584d7a7.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto do Gran Lençóis Flat Residence" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">Barreirinhas · 15 a 17/07/2027 · 2 noites</div><h3>Gran Lençóis Flat Residence</h3><p class="addr">Estrada de São Domingos, s/n, Boa Vista, Barreirinhas</p></div><div class="mini"><div><b>Quarto cotado</b>Standard Room.</div><div><b>Diferenciais</b><ul><li>Às margens do Rio Preguiças</li><li>Piscinas externa e infantil, sauna, academia e sala de jogos</li><li>Dois restaurantes no local</li><li>Quartos com ar-condicionado, frigobar, Wi-Fi e varanda</li></ul></div><div><b>Por perto</b>Cais de Barreirinhas e Centro de Artesanato a cerca de 6 minutos de carro.</div></div><a class="site-link" href="https://granlencoisflat.com/" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 2.331,82</div><div class="p-pp">R$ 1.165,91 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article></div></div>
+ <div class="dest"><h3>Santo Amaro do Maranhão</h3><p class="dest-sub">17 a 19 de julho de 2027 · 2 noites</p><div class="cards"><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://images.trvl-media.com/lodging/108000000/107760000/107753800/107753764/80de887f.jpg?impolicy=resizecrop&amp;rw=297&amp;ra=fit" alt="Entrada da Santa Areia Lençóis Pousada" loading="lazy" /><img src="https://images.trvl-media.com/lodging/108000000/107760000/107753800/107753764/08287a4f.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto triplo padrão da Santa Areia Lençóis Pousada" loading="lazy" /><img src="https://images.trvl-media.com/lodging/108000000/107760000/107753800/107753764/634e2c70.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto da Santa Areia Lençóis Pousada" loading="lazy" /><img src="https://images.trvl-media.com/lodging/108000000/107760000/107753800/107753764/a41883bd.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Quarto da Santa Areia Lençóis Pousada" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">Santo Amaro · 17 a 19/07/2027 · 2 noites</div><h3>Santa Areia Lençóis Pousada</h3><p class="addr">Rua São Raimundo, s/n, Santo Amaro do Maranhão</p></div><div class="mini"><div><b>Quarto cotado</b>Standard Triple, com cama queen e cama extra, ocupado por 2 adultos.</div><div><b>Diferenciais</b><ul><li>Piscina externa com bar da piscina</li><li>Restaurante no local, terraço e jardim</li><li>Quartos com ar-condicionado, Wi-Fi e frigobar</li></ul></div></div><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 1.641,70</div><div class="p-pp">R$ 820,85 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://media.staticontent.com/media/pictures/2d1c7242-b4cc-4613-a68e-c4d059442aa2" alt="Área externa e piscinas do Chalé Murici Lençóis" loading="lazy" /><img src="https://irp.cdn-website.com/14aa921e/dms3rep/multi/APARTAMENTO+DUPLO+-+TRIPLO+SUPERIOR.jpeg" alt="Apartamento Duplo e Triplo Superior do Chalé Murici Lençóis" loading="lazy" /><img src="https://irp.cdn-website.com/14aa921e/dms3rep/multi/APARTAMENTO+CHAL%C3%89+TRIPLO+SUPERIOR.jpeg" alt="Apartamento Chalé Triplo Superior do Chalé Murici Lençóis" loading="lazy" /><img src="https://images.trvl-media.com/lodging/88000000/87230000/87220200/87220188/d4c3b3df.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Banheiro do Chalé Murici Lençóis" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">Santo Amaro · 17 a 19/07/2027 · 2 noites</div><h3>Chalé Murici Lençóis</h3><p class="addr">Travessa Beira Rio, 01, Santo Amaro do Maranhão</p></div><div class="mini"><div><b>Quarto cotado</b>Superior Triple, com cama king e cama de solteiro, ocupado por 2 adultos.</div><div><b>Diferenciais</b><ul><li>Duas piscinas, jardim e bar</li><li>Restaurante de culinária regional</li><li>Quadra de beach tennis e academia</li></ul></div><div><b>Por perto</b>Rio Alegre a cerca de 150 metros e primeiras dunas do Parque Nacional dos Lençóis Maranhenses a cerca de 1 km.</div></div><a class="site-link" href="http://www.chalemuricilencois.com.br/" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 2.242,88</div><div class="p-pp">R$ 1.121,44 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article><article class="hotel"><div class="carousel" data-carousel><div class="track"><img src="https://media.staticontent.com/media/pictures/999746d1-7bfc-4f4c-a8af-bb1d37edb04b" alt="Área externa e piscina da Vila do Junco" loading="lazy" /><img src="https://media.staticontent.com/media/pictures/76f073b1-f50f-42c4-b118-493523e02994" alt="Bangalô da Vila do Junco" loading="lazy" /><img src="https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-dskt/tix-hotel/images-web/2023/02/28/42bdd202-7ffe-42a6-9a55-3bbbdf2c4912-1677541374599-becac72e1c3288657ccb2e71baec85d5.jpg" alt="Bangalô da Vila do Junco" loading="lazy" /><img src="https://images.trvl-media.com/lodging/97000000/96090000/96089100/96089005/64fe3240.jpg?impolicy=fcrop&amp;w=1200&amp;h=800" alt="Bangalô da Vila do Junco" loading="lazy" /></div><button type="button" class="car-btn prev" aria-label="Foto anterior">‹</button><button type="button" class="car-btn next" aria-label="Próxima foto">›</button><div class="car-count">1 / 4</div></div><div class="hotel-body"><div class="hotel-head"><div class="when">Santo Amaro · 17 a 19/07/2027 · 2 noites</div><h3>Vila do Junco</h3><p class="addr">Rua do Mandacaru, s/n, Santo Amaro do Maranhão</p></div><div class="mini"><div><b>Quarto cotado</b>Classic Bungalow, com 1 cama king.</div><div><b>Diferenciais</b><ul><li>Bangalôs construídos com materiais naturais, como madeira, palha de carnaúba e corda</li><li>Piscina, jardins e deck</li><li>Restaurante no local</li><li>Bangalôs com banheiro privativo</li></ul></div></div><a class="site-link" href="http://viladojunco.com/" target="_blank" rel="noopener">Site oficial do hotel</a><div class="hprice"><div class="p-lbl">Por quarto duplo · 2 noites</div><div class="p-total">R$ 2.605,60</div><div class="p-pp">R$ 1.302,80 por pessoa</div><p class="p-sub">Café da manhã incluído.</p></div></div></article></div></div>
+ <p class="note">A noite de 19 a 20 de julho de 2027 em São Luís ainda não está incluída nos valores de hospedagem acima. Por esse motivo, esta página não apresenta um total geral fechado da viagem.</p>
 </section>
 
 <section>
  <div class="sec-head"><h2>Pacote de serviços privativos</h2>
  <p>11 traslados e passeios para 6 pessoas, de 13 a 20 de julho de 2027, em São Luís, Barreirinhas, Atins e Santo Amaro do Maranhão.</p></div>
  <div class="days">
-  <article class="day"><div class="k">Dia 1 · Terça-feira · 13/07/2027</div><h3>Transfer de chegada em São Luís</h3><p>Transfer privativo de chegada em São Luís, com deslocamento do aeroporto, conforme a chegada do voo LATAM LA4742 às 10h20.</p></article>
+  <article class="day"><div class="k">Dia 1 · Terça-feira · 13/07/2027</div><h3>Transfer de chegada em São Luís</h3><p>Transfer privativo de chegada em São Luís, com deslocamento do aeroporto, conforme a chegada do voo LATAM · LA 4742 às 10h20.</p></article>
   <article class="day"><div class="k">Dia 2 · Quarta-feira · 14/07/2027</div><h3>City Tour em São Luís</h3><p>Veículo com ar-condicionado pelas principais praias da cidade até o Centro Histórico, com caminhada pelas ruas calçadas de pedras de cantaria e acompanhamento de guia local em português. Saída a combinar, aproximadamente 3 horas.</p></article>
   <article class="day"><div class="k">Dia 3 · Quinta-feira · 15/07/2027</div><h3>Transfer São Luís → Barreirinhas</h3><p>Saída de São Luís para Barreirinhas, nos Lençóis Maranhenses, em van com ar-condicionado pela estrada, após o café da manhã. Aproximadamente 4 horas.</p></article>
   <article class="day"><div class="k">Dia 3 · Quinta-feira · 15/07/2027</div><h3>Circuito Lagoa Bonita</h3><p>Ainda no mesmo dia, saída de Barreirinhas em 4x4 jardineira por trilha e vegetações de restinga até o início das dunas do Parque Nacional dos Lençóis Maranhenses. Caminhada de aproximadamente 2 a 4 km, lagoas com paradas para banho e fotos e retorno após o pôr do sol, com acompanhamento de guia. Saída a combinar, aproximadamente 4 horas.</p></article>
@@ -333,7 +379,7 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
   <article class="day"><div class="k">Dia 6 · Domingo · 18/07/2027</div><h3>Circuito Betânia</h3><p>Passeio ao Povoado de Betânia em Toyota jardineira com motorista guia, às 09h, aproximadamente 11 horas. <b>Não incluídos:</b> travessia de barco de R$ 10,00 em espécie e taxa de turismo obrigatória de R$ 10,00 por pessoa, paga em débito, crédito ou Pix.</p></article>
   <article class="day"><div class="k">Dia 7 · Segunda-feira · 19/07/2027</div><h3>Lagoa das Américas</h3><p>Lago da Jangada, Rio Alegre, carnaubais com garças, Vilarejo de América e vegetações aquáticas, com a fauna e a flora da região. Às 09h, aproximadamente 3 horas.</p></article>
   <article class="day"><div class="k">Dia 7 · Segunda-feira · 19/07/2027</div><h3>Transfer Santo Amaro → São Luís</h3><p>Ainda no mesmo dia, traslado em duas etapas: Toyota jardineira ou similar até o estacionamento de Santo Amaro e van com ar-condicionado até São Luís. Saída a confirmar, aproximadamente 4 horas.</p></article>
-  <article class="day"><div class="k">Dia 8 · Terça-feira · 20/07/2027</div><h3>Transfer de saída em São Luís</h3><p>Transfer privativo de saída em São Luís até o aeroporto para o voo LATAM LA4501, com saída às 18h55. Horário de busca a combinar.</p></article>
+  <article class="day"><div class="k">Dia 8 · Terça-feira · 20/07/2027</div><h3>Transfer de saída em São Luís</h3><p>Transfer privativo de saída em São Luís até o aeroporto para o voo LATAM · LA 4501, com saída às 18h55. Horário de busca a combinar.</p></article>
  </div>
  <div class="bag"><b>Bagagem na parte terrestre:</b> até 10 kg por viajante, 55 × 35 × 25 cm por pessoa.</div>
 </section>
@@ -342,11 +388,10 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
  <div class="sec-head"><h2>Valor do pacote de serviços</h2></div>
  <div class="price">
   <div class="p-lbl">Traslados e passeios · 6 pessoas</div>
-  <div class="p-total">R$ 20.865,00</div>
-  <p class="p-sub">No Pix ou transferência bancária. Valor somente dos serviços terrestres, sujeito a recotação e confirmação para o período de 13 a 20 de julho de 2027.</p>
+  <p class="p-sub">Valor somente dos serviços terrestres, apresentado separadamente dos voos e das hospedagens. O total no cartão é diferente do total no Pix.</p>
   <div class="p-grid">
-   <div><div class="v">R$ 3.477,50</div><div class="l">por pessoa</div></div>
-   <div><div class="v">12x de R$ 2.142,00</div><div class="l">no cartão de crédito ou PayPal</div></div>
+   <div><div class="l"><b>No Pix ou transferência bancária</b></div><div class="v">R$ 20.865,00</div><div class="l">total · R$ 3.477,50 por pessoa</div></div>
+   <div><div class="l"><b>No cartão de crédito ou PayPal</b></div><div class="v">R$ 25.704,00</div><div class="l">total parcelado · 12x de R$ 2.142,00</div></div>
   </div>
  </div>
 </section>
@@ -356,7 +401,7 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
  <div class="panel cond">
   <ul>
    <li><b>Nada reservado.</b> Valores sujeitos a alteração de preço e disponibilidade até a confirmação.</li>
-   <li><b>Serviços terrestres:</b> roteiro e valor sujeitos a recotação e confirmação para o período de 13 a 20 de julho de 2027.</li>
+   <li><b>Hospedagens:</b> valores por quarto duplo, com café da manhã, para 6 adultos em 3 quartos duplos. A noite de 19 a 20/07/2027 em São Luís ainda não está incluída nos valores de hospedagem desta página.</li>
    <li><b>Não incluídos:</b> lanches, refeições, taxas de entrada, serviços opcionais e despesas extras não descritas. Em Betânia, a travessia de barco de R$ 10,00 em espécie e a taxa de turismo de R$ 10,00 por pessoa são pagas à parte.</li>
    <li>Traslados e passeios podem mudar de ordem, rota ou acesso por condições climáticas ou fatores naturais que afetem a segurança e o bem-estar dos viajantes.</li>
   </ul>
@@ -378,6 +423,17 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
 </footer>
 
 <script>
+
+document.querySelectorAll("[data-carousel]").forEach(function(c){
+ var track=c.querySelector(".track"),count=c.querySelector(".car-count"),total=track.children.length;
+ function idx(){return Math.round(track.scrollLeft/track.clientWidth);}
+ function upd(){count.textContent=(Math.min(total-1,Math.max(0,idx()))+1)+" / "+total;}
+ function go(d){var i=Math.min(total-1,Math.max(0,idx()+d));track.scrollTo({left:i*track.clientWidth,behavior:"smooth"});}
+ c.querySelector(".prev").addEventListener("click",function(){go(-1);});
+ c.querySelector(".next").addEventListener("click",function(){go(1);});
+ track.addEventListener("scroll",function(){window.requestAnimationFrame(upd);});
+ upd();
+});
 (function(){
  var btn=document.getElementById("theme-btn");
  if(!btn)return;
