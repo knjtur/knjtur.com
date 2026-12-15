@@ -330,7 +330,32 @@
         html[data-theme="dark"] .cta{padding:26px 20px}
         html[data-theme="dark"] footer .cols{justify-content:center;text-align:center}
       }
-    </style>
+    
+/* KNJ padrão 2026-12-15: barra fixa fina no topo, como no site (sem menu de três tracinhos) */
+.knj-topbar{position:sticky;top:0;z-index:65;background:rgba(247,243,234,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(80,58,25,.08)}
+html[data-theme="dark"] .knj-topbar{background:rgba(11,11,12,.92);box-shadow:none}
+.knj-topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 72px 6px 72px;min-height:58px}
+.knj-topbar-brand{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;letter-spacing:.04em;color:var(--ink);white-space:nowrap;margin-right:8px}
+.knj-topbar-brand span{color:var(--orange)}
+.knj-topbar nav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1}
+.knj-topbar nav::-webkit-scrollbar{display:none}
+.knj-topbar nav a{font-family:"Philosopher",Georgia,serif;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);padding:10px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.knj-topbar nav a:hover,.knj-topbar nav a:focus-visible{color:var(--orange-dark,var(--orange-soft));background:rgba(248,136,0,.13)}
+.knj-topbar nav a:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.fixed-logo{top:6px!important;left:14px!important;width:46px!important;height:46px!important;z-index:75!important;background:#16130e!important;box-shadow:none!important}
+.theme-btn{top:7px!important;right:14px!important;z-index:75!important}
+section[id]{scroll-margin-top:72px}
+.hero-inner{padding-top:42px!important}
+@media(max-width:860px){.knj-topbar-brand{display:none}.hero-inner{padding-top:36px!important}}
+@media(max-width:560px){.knj-topbar-inner{padding:5px 66px 5px 68px;min-height:56px}.knj-topbar nav a{font-size:.72rem;letter-spacing:.09em;padding:9px 9px}.fixed-logo{left:10px!important}.theme-btn{right:10px!important}section[id]{scroll-margin-top:68px}}
+
+.knj-topbar{position:sticky}
+.knj-topbar-more{position:absolute;top:50%;right:68px;transform:translateY(-50%);z-index:66;display:none;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;padding:0;border:1px solid var(--orange);border-radius:50%;background:var(--card);color:var(--orange-dark,var(--orange-soft));cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.knj-topbar.has-more .knj-topbar-more{display:inline-flex}
+.knj-topbar.has-more .knj-topbar-inner{padding-right:104px}
+.knj-topbar-more:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:560px){.knj-topbar-more{right:62px}.knj-topbar.has-more .knj-topbar-inner{padding-right:98px}}
+</style>
   </head>
   <body>
 
@@ -340,7 +365,8 @@
 
 
     <!-- ================= HERO ================= -->
-    <header class="hero">
+    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#valores">Valores</a><a href="#mapa">Mapa</a><a href="#qual-casa">Qual casa</a><a href="#casas">As casas</a><a href="#condicoes">Condições</a><a href="#orcamento-completo">Orçamento completo</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<header class="hero">
       <img class="bg" src="#" data-i="1" alt="Piscina privativa de uma das casas do orçamento, em Kissimmee, Orlando" />
       <div class="hero-inner wrap">
         <p class="brand">KNJ TUR<b>®</b> · Orçamento de hospedagem</p>
@@ -361,7 +387,7 @@
     <main class="wrap">
 
       <!-- ================= COMPARATIVO ================= -->
-      <section aria-labelledby="cmp-title">
+      <section aria-labelledby="cmp-title" id="valores">
         <div class="sec-head">
           <h2 id="cmp-title">Os valores, lado a lado</h2>
           <p>Da mais em conta para a mais completa. O <b style="color:var(--ink)">valor total já inclui taxas e impostos</b> — é o valor final da hospedagem pelas 14 noites. Toque em uma casa para ir direto ao detalhe dela.</p>
@@ -407,7 +433,7 @@
       </section>
 
       <!-- ================= MAPA GERAL ================= -->
-      <section aria-labelledby="map-title">
+      <section aria-labelledby="map-title" id="mapa">
         <div class="sec-head">
           <h2 id="map-title">Onde fica cada casa, no mapa</h2>
           <p>As 6 casas estão na região dos parques, entre Kissimmee, Davenport e Clermont. Toque em um pino (ou em uma casa na lista) para localizar — e em cada card, mais abaixo, tem o <b style="color:var(--ink)">mapinha individual da casa</b>, com botão para abrir no Google Maps e traçar a rota.</p>
@@ -430,7 +456,7 @@
       </section>
 
       <!-- ================= RECOMENDAÇÃO ================= -->
-      <section aria-labelledby="rec-title">
+      <section aria-labelledby="rec-title" id="qual-casa">
         <div class="sec-head">
           <h2 id="rec-title">Qual casa atende melhor vocês?</h2>
           <p>Nosso resumo honesto, pensando num grupo de 8 adultos que vai alternar dias de parque com dias de descanso em casa.</p>
@@ -452,7 +478,7 @@
       </section>
 
       <!-- ================= CASAS ================= -->
-      <section aria-labelledby="houses-title">
+      <section aria-labelledby="houses-title" id="casas">
         <div class="sec-head">
           <h2 id="houses-title">As 6 casas, uma por uma</h2>
           <p>Passe as fotos no carrossel de cada casa, com a área comum do resort no final. Em todos os cards, o <b style="color:var(--ink)">valor total em destaque já inclui taxas e impostos</b> — abaixo dele, o valor por pessoa (dividido pelos 8 adultos), por noite e parcelado.</p>
@@ -914,7 +940,7 @@
       </section>
 
       <!-- ================= CONDIÇÕES ================= -->
-      <section aria-labelledby="cond-title">
+      <section aria-labelledby="cond-title" id="condicoes">
         <div class="sec-head">
           <h2 id="cond-title">Condições do orçamento</h2>
         </div>
@@ -931,7 +957,7 @@
       </section>
 
       <!-- ================= CTA ================= -->
-      <section aria-labelledby="cta-title">
+      <section aria-labelledby="cta-title" id="orcamento-completo">
         <div class="cta">
           <h2 id="cta-title">Quer ver o orçamento completo, com tudo?</h2>
           <p>No link abaixo está o orçamento original da operadora (nº 14460865), com a descrição completa de cada casa. E se já tiverem uma favorita, chamem a gente no WhatsApp que a gente confirma a disponibilidade na hora.</p>
@@ -1039,5 +1065,12 @@
 <script src="fotos4.js"></script>
 <script src="fotos5.js"></script>
 <script>document.querySelectorAll("img[data-i]").forEach(e=>{e.src=window.__I[e.dataset.i]});</script>
+<script>
+(function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
+function fit(){var max=nav.scrollWidth-nav.clientWidth;bar.classList.toggle("has-more",max>4&&nav.scrollLeft<max-4);}
+btn.addEventListener("click",function(){nav.scrollBy({left:Math.max(140,nav.clientWidth*.6),behavior:"smooth"});});
+nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{passive:true});
+window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
+</script>
 </body>
 </html>
