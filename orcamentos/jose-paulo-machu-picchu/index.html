@@ -94,7 +94,7 @@ section{padding:46px 0 4px}
 .addr{color:var(--ink-mute);margin:0}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .badge{border:1px solid var(--line);background:var(--bg-soft);border-radius:999px;padding:5px 14px;font-size:.92rem;font-weight:700;color:var(--ink-soft)}
-.badge.hot{border-color:var(--orange);color:var(--orange-dark);background:#fff8ec}
+.badge.hot{border-color:var(--orange);color:var(--orange-dark);background:rgba(255,255,255,.94)}
 .rooms{margin:16px auto 0;max-width:64ch;color:var(--ink-soft)}
 .rooms b{color:var(--ink)}
 .times{margin-top:8px;color:var(--ink-mute);font-size:.96rem}
@@ -199,7 +199,7 @@ button.fixed-logo:focus-visible{outline:3px solid var(--orange);outline-offset:3
 @media(max-width:560px){.scroll-btn{right:12px;bottom:12px}.logo-choice{padding:16px}.logo-choice-card{padding:34px 22px 26px}}
 @media(prefers-reduced-motion:reduce){.scroll-btn svg{transition:none}}
 
-.transfer{margin-top:20px;background:#fff8ec;border:1.5px solid var(--orange);border-radius:14px;padding:20px 22px;text-align:center}
+.transfer{margin-top:20px;background:rgba(255,255,255,.94);border:1.5px solid var(--orange);border-radius:14px;padding:20px 22px;text-align:center}
 .transfer b{color:var(--ink)} .transfer p{margin:6px auto 0;color:var(--ink-soft);max-width:78ch}
 .cmp{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
 .cmp-row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:17px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -252,8 +252,8 @@ html[data-theme="dark"] .site-link{background:transparent;border-color:var(--ora
 html[data-theme="dark"] .site-link:hover{background:#1c150a}
 html[data-theme="dark"] .price-grid{border-top-color:#3d3a33}
 html[data-theme="dark"] .wa-btn{background:#178a46;color:#fff}
-html:not([data-theme="dark"]) .hotel{background:#f2ead9;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
-.hprice{margin-top:auto;background:#fff8ec;border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
+html:not([data-theme="dark"]) .hotel{background:rgba(255,255,255,.94);border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+.hprice{margin-top:auto;background:rgba(255,255,255,.94);border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
 html[data-theme="dark"] .hprice{background:#0e0d0b;border-color:var(--orange);padding:19px}
 .hprice .p-total{font-size:2.2rem}
 .stayrow{border-top:1px solid var(--line);padding:14px 0;text-align:left}
@@ -448,6 +448,10 @@ section[id]{scroll-margin-top:72px}
 .knj-topbar-more{width:32px;height:32px;min-height:32px;background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 10px rgba(184,98,0,.35)}
 @media(max-width:860px){.knj-topbar:not(.no-more) .knj-topbar-more{display:inline-flex}.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:104px}}
 @media(max-width:560px){.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:98px}}
+
+:root{--bg-soft:rgba(255,255,255,.94);--card-2:rgba(255,255,255,.94);--warn-bg:rgba(255,255,255,.94);--price-bg:rgba(255,255,255,.94)}
+.preview{background:rgba(255,255,255,.94)}
+html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
 </head>
 <body>
