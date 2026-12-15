@@ -467,6 +467,11 @@ html:not([data-theme="dark"]) .flight{background:#faf6ec}
 .knj-topbar nav{display:flex!important;visibility:visible!important}
 .knj-topbar nav a{display:inline-flex!important}
 </style>
+<style>/* KNJ 2026-12-15: pílula Orçamento do padrão + preto da barra igual ao do logo */
+.preview{display:inline-block;border:1.5px solid var(--orange);background:rgba(255,255,255,.94);color:#b86200;border-radius:999px;padding:4px 16px;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+html[data-theme="dark"] .preview{background:#16130e;color:#ffb35c}
+html[data-theme="dark"] .knj-topbar{background:#16130e;box-shadow:none}
+</style>
 </head>
 <body>
 <button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button>
@@ -485,7 +490,7 @@ html:not([data-theme="dark"]) .flight{background:#faf6ec}
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#voos">Passagens</a><a href="#comparativo">Resumo</a><a href="#resumo-passeios">Valores</a><a href="#hoteis">Hotéis</a><a href="#machu-picchu">Machu Picchu</a><a href="#vinicunca">Vinicunca</a><a href="#pagamento">Pagamento</a><a href="#condicoes">Condições</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#comparativo">Resumo</a><a href="#voos">Passagens</a><a href="#resumo-passeios">Valores</a><a href="#hoteis">Hotéis</a><a href="#machu-picchu">Machu Picchu</a><a href="#vinicunca">Vinicunca</a><a href="#pagamento">Pagamento</a><a href="#condicoes">Condições</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <header class="hero">
  <img class="bg" src="https://images.pexels.com/photos/1570610/pexels-photo-1570610.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" alt="Machu Picchu, Cusco" />
  <div class="hero-inner">
