@@ -418,17 +418,25 @@ html[data-theme="dark"] .detail-grid div{background:#202026;border-color:#55555f
 .sum-cols small{font-size:.78rem;color:var(--orange-dark)}
 @media(max-width:560px){.sum-row small{font-size:.72rem}}
 
-/* Menu de secoes */
-.menu-btn{position:fixed;top:14px;right:70px;z-index:72;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;min-height:46px;padding:0;border:1.5px solid var(--orange);border-radius:50%;background:#fff;color:var(--orange-dark);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-html[data-theme="dark"] .menu-btn{background:#17171a}
-.menu-btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.sec-menu{position:fixed;top:70px;right:14px;z-index:72;display:grid;gap:10px;width:min(280px,calc(100vw - 28px));background:var(--bg);color:var(--ink);border:1.5px solid var(--orange);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.4);padding:18px}
-.sec-menu[hidden]{display:none}
-.sec-menu a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border:1.5px solid var(--orange);border-radius:14px;background:var(--card);color:var(--ink);font-family:"Philosopher",Georgia,serif;font-size:1.08rem;font-weight:700;line-height:1.25;text-align:center;text-decoration:none}
-.sec-menu a:hover{background:var(--card-2);color:var(--orange-dark)}
-.sec-menu a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;background:var(--card-2);color:var(--orange-dark)}
 section[id]{scroll-margin-top:76px}
-@media(max-width:560px){.menu-btn{top:10px;right:66px}.sec-menu{top:66px;right:10px}}
+
+/* KNJ padrão 2026-12-15: barra fixa fina no topo, como no site (sem menu de três tracinhos) */
+.knj-topbar{position:sticky;top:0;z-index:65;background:rgba(247,243,234,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(80,58,25,.08)}
+html[data-theme="dark"] .knj-topbar{background:rgba(11,11,12,.92);box-shadow:none}
+.knj-topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 72px 6px 72px;min-height:58px}
+.knj-topbar-brand{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;letter-spacing:.04em;color:var(--ink);white-space:nowrap;margin-right:8px}
+.knj-topbar-brand span{color:var(--orange)}
+.knj-topbar nav{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1}
+.knj-topbar nav::-webkit-scrollbar{display:none}
+.knj-topbar nav a{font-family:"Philosopher",Georgia,serif;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);padding:10px 11px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.knj-topbar nav a:hover,.knj-topbar nav a:focus-visible{color:var(--orange-dark,var(--orange-soft));background:rgba(248,136,0,.13)}
+.knj-topbar nav a:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.fixed-logo{top:6px!important;left:14px!important;width:46px!important;height:46px!important;z-index:75!important;background:#16130e!important;box-shadow:none!important}
+.theme-btn{top:7px!important;right:14px!important;z-index:75!important}
+section[id]{scroll-margin-top:72px}
+.hero-inner{padding-top:42px!important}
+@media(max-width:860px){.knj-topbar-brand{display:none}.hero-inner{padding-top:36px!important}}
+@media(max-width:560px){.knj-topbar-inner{padding:5px 66px 5px 68px;min-height:56px}.knj-topbar nav a{font-size:.72rem;letter-spacing:.09em;padding:9px 9px}.fixed-logo{left:10px!important}.theme-btn{right:10px!important}section[id]{scroll-margin-top:68px}}
 </style>
 </head>
 <body>
@@ -448,16 +456,7 @@ section[id]{scroll-margin-top:76px}
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="Mudar para fundo preto" title="Fundo preto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<button type="button" class="menu-btn" id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sec-menu" aria-label="Abrir menu do orçamento" title="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<nav class="sec-menu" id="sec-menu" aria-label="Seções do orçamento" hidden>
-<a href="#comparativo">Resumo</a>
-<a href="#voos">Passagens</a>
-<a href="#hoteis">Hotéis</a>
-<a href="#machu-picchu">Passeios</a>
-<a href="#resumo-passeios">Valores</a>
-<a href="#pagamento">Condições de pagamento</a>
-</nav>
-
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#voos">Passagens</a><a href="#comparativo">Resumo</a><a href="#resumo-passeios">Valores</a><a href="#hoteis">Hotéis</a><a href="#machu-picchu">Machu Picchu</a><a href="#vinicunca">Vinicunca</a><a href="#pagamento">Pagamento</a><a href="#condicoes">Condições</a></nav></div></div>
 <header class="hero">
  <img class="bg" src="https://images.pexels.com/photos/1570610/pexels-photo-1570610.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" alt="Machu Picchu, Cusco" />
  <div class="hero-inner">
@@ -623,16 +622,6 @@ document.querySelectorAll(".visual-carousel").forEach(function(c){
  window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 });
 
-(function(){
- var btn=document.getElementById("menu-btn"),menu=document.getElementById("sec-menu");
- if(!btn||!menu)return;
- function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Abrir menu do orçamento");}
- function open(){menu.hidden=false;btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-label","Fechar menu do orçamento");}
- btn.addEventListener("click",function(e){e.stopPropagation();menu.hidden?open():close();});
- menu.addEventListener("click",function(e){if(e.target.closest("a"))close();});
- document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)close();});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){close();btn.focus();}});
-})();
 </script>
 </body>
 </html>
