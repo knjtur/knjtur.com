@@ -92,7 +92,7 @@ section{padding:46px 0 4px}
 .addr{color:var(--ink-mute);margin:0}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .badge{border:1px solid var(--line);background:var(--bg-soft);border-radius:999px;padding:5px 14px;font-size:.92rem;font-weight:700;color:var(--ink-soft)}
-.badge.hot{border-color:var(--orange);color:var(--orange-dark);background:#fff8ec}
+.badge.hot{border-color:var(--orange);color:var(--orange-dark);background:rgba(255,255,255,.94)}
 .rooms{margin:16px auto 0;max-width:64ch;color:var(--ink-soft)}
 .rooms b{color:var(--ink)}
 .times{margin-top:8px;color:var(--ink-mute);font-size:.96rem}
@@ -265,7 +265,7 @@ html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
 /* Hotéis Cristina 2026-12-15: padrão KNJ, contornos originais */
 .panel,.flight,.day,.tl,.stay,.tour,.p-grid>div,.fact,.badge,html[data-theme="dark"] .panel,html[data-theme="dark"] .flight,html[data-theme="dark"] .day,html[data-theme="dark"] .tl,html[data-theme="dark"] .stay,html[data-theme="dark"] .tour,html[data-theme="dark"] .p-grid>div,html[data-theme="dark"] .badge{border:1px solid var(--line)}
 .hotel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
-html:not([data-theme="dark"]) .hotel{background:#f2ead9;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+html:not([data-theme="dark"]) .hotel{background:rgba(255,255,255,.94);border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
 html[data-theme="dark"] .hotel{background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.16)}
 .carousel{position:relative;background:#222}
 .carousel .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -285,7 +285,7 @@ html:not([data-theme="dark"]) .mini div{background:rgba(255,255,255,.55)}
 .mini ul{margin:0;padding-left:18px;display:grid;gap:4px}
 .site-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--orange);color:var(--orange-dark);text-decoration:none;font-weight:700;border-radius:12px;padding:9px 16px;text-align:center}
 html[data-theme="dark"] .site-link{color:#ffb35c}
-.hprice{margin-top:auto;background:#fff8ec;border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
+.hprice{margin-top:auto;background:rgba(255,255,255,.94);border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
 html[data-theme="dark"] .hprice{background:#0e0d0b;border-color:var(--orange)}
 .hprice .p-total{font-size:2.2rem}
 .p-pp{font-size:1.1rem;font-weight:700;color:var(--orange-dark);margin-top:4px}
@@ -309,7 +309,7 @@ html[data-theme="dark"] .hero::after{background:linear-gradient(180deg,rgba(5,5,
 .mini div,html:not([data-theme="dark"]) .mini div{background:var(--bg-soft);border:1px solid var(--line)}
 .fact{background:rgba(255,255,255,.92);border:1px solid var(--line)}
 html[data-theme="dark"] .fact{background:rgba(15,15,17,.82);border-color:rgba(255,255,255,.16);color:var(--ink)}
-.price,.hprice,.flight-price{background:#fff8ec;border:1.5px solid var(--orange)}
+.price,.hprice,.flight-price{background:rgba(255,255,255,.94);border:1.5px solid var(--orange)}
 .alert,.bag,.missing{background:#fff1de;border:1.5px solid var(--orange)}
 html[data-theme="dark"] .price,html[data-theme="dark"] .hprice,html[data-theme="dark"] .flight-price{background:#0e0d0b;border-color:var(--orange)}
 html[data-theme="dark"] .alert,html[data-theme="dark"] .bag,html[data-theme="dark"] .missing{background:#1c150a;border-color:var(--orange);color:var(--ink)}
@@ -377,6 +377,10 @@ section[id]{scroll-margin-top:72px}
 .knj-topbar-more{width:32px;height:32px;min-height:32px;background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 10px rgba(184,98,0,.35)}
 @media(max-width:860px){.knj-topbar:not(.no-more) .knj-topbar-more{display:inline-flex}.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:104px}}
 @media(max-width:560px){.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:98px}}
+
+:root{--bg-soft:rgba(255,255,255,.94);--card-2:rgba(255,255,255,.94);--warn-bg:rgba(255,255,255,.94);--price-bg:rgba(255,255,255,.94)}
+.preview{background:rgba(255,255,255,.94)}
+html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
 </head>
 <body>
