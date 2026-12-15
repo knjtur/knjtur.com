@@ -192,6 +192,63 @@ button.fixed-logo:focus-visible{outline:3px solid var(--orange);outline-offset:3
 .logo-choice-back{margin-top:20px;border:0;background:transparent;color:var(--ink-soft);font-weight:700;cursor:pointer;padding:8px 12px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.scroll-btn{right:12px;bottom:12px}.logo-choice{padding:16px}.logo-choice-card{padding:34px 22px 26px}}
 @media(prefers-reduced-motion:reduce){.scroll-btn svg{transition:none}}
+
+/* KNJ padrão 2026-12-15: contorno laranja em todos os quadros + web/mobile alinhados */
+html,body{overflow-x:clip;max-width:100%}
+img,svg{max-width:100%}
+.panel,.flight,.cmp,.hotel,.day,.price,.pay-card,.hprice,.bag,.alert,.transfer,.missing,.tl,.stay,.tour,.p-grid>div,.mini>div,.fact,.badge,.warnrow,.attr,.tour-card{border:1.5px solid var(--orange)}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .flight,html[data-theme="dark"] .cmp,html[data-theme="dark"] .hotel,html[data-theme="dark"] .day,html[data-theme="dark"] .price,html[data-theme="dark"] .pay-card,html[data-theme="dark"] .hprice,html[data-theme="dark"] .bag,html[data-theme="dark"] .alert,html[data-theme="dark"] .transfer,html[data-theme="dark"] .missing,html[data-theme="dark"] .tl,html[data-theme="dark"] .stay,html[data-theme="dark"] .tour,html[data-theme="dark"] .p-grid>div,html[data-theme="dark"] .mini>div,html[data-theme="dark"] .fact,html[data-theme="dark"] .badge,html[data-theme="dark"] .warnrow,html[data-theme="dark"] .attr,html[data-theme="dark"] .tour-card{border:1.5px solid var(--orange)}
+html:not([data-theme="dark"]) .hotel{border:1.5px solid var(--orange)}
+.cmp-row{border-top:1px solid rgba(248,136,0,.45)}
+.cmp-row:first-child{border-top:none}
+.stayrow{border-top:1px solid rgba(248,136,0,.40)}
+.stayrow:first-child{border-top:none}
+.price-grid{border-top:1px dashed rgba(248,136,0,.55)}
+.hero-inner{padding-bottom:46px}
+.hero-credit{position:absolute;left:10px;bottom:8px;z-index:3;font-size:10px;line-height:1.2;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 7px;opacity:.88;pointer-events:none}
+.fact{max-width:100%}
+.flights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.day{display:flex;flex-direction:column}
+.cmp-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center}
+.cmp-price{grid-column:auto;text-align:right}
+.carousel .track img{height:285px}
+.hotel,.flight,.day,.pay-card,.panel,.price{min-width:0}
+.site-link,.cmp-name,.stayrow span,.cond li{overflow-wrap:break-word}
+.leg{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media(min-width:861px){
+ .days>.day:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}
+}
+@media(max-width:860px){
+ .flights,.cards,.pay,.days,.tours{grid-template-columns:minmax(0,1fr)}
+ .days>.day:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+ .cmp-row{grid-template-columns:38px minmax(0,1fr);row-gap:6px}
+ .cmp-price{grid-column:2;text-align:left}
+ .carousel .track img{height:250px}
+ .hero-inner{padding:106px 20px 46px}
+ section{padding:40px 0 4px}
+ .panel{padding:22px 18px}
+}
+@media(max-width:560px){
+ .wrap{padding:0 16px}
+ .hero-inner{padding:96px 16px 44px}
+ .hero-credit{left:8px;bottom:7px;font-size:9.5px}
+ .fact{padding:7px 13px;font-size:.9rem}
+ .p-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .flight{padding:20px 14px}
+ .leg{gap:6px}.leg .code{font-size:.96rem}.leg .time{font-size:1.28rem}
+ .hotel-body{padding:19px 17px 21px}
+ .day{padding:20px 17px}
+ .price{padding:25px 16px}
+ .hprice{padding:18px 14px}
+ .hprice .p-total{font-size:clamp(1.8rem,9vw,2.2rem)}
+ .price-grid div{flex-wrap:wrap;gap:4px 12px}
+ .carousel .track img{height:228px}
+ .cmp-row{padding:15px 14px}
+ .pay-card{padding:20px 15px}
+}
 </style>
 </head>
 <body>
