@@ -156,7 +156,7 @@
       .mini div{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--ink-soft)}
       .mini div b{color:var(--ink);display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
       /* PRICE BLOCK — total em destaque */
-      .price{margin-top:auto;background:#fff8ec;border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
+      .price{margin-top:auto;background:rgba(255,255,255,.94);border:1.5px solid var(--orange);border-radius:14px;padding:20px;text-align:center}
       .price .p-lbl{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-soft)}
       .price .p-total{font-size:2.15rem;font-weight:800;color:var(--ink);line-height:1.1;margin:2px 0 2px;font-variant-numeric:tabular-nums}
       .price .p-total small{font-size:.85rem;color:var(--ink-mute);font-weight:600}
@@ -359,6 +359,10 @@ section[id]{scroll-margin-top:72px}
 .knj-topbar-more{width:32px;height:32px;min-height:32px;background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 10px rgba(184,98,0,.35)}
 @media(max-width:860px){.knj-topbar:not(.no-more) .knj-topbar-more{display:inline-flex}.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:104px}}
 @media(max-width:560px){.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:98px}}
+
+:root{--bg-soft:rgba(255,255,255,.94);--card-2:rgba(255,255,255,.94);--warn-bg:rgba(255,255,255,.94);--price-bg:rgba(255,255,255,.94)}
+.preview{background:rgba(255,255,255,.94)}
+html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
   </head>
   <body>
