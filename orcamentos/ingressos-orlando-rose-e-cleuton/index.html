@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-:root{color-scheme:light;--bg:rgba(255,255,255,.94);--bg-soft:#efe9db;--card:#fff;--card-2:#faf6ec;--line:#e3ddd0;--ink:#16130e;--ink-soft:#4a453c;--ink-mute:#6b655a;--orange:#f88800;--orange-dark:#b86200;--price-bg:#fff8ec;--disney:#f88800;--disney-soft:#ffe3c2;--disney-ink:#9a5200;--univ:#2f4b7c;--univ-soft:#d7e0f0;--univ-ink:#2f4b7c;--sea:#0f766e;--sea-soft:#cdeae6;--sea-ink:#0b5f58;--track:#e9e2d2;--radius:18px}
+:root{color-scheme:light;--bg:rgba(255,255,255,.94);--bg-soft:#efe9db;--card:#fff;--card-2:#faf6ec;--line:#e3ddd0;--ink:#16130e;--ink-soft:#4a453c;--ink-mute:#6b655a;--orange:#f88800;--orange-dark:#b86200;--price-bg:rgba(255,255,255,.94);--disney:#f88800;--disney-soft:#ffe3c2;--disney-ink:#9a5200;--univ:#2f4b7c;--univ-soft:#d7e0f0;--univ-ink:#2f4b7c;--sea:#0f766e;--sea-soft:#cdeae6;--sea-ink:#0b5f58;--track:#e9e2d2;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit}a{color:var(--orange-dark)}img{display:block;max-width:100%}
@@ -239,6 +239,10 @@ section[id]{scroll-margin-top:72px}
 .knj-topbar-more{width:32px;height:32px;min-height:32px;background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 10px rgba(184,98,0,.35)}
 @media(max-width:860px){.knj-topbar:not(.no-more) .knj-topbar-more{display:inline-flex}.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:104px}}
 @media(max-width:560px){.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:98px}}
+
+:root{--bg-soft:rgba(255,255,255,.94);--card-2:rgba(255,255,255,.94);--warn-bg:rgba(255,255,255,.94);--price-bg:rgba(255,255,255,.94)}
+.preview{background:rgba(255,255,255,.94)}
+html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
 </head>
 <body>
