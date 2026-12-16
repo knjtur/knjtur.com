@@ -647,6 +647,25 @@ html[data-theme="light"] .hero-media::before{border-color:rgba(248,136,0,.35)}
 html[data-theme="light"] .hero-media::after{border-color:rgba(248,136,0,.16)}
 @media(max-width:760px){html[data-theme="light"] .hero-bg::after{background:linear-gradient(90deg,rgba(5,5,10,.88),rgba(5,5,10,.52) 55%,rgba(5,5,10,.30)),linear-gradient(0deg,rgba(5,5,10,.66),rgba(5,5,10,0) 52%),linear-gradient(180deg,rgba(5,5,10,.42),rgba(5,5,10,0) 34%)}}
 </style>
+<style>/* KNJ 2026-12-15: menu fixo rolavel com seta fina laranja, dois temas */
+.knj-menu-more{display:none}
+@media(max-width:820px){
+ .nav{position:relative;flex-direction:column;align-items:stretch;gap:6px;padding:10px 0 8px}
+ .nav .brand{align-self:flex-start}
+ .burger{display:none!important}
+ .menu{display:flex!important;position:static;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;background:transparent;border:none;box-shadow:none;border-radius:0;padding:0 30px 0 0;gap:2px}
+ .menu::-webkit-scrollbar{display:none}
+ .menu a{flex:0 0 auto;justify-content:center;padding:9px 11px;min-height:38px}
+ .menu .btn{margin:0 0 0 6px;padding:9px 16px;min-height:38px}
+ .knj-menu-more{position:absolute;right:-4px;bottom:6px;z-index:5;display:none;align-items:center;justify-content:center;width:24px;height:36px;min-height:36px;padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--orange);cursor:pointer}
+ header.has-more .knj-menu-more{display:inline-flex}
+ .knj-menu-more svg{width:14px;height:14px;transition:transform .25s ease}
+ header.at-end .knj-menu-more svg{transform:rotate(180deg)}
+}
+</style>
+<style>/* KNJ seta subir fina, sem circulo */
+.floats .top{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;font-size:1.35rem;font-weight:400}
+</style>
 </head>
 <body>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
@@ -666,7 +685,8 @@ html[data-theme="light"] .hero-media::after{border-color:rgba(248,136,0,.16)}
         <a href="#blog">Blog</a>
         <a class="btn btn-green" href="https://wa.me/5511994085822" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-    </nav>
+      <button type="button" class="knj-menu-more" aria-label="Ver mais secoes" title="Arraste para ver mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </nav>
   </div>
 </header>
 
@@ -1497,6 +1517,13 @@ html[data-theme="light"] .hero-media::after{border-color:rgba(248,136,0,.16)}
     if(e.key==='knjtur-theme') apply(e.newValue==='light',false);
   });
 })();
+</script>
+<script>
+(function(){var bar=document.querySelector("header");if(!bar)return;var nav=bar.querySelector(".menu"),btn=bar.querySelector(".knj-menu-more");if(!nav||!btn)return;
+function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
+btn.addEventListener("click",function(){if(bar.classList.contains("at-end")){nav.scrollTo({left:0,behavior:"smooth"});}else{nav.scrollBy({left:Math.max(140,nav.clientWidth*.6),behavior:"smooth"});}});
+nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{passive:true});
+window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
 </script>
 </body>
 </html>
