@@ -565,6 +565,25 @@ html:not([data-theme="dark"]) .sum-card>.sum-row:not(.sum-cols):nth-child(even){
 html[data-theme="dark"] .cmp-row:nth-child(odd),html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(odd),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(odd) td{background:#17171a}
 html[data-theme="dark"] .cmp-row:nth-child(even),html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(even),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(even) td{background:#202026}
 </style>
+
+<style>/* KNJ 2026-12-16: cards de perfil de tarifa, padrao */
+.fare-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 16px}.fare-profile{border:1px solid var(--line);border-radius:14px;padding:16px 18px}.fare-profile h3{margin:0 0 8px}.fare-profile p{margin:0}
+html:not([data-theme="dark"]) .fare-profile:nth-child(odd){background:#fff}
+html:not([data-theme="dark"]) .fare-profile:nth-child(even){background:#faf6ec}
+html[data-theme="dark"] .fare-profile:nth-child(odd){background:#17171a}
+html[data-theme="dark"] .fare-profile:nth-child(even){background:#202026}
+</style>
+
+<style>/* KNJ 2026-12-16: WhatsApp menor e fora do menu rolavel */
+.knj-topbar nav a.knj-wa-round{width:30px!important;height:30px!important;min-height:30px!important}
+.knj-topbar nav a.knj-wa-round svg{width:17px!important;height:17px!important}
+.knj-topbar nav{min-width:0!important;overflow-x:auto!important}
+@media(max-width:860px){
+ .knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:140px!important;box-sizing:border-box!important}
+ .knj-topbar nav{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;justify-content:flex-start!important}
+ .knj-topbar nav a.knj-wa-round{position:absolute!important;right:96px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:66!important}
+}
+</style>
 </head>
 <body>
 <button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button>
@@ -643,8 +662,8 @@ html[data-theme="dark"] .cmp-row:nth-child(even),html[data-theme="dark"] .knj-fa
 <section id="bagagem">
  <div class="sec-head"><h2>Bagagem: atenção</h2><p>Confira a bagagem incluída por adulto.</p></div>
  <div class="panel">
-  <div class="alert"><b>Bagagem incluída por adulto:</b> 1 item pessoal, 1 mala de mão e 1 mala despachada.</div>
-  <div class="bag-grid">
+  <div class="fare-profiles"><article class="fare-profile"><h3>LATAM · econômica, família FUL</h3><p>Por adulto: <b>1 item pessoal de até 10 kg, 1 mala de mão de até 12 kg e 1 mala despachada de até 23 kg</b>.</p></article></div>
+<div class="bag-grid">
    <article class="bag">
     <svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><path d="M28 30c0-14 30-14 30 0" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="16" y="30" width="54" height="62" rx="14" fill="#16130e"/><rect x="29" y="58" width="28" height="24" rx="7" fill="#f88800"/></svg>
     <h3>1 item pessoal</h3><div class="dims">Até 10 kg · 45 × 35 × 20 cm</div>
