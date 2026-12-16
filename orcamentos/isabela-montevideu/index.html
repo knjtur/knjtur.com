@@ -13,14 +13,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="description" content="Orçamento KNJ TUR® — Montevidéu, cliente Isabela: passagens aéreas da Azul para 2 adultos, em três datas de junho de 2027, de sexta-feira a quarta-feira." />
+<meta name="description" content="Orçamento KNJ TUR® — Montevidéu, cliente Izabela: somente passagens aéreas da Azul para 2 adultos, em três datas de junho de 2027, de sexta-feira a quarta-feira." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Orçamento — Montevidéu | KNJ TUR®" />
-<meta property="og:description" content="Cliente Isabela: passagens aéreas da Azul para 2 adultos, em três datas de junho de 2027, de sexta-feira a quarta-feira." />
-<meta property="og:url" content="https://www.knjtur.com/orcamentos/isabela-montevideu/" />
+<meta property="og:description" content="Cliente Izabela: somente passagens aéreas da Azul para 2 adultos, em três datas de junho de 2027, de sexta-feira a quarta-feira." />
+<meta property="og:url" content="https://www.knjtur.com/orcamentos/izabela-montevideu/" />
 <meta name="twitter:card" content="summary" />
 <link rel="icon" href="data:," />
-<title>Montevidéu — Cliente: Isabela | KNJ TUR®</title>
+<title>Montevidéu — Cliente: Izabela | KNJ TUR®</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet" />
@@ -321,7 +321,7 @@ img,svg{max-width:100%}
  .pay-card{padding:20px 15px}
 }
 
-/* Correção 2026-12-15: voos, bagagem, hotéis e passeios visuais */
+/* Correção 2026-12-15: voos e bagagem */
 .flight.return{grid-column:1/-1}
 .duration,.connection{display:inline-block;margin-top:14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:.94rem;font-weight:700;color:var(--ink-soft)}
 .connection{margin:16px auto;background:var(--warn-bg);border-color:var(--orange);color:var(--ink)}
@@ -537,11 +537,61 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);border-color:var(--orange)}
 </style>
 <style>.sum-grid .sum-card{grid-column:1/-1}/* KNJ 2026-12-16: imagem de fundo do claro com mais contraste; menu web centralizado; lampada sem contorno */
-html:not([data-theme="dark"]) .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.58) 48%,rgba(255,255,255,.86) 88%,rgba(255,255,255,.94) 100%)}
-html:not([data-theme="dark"]) .hero img.bg{filter:contrast(1.08) saturate(1.12)}
+html:not([data-theme="dark"]) .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.52) 48%,rgba(255,255,255,.82) 88%,rgba(255,255,255,.94) 100%)}
+html:not([data-theme="dark"]) .hero img.bg{filter:contrast(1.10) saturate(1.15)}
 html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero .sub,html:not([data-theme="dark"]) .hero .brand{text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
 @media(min-width:861px){.knj-topbar-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)}.knj-topbar-brand{justify-self:start}.knj-topbar nav{grid-column:2;justify-content:safe center;max-width:100%;min-width:0}.knj-topbar.has-more .knj-topbar-inner{padding-right:72px}}
 .theme-btn{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+</style>
+<style>/* KNJ 2026-12-16 Izabela: periodos na capa e bagagem no componente padrao Azul */
+.hero-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px auto 0;max-width:960px}
+.hero-period{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);font-size:.98rem;line-height:1.45}
+.hero-period span{display:block}.hero-period b{color:var(--orange-dark)}
+html[data-theme="dark"] .hero-period{background:rgba(15,15,17,.85);border-color:rgba(255,255,255,.16);color:var(--ink)}
+.flight-bag{text-align:center;color:var(--ink-soft);margin:20px auto 0;max-width:82ch}.flight-bag b{color:var(--ink)}
+#bagagem .alert{margin-top:0;margin-bottom:20px;padding:18px 20px;font-size:1.02rem;color:var(--ink)}
+#bagagem .bag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#bagagem .bag{margin-top:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink)}
+#bagagem .bag h3{font-size:1.3rem;margin:0}#bagagem .bag .dims{font-size:1.35rem;font-weight:700;color:var(--orange-dark);margin:10px 0 4px}
+#bagagem .bag p{color:var(--ink-soft);margin:7px auto 0;max-width:42ch;font-size:.94rem}
+#bagagem .bag svg{margin:4px auto 8px}
+#bagagem table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.94rem}
+#bagagem caption{text-align:center;font-family:"Philosopher",serif;font-weight:700;font-size:1.25rem;padding:6px 0 14px}
+#bagagem th,#bagagem td{border-top:1px solid var(--line);padding:12px 10px;text-align:center;vertical-align:middle}
+#bagagem th{background:var(--bg-soft);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+#bagagem td:first-child,#bagagem th:first-child{text-align:left;font-weight:700}
+html[data-theme="dark"] #bagagem th{background:#1d1d21;color:var(--ink)}
+@media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}.hero-periods{grid-template-columns:1fr;max-width:440px}}
+@media(max-width:560px){#bagagem th,#bagagem td{padding:11px 6px;font-size:.88rem}}
+.knj-topbar-brand{line-height:1.05;position:relative;z-index:2;text-align:left}
+.knj-topbar-brand small{display:block;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+</style>
+<style>/* KNJ 2026-12-16 Izabela: quadro final em colunas, sem repeticao */
+.knj-fare-card{padding:20px}
+.knj-fare-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px}
+.knj-fare-scroll:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.knj-fare{width:100%;min-width:780px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.knj-fare th,.knj-fare td{padding:17px 16px;text-align:left;vertical-align:top;border-left:1px solid var(--line)}
+.knj-fare th:first-child,.knj-fare td:first-child{border-left:none}
+.knj-fare thead th{background:var(--bg-soft);color:var(--ink);font-size:1.12rem;line-height:1.25}
+html[data-theme="dark"] .knj-fare thead th{background:#202026}
+.knj-fare thead small{display:block;margin-top:6px;font-size:.9rem;font-weight:400;line-height:1.4;color:var(--ink-soft)}
+.knj-fare tbody td,.knj-fare tbody th{border-top:1px solid var(--line);color:var(--ink-soft)}
+html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(odd) td,html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(odd) th{background:#fff}
+html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(even) td,html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(even) th{background:#faf6ec}
+.knj-fare td b,.knj-fare tbody th b{display:block;color:var(--ink);font-size:1.08rem;line-height:1.3}
+.knj-fare td .total{font-size:1.42rem;line-height:1.15;white-space:nowrap}
+.knj-fare td span,.knj-fare tbody th span{display:block;margin-top:4px;font-size:.93rem;line-height:1.4}
+.knj-fare td .parc{color:var(--orange-dark);font-weight:700;white-space:nowrap}
+.knj-fare-hint{display:none;text-align:center;color:var(--ink-mute);font-size:.9rem;margin:12px 0 0}
+.knj-fare-note{text-align:center;color:var(--ink-soft);font-size:.95rem;margin:14px 0 0}
+.knj-pay{margin-top:20px}
+.knj-pay h3{text-align:center;font-size:1.45rem;margin:0 0 16px}
+.knj-pay-main{background:var(--warn-bg);border:1.5px solid var(--orange);border-radius:14px;padding:18px 20px;text-align:center;color:var(--ink-soft);margin:0 auto;max-width:78ch}
+.knj-pay-main b{color:var(--ink)}
+.knj-pay .knj-cond-title{margin:28px 0 14px;font-size:1.25rem}
+@media(max-width:860px){.knj-fare-hint{display:block}}
+@media(max-width:560px){.knj-fare-card{padding:14px}.knj-fare th,.knj-fare td{padding:15px 14px}}
 </style>
 </head>
 <body>
@@ -562,7 +612,7 @@ html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero .sub,
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#valores">Valores</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições de pagamento</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -576,14 +626,16 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
   <p class="brand"><b>KNJ TUR&reg;</b> &nbsp;·&nbsp; Agência de Turismo</p>
   <div class="preview">Orçamento</div>
   <h1><em>Montevidéu</em></h1>
-  <p class="client">Cliente: <b>Isabela</b></p>
-  <p class="sub sub-capa">Passagens aéreas da Azul de Campinas para Montevidéu, ida via Porto Alegre e volta via Belo Horizonte/Confins, em três datas de junho de 2027, sempre de sexta-feira a quarta-feira, nas tarifas Azul e Mais Azul.</p>
+  <p class="client">Cliente: <b>Izabela</b></p>
+  <p class="sub sub-capa">Somente passagens aéreas da Azul de Campinas para Montevidéu, ida via Porto Alegre e volta via Belo Horizonte/Confins, em três datas de junho de 2027, sempre de sexta-feira a quarta-feira, nas tarifas Azul e Mais Azul.</p>
+  <div class="hero-periods" aria-label="Três períodos cotados">
+   <div class="hero-period"><b>11/06 a 16/06 (de sexta a quarta-feira)</b><span>2027</span></div>
+   <div class="hero-period"><b>18/06 a 23/06 (de sexta a quarta-feira)</b><span>2027</span></div>
+   <div class="hero-period"><b>25/06 a 30/06 (de sexta a quarta-feira)</b><span>2027</span></div>
+  </div>
   <div class="hero-facts">
-   <div class="fact"><span>11/06 (sex.) a 16/06/2027 (qua.)</span></div>
-   <div class="fact"><span>18/06 (sex.) a 23/06/2027 (qua.)</span></div>
-   <div class="fact"><span>25/06 (sex.) a 30/06/2027 (qua.)</span></div>
    <div class="fact"><span>2 adultos</span></div>
-   <div class="fact"><span>Só passagens aéreas</span></div>
+   <div class="fact"><span>Somente passagens aéreas</span></div>
   </div>
  </div>
 </header>
@@ -593,19 +645,59 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 <div class="flight return"><div class="k">Ida · sexta-feira, 11, 18 ou 25/06/2027 · conexão em Porto Alegre</div><h3>Campinas → Montevidéu</h3><div class="return-legs"><div class="return-leg"><h4>Azul 2603</h4><div class="leg"><div><div class="code">VCP Campinas</div><div class="time">06h30</div></div><div class="arrow">→</div><div><div class="code">POA Porto Alegre</div><div class="time">08h15</div></div></div><div class="duration">Tempo de voo: 1h45</div></div><div class="return-leg"><h4>Azul 8745</h4><div class="leg"><div><div class="code">POA Porto Alegre</div><div class="time">11h00</div></div><div class="arrow">→</div><div><div class="code">MVD Montevidéu</div><div class="time">12h45</div></div></div><div class="duration">Tempo de voo: 1h45</div></div></div><div class="connection">Conexão em Porto Alegre: 2h45</div><p class="return-total">Tempo total da ida: 6h15</p></div>
 <div class="flight return"><div class="k">Volta · quarta-feira, 16, 23 ou 30/06/2027 · conexão em Belo Horizonte/Confins</div><h3>Montevidéu → Campinas</h3><div class="return-legs"><div class="return-leg"><h4>Azul 8725</h4><div class="leg"><div><div class="code">MVD Montevidéu</div><div class="time">15h40</div></div><div class="arrow">→</div><div><div class="code">CNF Belo Horizonte/Confins</div><div class="time">18h45</div></div></div><div class="duration">Tempo de voo: 3h05</div></div><div class="return-leg"><h4>Azul 2921</h4><div class="leg"><div><div class="code">CNF Belo Horizonte/Confins</div><div class="time">20h20</div></div><div class="arrow">→</div><div><div class="code">VCP Campinas</div><div class="time">21h45</div></div></div><div class="duration">Tempo de voo: 1h25</div></div></div><div class="connection">Conexão em Belo Horizonte/Confins: 1h35</div><p class="return-total">Tempo total da volta: 6h05</p></div>
 </div>
-<div class="bag"><h3>Bagagem por adulto</h3><p><b>Nas duas tarifas:</b> 1 bagagem de mão de até 10 kg e 1 artigo pessoal.</p><p><b>Tarifa Azul:</b> sem bagagem despachada. <b>Tarifa Mais Azul:</b> 1 bagagem despachada de até 23 kg e marcação antecipada de assento padrão sem custo.</p></div>
+<p class="flight-bag"><b>Bagagem por adulto:</b> 1 bagagem de mão de até 10 kg + 1 artigo pessoal nas duas tarifas · Tarifa Azul <b>sem bagagem despachada</b> · Tarifa Mais Azul com <b>1 bagagem despachada de até 23 kg</b></p>
 </div></section>
 
+<section id="bagagem">
+ <div class="sec-head"><h2>Bagagem: atenção</h2><p>Confira as medidas, os pesos e a diferença de preço entre as tarifas cotadas.</p></div>
+ <div class="panel">
+  <div class="alert"><b>Tarifa Azul sem bagagem despachada. Tarifa Mais Azul com 1 bagagem despachada de até 23 kg por adulto</b> e marcação antecipada de assento padrão sem custo.<br />Nas duas tarifas, cada adulto leva <b>1 bagagem de mão + 1 artigo pessoal</b>, nas regras da Azul.</div>
+  <div class="bag-grid">
+   <article class="bag">
+    <svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+    <h3>Bagagem de mão</h3><div class="dims">55 × 35 × 25 cm · até 10 kg</div>
+    <p>Altura × largura × profundidade. Soma dos lados de até 115 cm, <b>incluindo bolsos, rodinhas e alças</b>. Vai no compartimento superior da cabine.</p>
+   </article>
+   <article class="bag">
+    <svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><path d="M28 30c0-14 30-14 30 0" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="16" y="30" width="54" height="62" rx="14" fill="#16130e"/><rect x="29" y="58" width="28" height="24" rx="7" fill="#f88800"/></svg>
+    <h3>Artigo pessoal</h3><div class="dims">45 × 35 × 20 cm</div>
+    <p>Mochila ou bolsa, com soma dos lados de até 100 cm e sem restrição de peso nas regras da Azul. Vai <b>embaixo do assento da frente</b>.</p>
+   </article>
+   <article class="bag">
+    <svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+    <h3>Bagagem despachada</h3><div class="dims">Até 23 kg · até 158 cm lineares</div>
+    <p>Soma da altura, da largura e da profundidade. <b>Incluída somente na Tarifa Mais Azul</b>, 1 por adulto; não incluída na Tarifa Azul.</p>
+   </article>
+  </div>
+  <table>
+   <caption>Diferença de preço da Tarifa Mais Azul</caption>
+   <thead><tr><th>Comparação</th><th>Por adulto</th></tr></thead>
+   <tbody><tr><td>Mais Azul em relação à Tarifa Azul da mesma data</td><td>R$ 263,16</td></tr></tbody>
+  </table>
+  <p class="note">A diferença compara as tarifas cotadas na mesma data e inclui a bagagem despachada e a marcação antecipada de assento padrão da Mais Azul. Não é o preço de compra avulsa de uma mala; esse valor deve ser confirmado com a Azul na emissão. Regras de <a href="https://www.voeazul.com.br/br/pt/sua-viagem/planeje/bagagens/de-mao.html" target="_blank" rel="noopener">bagagem de mão e artigo pessoal</a> e de <a href="https://www.voeazul.com.br/br/pt/sua-viagem/planeje/bagagens/despachada" target="_blank" rel="noopener">bagagem despachada</a> da Azul Linhas Aéreas conferidas em 16/12/2026; podem mudar até a viagem.</p>
+ </div>
+</section>
+
 <section id="valores">
-<div class="sec-head"><h2>Valores e condições</h2><p>Opções com valores em ordem crescente, somente das passagens aéreas para 2 adultos, com o valor por adulto ao lado.</p></div>
-<div class="sum-grid"><article class="sum-card"><div class="sum-row sum-cols"><span>Opção</span><span>2 adultos</span><span>Por adulto</span></div><div class="sum-row"><span><b>1 · 18/06 (sex.) a 23/06/2027 (qua.) · Tarifa Azul</b><small>Sem bagagem despachada</small></span><b>R$ 4.980,30<small>10x de R$ 498,03 no cartão</small></b><b>R$ 2.490,15</b></div><div class="sum-row"><span><b>2 · 11/06 (sex.) a 16/06/2027 (qua.) · Tarifa Azul</b><small>Sem bagagem despachada</small></span><b>R$ 5.296,10<small>10x de R$ 529,61 no cartão</small></b><b>R$ 2.648,05</b></div><div class="sum-row"><span><b>3 · 25/06 (sex.) a 30/06/2027 (qua.) · Tarifa Azul</b><small>Sem bagagem despachada</small></span><b>R$ 5.422,40<small>10x de R$ 542,24 no cartão</small></b><b>R$ 2.711,20</b></div><div class="sum-row"><span><b>4 · 18/06 (sex.) a 23/06/2027 (qua.) · Tarifa Mais Azul</b><small>1 bagagem despachada de até 23 kg por adulto · marcação antecipada de assento padrão sem custo · R$ 263,16 por adulto (R$ 526,32 para 2 adultos) acima da Tarifa Azul da mesma data</small></span><b>R$ 5.506,62<small>10x de R$ 550,66 no cartão</small></b><b>R$ 2.753,31</b></div><div class="sum-row"><span><b>5 · 11/06 (sex.) a 16/06/2027 (qua.) · Tarifa Mais Azul</b><small>1 bagagem despachada de até 23 kg por adulto · marcação antecipada de assento padrão sem custo · R$ 263,16 por adulto (R$ 526,32 para 2 adultos) acima da Tarifa Azul da mesma data</small></span><b>R$ 5.822,42<small>10x de R$ 582,24 no cartão</small></b><b>R$ 2.911,21</b></div><div class="sum-row"><span><b>6 · 25/06 (sex.) a 30/06/2027 (qua.) · Tarifa Mais Azul</b><small>1 bagagem despachada de até 23 kg por adulto · marcação antecipada de assento padrão sem custo · R$ 263,16 por adulto (R$ 526,32 para 2 adultos) acima da Tarifa Azul da mesma data</small></span><b>R$ 5.948,72<small>10x de R$ 594,87 no cartão</small></b><b>R$ 2.974,36</b></div></article></div>
-<div class="panel cond" style="margin-top:20px"><ul>
-<li><b>Incluído:</b> somente as passagens aéreas da Azul em classe econômica, Campinas–Montevidéu–Campinas, ida com conexão em Porto Alegre e volta com conexão em Belo Horizonte/Confins, na data e na tarifa indicadas.</li>
-<li><b>Não incluído:</b> hospedagem, traslados, passeios, seguro viagem e demais despesas.</li>
-<li><b>Pagamento:</b> parcelamento em 10 vezes no cartão, nas parcelas indicadas em cada opção; o total da opção prevalece sobre diferença de centavos do arredondamento das parcelas.</li>
-<li><b>Alterações e cancelamentos:</b> regras da tarifa escolhida a confirmar na emissão.</li>
-<li><b>Orçamento:</b> disponibilidade sujeita a alteração sem aviso prévio, até a confirmação e a emissão das passagens.</li>
-</ul></div>
+<div class="sec-head"><h2>Valores e condições de pagamento</h2><p>Somente passagens aéreas, com valores por adulto. Períodos em ordem crescente da Tarifa Azul.</p></div>
+<div class="panel knj-fare-card">
+ <div class="knj-fare-scroll" tabindex="0" aria-label="Quadro de valores por período e tarifa">
+  <table class="knj-fare">
+   <thead><tr>
+    <th scope="col">Período</th>
+    <th scope="col">Tarifa Azul<small>Sem bagagem despachada</small></th>
+    <th scope="col">Tarifa Mais Azul<small>1 bagagem despachada de até 23 kg por adulto + assento padrão antecipado sem custo</small></th>
+    <th scope="col">Diferença</th>
+   </tr></thead>
+   <tbody>
+     <tr><th scope="row"><b>18/06 a 23/06 (de sexta a quarta-feira)</b><span>2027</span></th><td><b class="total">R$ 2.490,15</b><span>por adulto</span><span class="parc">10x no cartão: 1ª de R$ 784,92</span><span class="parc">+ 9x de R$ 189,47</span></td><td><b class="total">R$ 2.753,31</b><span>por adulto</span><span class="parc">10x no cartão: 1ª de R$ 811,20</span><span class="parc">+ 9x de R$ 215,79</span></td><td><b class="total">R$ 263,16</b><span>por adulto</span></td></tr>
+     <tr><th scope="row"><b>11/06 a 16/06 (de sexta a quarta-feira)</b><span>2027</span></th><td><b class="total">R$ 2.648,05</b><span>por adulto</span><span class="parc">10x no cartão: 1ª de R$ 800,71</span><span class="parc">+ 9x de R$ 205,26</span></td><td><b class="total">R$ 2.911,21</b><span>por adulto</span><span class="parc">10x no cartão: 1ª de R$ 826,99</span><span class="parc">+ 9x de R$ 231,58</span></td><td><b class="total">R$ 263,16</b><span>por adulto</span></td></tr>
+     <tr><th scope="row"><b>25/06 a 30/06 (de sexta a quarta-feira)</b><span>2027</span></th><td><b class="total">R$ 2.711,20</b><span>por adulto</span><span class="parc">10x no cartão: 1ª de R$ 806,98</span><span class="parc">+ 9x de R$ 211,58</span></td><td><b class="total">R$ 2.974,36</b><span>por adulto</span><span class="parc">10x no cartão</span></td><td><b class="total">R$ 263,16</b><span>por adulto</span></td></tr>
+   </tbody>
+  </table>
+ </div>
+ <p class="knj-fare-note">10x no cartão, com as taxas de embarque inteiras na primeira parcela.</p>
+</div>
 <p class="knj-aviso-valores">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
 </section>
 </main>
