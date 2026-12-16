@@ -398,6 +398,7 @@ html:not([data-theme="dark"]) footer{background:#efe9db;border-top:1.5px solid #
 html:not([data-theme="dark"]) .sum-cols{background:#efe9db;border-radius:10px;padding:8px 10px}
 html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:1px solid #e3ddd0;border-radius:10px;padding:11px 10px;margin-top:8px}
 </style>
+<style>/* KNJ seta subir/descer fina, sem circulo */ .scroll-btn{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--orange,#f88800);cursor:pointer} .scroll-btn:hover{background:transparent} .scroll-btn:focus-visible{outline:3px solid var(--orange,#f88800);outline-offset:3px} .scroll-btn svg{display:block;transition:transform .25s ease} .scroll-btn[data-dir="up"] svg{transform:rotate(180deg)} @media(max-width:560px){.scroll-btn{right:12px;bottom:12px}} @media(prefers-reduced-motion:reduce){.scroll-btn svg{transition:none}} @media print{.scroll-btn{display:none!important}} </style>
 </head>
   <body>
 
@@ -1048,7 +1049,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
         }
         try {
           if (window.MapHelpers && el) {
-            MapHelpers.mountPlaceListMap(el, { places: places, rows: rows, baseStyle: 'light' }, showFallback);
+            MapHelpers.mountPlaceListMap(el, { places: places, rows: rows, baseStyle: 'light', center: { lat: 28.307565, lng: -81.582715 }, zoom: 10 }, showFallback);
           } else { showFallback(); }
         } catch (e) { showFallback(); }
       })();
@@ -1102,11 +1103,11 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
         });
       })();
     </script>
-  <script src="fotos1.js"></script>
-<script src="fotos2.js"></script>
-<script src="fotos3.js"></script>
-<script src="fotos4.js"></script>
-<script src="fotos5.js"></script>
+  <script src="../casas-orlando-rose-e-cleuton/fotos1.js"></script>
+<script src="../casas-orlando-rose-e-cleuton/fotos2.js"></script>
+<script src="../casas-orlando-rose-e-cleuton/fotos3.js"></script>
+<script src="../casas-orlando-rose-e-cleuton/fotos4.js"></script>
+<script src="../casas-orlando-rose-e-cleuton/fotos5.js"></script>
 <script>document.querySelectorAll("img[data-i]").forEach(e=>{e.src=window.__I[e.dataset.i]});</script>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
@@ -1115,5 +1116,7 @@ btn.addEventListener("click",function(){if(bar.classList.contains("at-end")){nav
 nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{passive:true});
 window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
 </script>
+<button type="button" class="scroll-btn" id="scroll-btn" data-dir="down" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
+<script>(function(){var btn=document.getElementById("scroll-btn");if(!btn)return;function upd(){var down=window.scrollY<300;btn.setAttribute("data-dir",down?"down":"up");var l=down?"Ir para o fim da página":"Voltar ao topo da página";btn.setAttribute("aria-label",l);btn.title=l;}btn.addEventListener("click",function(){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var y=btn.getAttribute("data-dir")==="down"?Math.max(document.documentElement.scrollHeight,document.body.scrollHeight):0;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});});window.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("resize",upd);upd();})();</script>
 </body>
 </html>
