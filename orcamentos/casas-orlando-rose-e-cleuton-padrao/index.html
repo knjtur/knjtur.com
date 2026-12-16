@@ -400,7 +400,10 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 </style>
 <style>/* KNJ seta subir/descer fina, sem circulo */ .scroll-btn{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--orange,#f88800);cursor:pointer} .scroll-btn:hover{background:transparent} .scroll-btn:focus-visible{outline:3px solid var(--orange,#f88800);outline-offset:3px} .scroll-btn svg{display:block;transition:transform .25s ease} .scroll-btn[data-dir="up"] svg{transform:rotate(180deg)} @media(max-width:560px){.scroll-btn{right:12px;bottom:12px}} @media(prefers-reduced-motion:reduce){.scroll-btn svg{transition:none}} @media print{.scroll-btn{display:none!important}} </style>
 <style>/* KNJ ancora resumo 2026-12-15: titulo abaixo da barra fixa */ #valores{scroll-margin-top:180px!important} @media(max-width:560px){#valores{scroll-margin-top:176px!important}}</style>
-<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:180px!important}@media(max-width:560px){#valores{scroll-margin-top:176px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}</style><style>/* KNJ valores sem duplicacao 2026-12-16 */ .knj-valor-detalhe{display:inline-block;margin-top:4px}</style></head>
+<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:180px!important}@media(max-width:560px){#valores{scroll-margin-top:176px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}</style><style>/* KNJ valores sem duplicacao 2026-12-16 */ .knj-valor-detalhe{display:inline-block;margin-top:4px}/* KNJ 2026-12-16: aviso final dos valores com fonte e destaque KNJ, contraste padrao nos dois temas */
+.knj-aviso-valores{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink);background:#fff1de;border:1.5px solid var(--orange);border-radius:14px;padding:16px 20px;text-align:center;margin:22px auto 0;max-width:82ch}
+html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);border-color:var(--orange)}
+</style></head>
   <body>
 
     <!-- Logo KNJ TUR fixo no canto superior esquerdo -->
@@ -941,7 +944,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
           </div>
         </div>
       
-<p class="note" style="font-size:.86rem;color:var(--ink-mute);text-align:center;margin:18px auto 0;max-width:82ch">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
+<p class="knj-aviso-valores">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
 </section>
     </main>
 
