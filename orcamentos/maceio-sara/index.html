@@ -386,7 +386,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 <section id="valores">
  <div class="sec-head"><h2>Valores e condições</h2><p>Valor total do pacote para os 2 adultos: voos, 7 noites com café da manhã e traslado com City Tour + Praia do Francês. Toque em uma opção para ver as fotos e os detalhes.</p></div>
  <div class="cmp" id="cmp"></div>
- <div class="sec-head knj-final-sub"><h3>Condições de pagamento</h3></div>
+ 
  <div class="panel">
   <div class="pay">
    <div class="pay-card"><div class="big">Até 10x</div><p>no cartão de crédito</p></div>
@@ -398,7 +398,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
    <p>Quem paga com <b>Azul Itaucard</b> parcela em <b>até 12x sem juros</b> e ainda tem <b>10% de desconto no pacote</b>. O desconto incide sobre o valor sem as taxas, por isso ele não está calculado nos totais desta página.</p>
   </div>
  </div>
-<div class="sec-head knj-final-sub"><h3>Condições</h3></div>
+
  <div class="panel cond">
   <ul>
    <li><b>Orçamento:</b> valores e disponibilidade sujeitos a alteração sem aviso prévio, até a reserva ser confirmada e emitida.</li>
@@ -460,7 +460,7 @@ var hotels=[
 document.getElementById("cmp").innerHTML=hotels.map(function(h){
  return '<a class="cmp-row" href="#hotel-'+h.id+'"><div class="cmp-num">'+h.n+'</div>'+
  '<div><div class="cmp-name">'+h.name+(h.tag?'<span class="tag">'+h.tag+'</span>':'')+'</div>'+
- '<div class="cmp-meta">'+h.area+' · '+h.room+' · café da manhã</div></div>'+
+ '<div class="cmp-meta">'+h.area+' · '+h.room+' · café da manhã<br>Cartão '+h.c10+' · boleto '+h.b12+', sem entrada e sem juros</div></div>'+
  '<div class="cmp-price"><div class="total">'+h.total+'</div><div class="pp">'+h.pp+' por pessoa</div></div></a>';
 }).join("");
 
@@ -477,14 +477,7 @@ document.getElementById("cards").innerHTML=hotels.map(function(h){
   '<p class="desc">'+h.desc+'</p>'+
   '<div class="mini"><div><b>O que tem para fazer perto</b><ul>'+near+'</ul></div></div>'+
   '<a class="site-link" href="'+h.site+'" target="_blank" rel="noopener">Site oficial do hotel · '+h.siteLabel+'</a>'+
-  '<div class="price"><div class="p-lbl">Pacote completo · 2 adultos</div>'+
-  '<div class="p-total">'+h.total+'</div><div class="p-pp">'+h.pp+' <small style="color:var(--ink-soft);font-weight:600;font-size:.85rem">por pessoa</small></div>'+
-  '<div class="price-grid">'+
-  '<div><span>Cartão de crédito</span><b>'+h.c10+'</b></div>'+
-  '<div><span>Boleto Santander / Multicrédito</span><b>'+h.b12+'</b></div>'+
-  '<div><span>Sem entrada e sem juros</span><b>voos + hotel + traslado</b></div></div>'+
-  '<div class="itau">Com <b>Azul Itaucard</b>: <b>10% de desconto</b> no pacote, sobre o valor sem as taxas, em até <b>12x sem juros</b></div>'+
-  '</div></div></article>';
+  '</div></article>';
 }).join("");
 
 document.querySelectorAll("[data-carousel]").forEach(function(c){
