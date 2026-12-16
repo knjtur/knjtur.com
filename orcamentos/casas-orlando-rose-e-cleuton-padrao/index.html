@@ -400,7 +400,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 </style>
 <style>/* KNJ seta subir/descer fina, sem circulo */ .scroll-btn{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;padding:0;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--orange,#f88800);cursor:pointer} .scroll-btn:hover{background:transparent} .scroll-btn:focus-visible{outline:3px solid var(--orange,#f88800);outline-offset:3px} .scroll-btn svg{display:block;transition:transform .25s ease} .scroll-btn[data-dir="up"] svg{transform:rotate(180deg)} @media(max-width:560px){.scroll-btn{right:12px;bottom:12px}} @media(prefers-reduced-motion:reduce){.scroll-btn svg{transition:none}} @media print{.scroll-btn{display:none!important}} </style>
 <style>/* KNJ ancora resumo 2026-12-15: titulo abaixo da barra fixa */ #valores{scroll-margin-top:180px!important} @media(max-width:560px){#valores{scroll-margin-top:176px!important}}</style>
-</head>
+<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:180px!important}@media(max-width:560px){#valores{scroll-margin-top:176px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}</style></head>
   <body>
 
     <!-- Logo KNJ TUR fixo no canto superior esquerdo -->
@@ -409,7 +409,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 
 
     <!-- ================= HERO ================= -->
-    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#mapa">Mapa</a><a href="#qual-casa">Qual casa</a><a href="#casas">As casas</a><a href="#valores">Valores</a><a href="#condicoes">Condições</a><a href="#orcamento-completo">Orçamento completo</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;</span><nav aria-label="Seções do orçamento"><a href="#mapa">Mapa</a><a href="#qual-casa">Qual casa</a><a href="#casas">As casas</a><a href="#valores">Valores</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <header class="hero">
       <img class="bg" src="#" data-i="1" alt="Piscina privativa de uma das casas do orçamento, em Kissimmee, Orlando" />
       <div class="hero-inner wrap">
@@ -942,9 +942,9 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
       </section>
 
       <!-- ================= CONDIÇÕES ================= -->
-      <section aria-labelledby="cmp-title" id="valores">
+      <section id="valores">
         <div class="sec-head">
-          <h2 id="cmp-title">Os valores, lado a lado</h2>
+          <h2 id="cmp-title">Valores e condições</h2>
           <p>Da mais em conta para a mais completa. O <b style="color:var(--ink)">valor total já inclui taxas e impostos</b> — é o valor final da hospedagem pelas 14 noites. Toque em uma casa para ir direto ao detalhe dela.</p>
         </div>
         <div class="cmp" role="list">
@@ -985,10 +985,9 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
             <span class="cmp-price"><span class="total">R$ 19.444,98</span><br /><span class="pp">R$ 2.430,62 por pessoa</span></span>
           </a>
         </div>
-      </section>
-<section aria-labelledby="cond-title" id="condicoes">
-        <div class="sec-head">
-          <h2 id="cond-title">Condições do orçamento</h2>
+      
+        <div class="sec-head knj-final-sub">
+          <h3 id="cond-title">Condições do orçamento</h3>
         </div>
         <div class="cond">
           <ul>
@@ -1000,19 +999,17 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
             <li><b>Importante:</b> este orçamento ainda não é uma reserva — valores e disponibilidade podem mudar sem aviso prévio até a confirmação.</li>
           </ul>
         </div>
-      </section>
-
-      <!-- ================= CTA ================= -->
-      <section aria-labelledby="cta-title" id="orcamento-completo">
+      
         <div class="cta">
-          <h2 id="cta-title">Quer ver o orçamento completo, com tudo?</h2>
+          <h3 id="cta-title">Quer ver o orçamento completo, com tudo?</h3>
           <p>No link abaixo está o orçamento original da operadora (nº 14460865), com a descrição completa de cada casa. E se já tiverem uma favorita, chamem a gente no WhatsApp que a gente confirma a disponibilidade na hora.</p>
           <div class="cta-btns">
             <a class="btn btn-orange" href="https://online.orinter.com.br/orcamento-web/pt/link?token=MXxPUkl8MTQ0NjA4NjV8MGwFdzP4pSbOFSjD0XiCt9E" target="_blank" rel="noopener">📄 Abrir o orçamento original</a>
             <a class="btn btn-ghost" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji!%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20das%20casas%20em%20Orlando%20e%20queremos%20conversar%20sobre%20as%20op%C3%A7%C3%B5es." target="_blank" rel="noopener">💬 Falar com a KNJ TUR no WhatsApp</a>
           </div>
         </div>
-      </section>
+      
+</section>
     </main>
 
     <footer>
