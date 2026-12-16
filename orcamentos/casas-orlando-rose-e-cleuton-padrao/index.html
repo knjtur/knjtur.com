@@ -1021,19 +1021,30 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
         });
       });
 
-      // Botão fixo: troca entre fundo branco (padrão) e fundo preto
-      (function () {
-        var btn = document.getElementById('theme-btn');
-        if (!btn) return;
-        btn.addEventListener('click', function () {
-          var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-          if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
-          else { document.documentElement.removeAttribute('data-theme'); }
-          btn.title = dark ? 'Fundo branco' : 'Fundo preto';
-          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-          btn.setAttribute('aria-label', dark ? 'Mudar para fundo branco' : 'Mudar para fundo preto');
-        });
-      })();
+      // Botão fixo: a página sempre abre no preto; o botão é sincronizado na abertura
+       (function () {
+         var btn = document.getElementById('theme-btn');
+         if (!btn) return;
+         function sincroniza() {
+           var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+           btn.title = dark ? 'Fundo branco' : 'Fundo preto';
+           btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+           btn.setAttribute('aria-label', dark ? 'Mudar para fundo branco' : 'Mudar para fundo preto');
+         }
+         function abreNoPreto() {
+           document.documentElement.setAttribute('data-theme', 'dark');
+           sincroniza();
+           if (document.activeElement === btn) btn.blur();
+         }
+         btn.addEventListener('click', function () {
+           var dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+           if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+           else { document.documentElement.removeAttribute('data-theme'); }
+           sincroniza();
+         });
+         abreNoPreto();
+         window.addEventListener('pageshow', abreNoPreto);
+       })();
     </script>
   <script src="../casas-orlando-rose-e-cleuton/fotos1.js"></script>
 <script src="../casas-orlando-rose-e-cleuton/fotos2.js"></script>
