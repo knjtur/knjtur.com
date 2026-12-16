@@ -564,7 +564,7 @@ html[data-theme="dark"] #bagagem th{background:#1d1d21;color:var(--ink)}
 @media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}.hero-periods{grid-template-columns:1fr;max-width:440px}}
 @media(max-width:560px){#bagagem th,#bagagem td{padding:11px 6px;font-size:.88rem}}
 .knj-topbar-brand{line-height:1.05;position:relative;z-index:2;text-align:left}
-.knj-topbar-brand small{display:block;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.knj-topbar-brand small{display:block;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:700;margin-top:6px;line-height:1.2}
 </style>
 <style>/* KNJ 2026-12-16 Izabela: quadro final em colunas, sem repeticao */
 .knj-fare-card{padding:20px}
@@ -593,6 +593,12 @@ html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(even) td,html:not([da
 @media(max-width:860px){.knj-fare-hint{display:block}}
 @media(max-width:560px){.knj-fare-card{padding:14px}.knj-fare th,.knj-fare td{padding:15px 14px}}
 </style>
+<style>/* KNJ 2026-12-16: WhatsApp redondo na barra fixa, sem cobrir o menu */
+.knj-topbar nav a.knj-wa-round{flex:0 0 auto;width:34px;height:34px;min-height:34px;margin:0 0 0 6px;padding:0;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);aspect-ratio:1}
+.knj-topbar nav a.knj-wa-round:hover{background:#25D366;color:#fff}
+.knj-topbar nav a.knj-wa-round svg{width:20px;height:20px;fill:#fff;display:block;flex:0 0 auto}
+@media(max-width:860px){.knj-topbar .knj-topbar-inner{padding-right:136px}.knj-topbar nav a.knj-wa-round{position:absolute;right:92px;top:50%;transform:translateY(-50%);z-index:66;margin:0}}
+</style>
 </head>
 <body>
 
@@ -612,7 +618,7 @@ html:not([data-theme="dark"]) .knj-fare tbody tr:nth-child(even) td,html:not([da
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições de pagamento</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições de pagamento</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
