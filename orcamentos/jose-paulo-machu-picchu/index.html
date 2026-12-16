@@ -534,7 +534,10 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 .scroll-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
 .scroll-btn:hover{background:transparent!important}
 </style>
-<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:96px!important}@media(max-width:560px){#valores{scroll-margin-top:92px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}</style></head>
+<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:96px!important}@media(max-width:560px){#valores{scroll-margin-top:92px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}/* KNJ 2026-12-16: aviso final dos valores com fonte e destaque KNJ, contraste padrao nos dois temas */
+.knj-aviso-valores{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink);background:#fff1de;border:1.5px solid var(--orange);border-radius:14px;padding:16px 20px;text-align:center;margin:22px auto 0;max-width:82ch}
+html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);border-color:var(--orange)}
+</style></head>
 <body>
 <button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button>
 <button type="button" class="scroll-btn" id="scroll-btn" data-dir="down" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
@@ -631,7 +634,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 </ul>
 <div class="cta"><a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20o%20or%C3%A7amento%20de%20Machu%20Picchu%20do%20Jos%C3%A9%20Paulo%20Diniz" target="_blank" rel="noopener">Falar com a KNJ TUR no WhatsApp</a></div>
 </div>
-<p class="note">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
+<p class="knj-aviso-valores">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
 </section>
 </main>
 <footer>
