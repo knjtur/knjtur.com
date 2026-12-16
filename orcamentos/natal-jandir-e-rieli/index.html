@@ -417,7 +417,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
  <div class="sec-head"><h2>Valores e condições</h2><p>Total para 2 adultos: voos, 7 noites e traslado com 1 passeio, com o regime, o destaque, as avaliações e o parcelamento de cada opção.</p></div>
  <div class="compare-grid" id="compare-grid"></div>
  <p class="note">Notas gerais de Tripadvisor e Decolar (não separam os últimos 6 meses), conferidas em 11/12/2026.</p>
- <div class="sec-head knj-final-sub"><h3>Condições de pagamento</h3></div>
+ 
  <div class="panel">
   <div class="pay">
    <div class="pay-card"><div class="big">Até 10x</div><p>no cartão de crédito</p></div>
@@ -426,7 +426,7 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
   <p style="text-align:center;font-weight:800;font-size:1.08rem;margin:20px 0 0">Ambos sem entrada e sem juros.</p>
   <p class="note">Parcela mínima de R$ 150,00 nos cartões elegíveis. O boleto é mediante aprovação de crédito.</p>
  </div>
-<div class="sec-head knj-final-sub"><h3>Condições</h3></div>
+
  <div class="panel cond">
   <ul>
    <li><b>Reservas não efetivadas:</b> nada foi reservado ou emitido.</li>
@@ -507,13 +507,7 @@ document.getElementById("cards").innerHTML=hotels.map(function(h){
   '<p class="desc">'+h.desc+'</p>'+
   '<div class="mini"><div><b>Diferenciais</b><ul>'+h.diff.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul><p class="rev">'+h.rev+'</p></div><div><b>O que tem para fazer perto</b><ul>'+near+'</ul></div></div>'+
   '<a class="site-link" href="'+h.site+'" target="_blank" rel="noopener">Site oficial do hotel · '+h.siteLabel+'</a>'+
-  '<div class="price"><div class="p-lbl">Pacote completo · 2 adultos'+(h.id==="marsol"?' · com café da manhã':'')+'</div>'+
-  '<div class="p-total">'+h.total+'</div><div class="p-pp">'+h.pp+' <small style="color:var(--ink-soft);font-weight:600;font-size:.85rem">por pessoa</small></div>'+
-  '<div class="price-grid">'+
-  '<div><span>Cartão de crédito</span><b>'+h.c10+'</b></div>'+
-  '<div><span>Boleto Santander / Multicrédito</span><b>'+h.b12+'</b></div>'+
-  '<div><span>Sem entrada e sem juros</span><b>voos + hotel + traslado</b></div></div>'+h.extra+
-  '</div></div></article>';
+  '</div></article>';
 }).join("");
 
 document.getElementById("compare-grid").innerHTML=hotels.map(function(h){
@@ -522,7 +516,7 @@ document.getElementById("compare-grid").innerHTML=hotels.map(function(h){
 
  '<div><dt>Destaque</dt><dd>'+h.short+'</dd></div>'+
  '<div><dt>Avaliações</dt><dd>'+h.revShort+'</dd></div>'+
- '<div><dt>Valor do pacote · 2 adultos'+(h.id==="marsol"?' · com café':'')+'</dt><dd><span class="c-price">'+h.total+'</span><br /><span class="c-pp">'+h.pp+' por pessoa</span><br />Cartão '+h.c10+' · boleto '+h.b12+(h.id==="marsol"?'<br />Meia pensão R$ 8.724,32 · pensão completa R$ 9.379,07':'')+'</dd></div>'+
+ '<div><dt>Valor do pacote · 2 adultos'+(h.id==="marsol"?' · com café':'')+'</dt><dd><span class="c-price">'+h.total+'</span><br /><span class="c-pp">'+h.pp+' por pessoa</span><br />Cartão '+h.c10+' · boleto '+h.b12+(h.id==="marsol"?'<br />Meia pensão R$ 8.724,32 (R$ 4.362,16 por pessoa; cartão 10x de R$ 872,43 · boleto 12x de R$ 727,03)<br />Pensão completa R$ 9.379,07 (R$ 4.689,54 por pessoa; cartão 10x de R$ 937,91 · boleto 12x de R$ 781,59)':'')+'</dd></div>'+
  '</dl><div class="profile"><b>Atende melhor</b>'+h.profile+'</div></article>';
 }).join("");
 
