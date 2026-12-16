@@ -404,6 +404,12 @@ html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:
 <style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:180px!important}@media(max-width:560px){#valores{scroll-margin-top:176px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}</style><style>/* KNJ valores sem duplicacao 2026-12-16 */ .knj-valor-detalhe{display:inline-block;margin-top:4px}/* KNJ 2026-12-16: aviso final dos valores com fonte e destaque KNJ, contraste padrao nos dois temas */
 .knj-aviso-valores{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink);background:#fff1de;border:1.5px solid var(--orange);border-radius:14px;padding:16px 20px;text-align:center;margin:22px auto 0;max-width:82ch}
 html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);border-color:var(--orange)}
+/* KNJ 2026-12-16: imagem de fundo do claro com mais contraste; menu web centralizado; lampada sem contorno */
+html:not([data-theme="dark"]) .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.58) 48%,rgba(255,255,255,.86) 88%,rgba(255,255,255,.94) 100%)}
+html:not([data-theme="dark"]) .hero img.bg{filter:contrast(1.08) saturate(1.12)}
+html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero .sub,html:not([data-theme="dark"]) .hero .brand{text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+@media(min-width:861px){.knj-topbar-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)}.knj-topbar-brand{justify-self:start}.knj-topbar nav{grid-column:2;justify-content:safe center;max-width:100%;min-width:0}.knj-topbar.has-more .knj-topbar-inner{padding-right:72px}}
+.theme-btn{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 </style></head>
   <body>
 
@@ -423,8 +429,8 @@ html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);b
         <p class="client">Cliente: <em>Rose e Cleuton</em></p>
         <p class="sub">Selecionamos 6 casas para o grupo de vocês: todas com piscina privativa, espaço de sobra para 8 adultos e valores já com taxas e impostos incluídos. Compare com calma e passe as fotos de cada casa aqui mesmo, no carrossel de cada uma.</p>
         <div class="hero-facts">
-          <div class="fact">📅 Check-in <span>dom · 02/05/2027</span></div>
-          <div class="fact">📅 Check-out <span>dom · 16/05/2027</span></div>
+          <div class="fact">📅 Check-in <span>dom. 02/05/2027</span></div>
+          <div class="fact">📅 Check-out <span>dom. 16/05/2027</span></div>
           <div class="fact">🌙 <span>14 noites</span></div>
           <div class="fact">👥 <span>8 adultos</span></div>
           <div class="fact">🏠 <span>6 casas</span> para comparar</div>
