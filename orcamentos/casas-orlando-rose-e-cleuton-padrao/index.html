@@ -421,6 +421,17 @@ html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero .sub,
 html[data-theme="dark"] .cmp-row:nth-child(odd),html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(odd),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(odd) td{background:#17171a}
 html[data-theme="dark"] .cmp-row:nth-child(even),html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(even),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(even) td{background:#202026}
 </style>
+
+<style>/* KNJ 2026-12-16: WhatsApp menor e fora do menu rolavel */
+.knj-topbar nav a.knj-wa-round{width:30px!important;height:30px!important;min-height:30px!important}
+.knj-topbar nav a.knj-wa-round svg{width:17px!important;height:17px!important}
+.knj-topbar nav{min-width:0!important;overflow-x:auto!important}
+@media(max-width:860px){
+ .knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:140px!important;box-sizing:border-box!important}
+ .knj-topbar nav{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;justify-content:flex-start!important}
+ .knj-topbar nav a.knj-wa-round{position:absolute!important;right:96px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:66!important}
+}
+</style>
 </head>
   <body>
 
