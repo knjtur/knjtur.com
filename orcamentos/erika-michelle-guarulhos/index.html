@@ -705,6 +705,22 @@ section#voos,section#valores{padding-top:26px}
  #voos .return-total{font-size:.8rem}
 }
 </style>
+<style>/* KNJ 2026-12-17: resumo igual ao do Jeremy (quadro continuo e centralizado) + rolagem do quadro de valores no celular */
+.hero-list{list-style:none;margin:18px auto 0;padding:10px 18px;width:fit-content;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;gap:0;text-align:left}
+.hero-list li{background:transparent;border:0;border-radius:0;padding:1px 0;line-height:1.45;color:var(--ink-soft)}
+.hero-list li + li{border-top:1px solid var(--line)}
+.hero-list li b{color:var(--ink)}
+.knj-fare-card{width:auto;max-width:100%}
+.knj-fare-scroll{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+@media(max-width:640px){
+ .knj-fare{min-width:0;font-size:.9rem}
+ .knj-fare th,.knj-fare td{padding:8px 9px}
+ .knj-fare thead th{font-size:.95rem}
+ .knj-fare td b,.knj-fare tbody th b{font-size:1rem}
+ .knj-fare .total{font-size:1.02rem}
+ .knj-fare .fare-logo{width:22px;height:22px;margin-right:5px}
+}
+</style>
 </head>
 <body>
 
@@ -741,9 +757,10 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
   <p class="client">Cliente: <b>Erika</b></p>
   <p class="client passenger">Passageiro: <b>Michelle Lee Jacobsen</b></p>
   <ul class="hero-list">
-   <li><b>Rota:</b> Nova York → São Paulo/Guarulhos</li>
-   <li><b>Ida</b></li>
-   <li><b>Volta</b></li>
+   <li><b>Origem:</b> Nova York (JFK/EWR)</li>
+   <li><b>Destino:</b> São Paulo/Guarulhos</li>
+   <li><b>Ida:</b> quinta-feira, 15/04/2027</li>
+   <li><b>Volta:</b> terça-feira, 20/04/2027</li>
   </ul>
  </div>
 </header>
