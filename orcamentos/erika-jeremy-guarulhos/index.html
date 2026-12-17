@@ -621,6 +621,27 @@ html[data-theme="dark"] .fare-profile:nth-child(even),html[data-theme="dark"] .b
  .knj-topbar nav a.knj-wa-round{position:absolute!important;right:96px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:66!important}
 }
 </style>
+<style>/* KNJ 2026-12-17: passageiro junto do cliente, informacoes em lista e calendario do periodo */
+.client.passenger{display:block;width:fit-content;margin:8px auto 0;font-size:clamp(1rem,2.4vw,1.2rem)}
+.hero-list{list-style:none;margin:18px auto 0;padding:0;max-width:520px;display:grid;gap:8px;text-align:left}
+.hero-list li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--ink-soft)}
+.hero-list li b{color:var(--ink)}
+.sec-list{list-style:none;margin:14px auto 0;padding:0;max-width:640px;display:grid;gap:8px;text-align:left}
+.sec-list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--ink-soft)}
+.sec-list li b{color:var(--ink)}
+.panel .sec-list{margin-top:0}
+.cal{max-width:430px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.cal h3{text-align:center;font-size:1.15rem;margin:0 0 12px}
+.cal table{width:100%;border-collapse:separate;border-spacing:4px;text-align:center}
+.cal th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);padding:4px 0;font-weight:700}
+.cal td{padding:8px 0;border-radius:10px;color:var(--ink-soft);font-variant-numeric:tabular-nums;font-size:.98rem}
+.cal td.period{background:rgba(248,136,0,.18);color:var(--ink)}
+.cal td.trip{background:var(--orange);color:#fff;font-weight:700}
+.cal-legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;color:var(--ink-soft);font-size:.95rem}
+.cal-legend .dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.cal-legend .dot.trip{background:var(--orange)}
+.cal-legend .dot.period{background:rgba(248,136,0,.35)}
+</style>
 </head>
 <body>
 
@@ -640,7 +661,7 @@ html[data-theme="dark"] .fare-profile:nth-child(even),html[data-theme="dark"] .b
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -655,10 +676,14 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
   <div class="preview">Orçamento</div>
   <h1><em>São Paulo · Guarulhos</em></h1>
   <p class="client">Cliente: <b>Erika</b></p>
-  <p class="sub sub-capa">Somente passagens aéreas de Oklahoma City para São Paulo/Guarulhos, para o passageiro <b>Jeremy Scott Duvall</b>: ida na quinta-feira, 15/04/2027, e volta na terça-feira, 20/04/2027. Três opções de companhia, todas com bagagem despachada incluída.</p>
-  <div class="hero-periods" style="grid-template-columns:1fr;max-width:460px" aria-label="Período cotado">
-   <div class="hero-period"><b>15/04 a 20/04 (de quinta a terça-feira)</b><span>2027</span></div>
-  </div>
+  <p class="client passenger">Passageiro: <b>Jeremy Scott Duvall</b></p>
+  <ul class="hero-list">
+   <li><b>Rota:</b> Oklahoma City → São Paulo/Guarulhos</li>
+   <li><b>Ida:</b> quinta-feira, 15/04/2027</li>
+   <li><b>Volta:</b> terça-feira, 20/04/2027</li>
+   <li><b>Tipo:</b> somente passagens aéreas — 3 opções de companhia</li>
+   <li><b>Bagagem:</b> despachada incluída nas três opções</li>
+  </ul>
   <div class="hero-facts">
    <div class="fact"><span>1 passageiro</span></div>
    <div class="fact"><span>Somente passagens aéreas</span></div>
@@ -667,7 +692,29 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
  </div>
 </header>
 <main class="wrap">
-<section id="voos"><div class="sec-head"><h2>Voos</h2><p>Três opções para o passageiro Jeremy Scott Duvall, em classe econômica, todas com 1 bagagem despachada incluída. Ida na quinta-feira, 15/04/2027, e volta na terça-feira, 20/04/2027.</p></div>
+<section id="periodo">
+ <div class="sec-head"><h2>Período</h2></div>
+ <div class="cal" role="img" aria-label="Calendário de abril de 2027: ida na quinta-feira, 15 de abril, e volta na terça-feira, 20 de abril, com o período da viagem destacado">
+  <h3>Abril de 2027</h3>
+  <table>
+   <thead><tr><th scope="col">Dom</th><th scope="col">Seg</th><th scope="col">Ter</th><th scope="col">Qua</th><th scope="col">Qui</th><th scope="col">Sex</th><th scope="col">Sáb</th></tr></thead>
+   <tbody>
+    <tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr>
+    <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+    <tr><td>11</td><td>12</td><td>13</td><td>14</td><td class="trip">15</td><td class="period">16</td><td class="period">17</td></tr>
+    <tr><td class="period">18</td><td class="period">19</td><td class="trip">20</td><td>21</td><td>22</td><td>23</td><td>24</td></tr>
+    <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td></td></tr>
+   </tbody>
+  </table>
+  <ul class="cal-legend">
+   <li><span class="dot trip"></span><b>Ida:</b> quinta-feira, 15/04/2027</li>
+   <li><span class="dot period"></span><b>Período da viagem:</b> 15/04 a 20/04/2027</li>
+   <li><span class="dot trip"></span><b>Volta:</b> terça-feira, 20/04/2027</li>
+  </ul>
+ </div>
+</section>
+
+<section id="voos"><div class="sec-head"><h2>Voos</h2><ul class="sec-list"><li><b>Passageiro:</b> Jeremy Scott Duvall</li><li><b>Classe:</b> econômica</li><li><b>Bagagem:</b> 1 despachada incluída nas três opções</li><li><b>Ida:</b> quinta-feira, 15/04/2027</li><li><b>Volta:</b> terça-feira, 20/04/2027</li></ul></div>
 <div class="panel"><div class="flights">
 <div class="flight return"><div class="k">Opção 1 · Delta · Ida · quinta-feira, 15/04/2027 · conexão em Atlanta</div><h3>Oklahoma City → São Paulo/Guarulhos</h3><div class="return-legs"><div class="return-leg"><h4>Delta 1184</h4><div class="leg"><div><div class="code">OKC Oklahoma City</div><div class="time">05h45</div></div><div class="arrow">→</div><div><div class="code">ATL Atlanta</div><div class="time">08h54</div></div></div><div class="duration">Tempo de voo: 2h09</div></div><div class="return-leg"><h4>Delta 105</h4><div class="leg"><div><div class="code">ATL Atlanta</div><div class="time">18h55</div></div><div class="arrow">→</div><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">05h40 · 16/04</div></div></div><div class="duration">Tempo de voo: 8h45</div></div></div><div class="connection">Conexão em Atlanta: 10h01</div><p class="return-total">Tempo total da ida: 20h55</p></div><div class="flight return"><div class="k">Opção 1 · Delta · Volta · terça-feira, 20/04/2027 · conexão em Atlanta</div><h3>São Paulo/Guarulhos → Oklahoma City</h3><div class="return-legs"><div class="return-leg"><h4>Delta 104</h4><div class="leg"><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">22h50</div></div><div class="arrow">→</div><div><div class="code">ATL Atlanta</div><div class="time">07h31 · 21/04</div></div></div><div class="duration">Tempo de voo: 10h41</div></div><div class="return-leg"><h4>Delta 2020</h4><div class="leg"><div><div class="code">ATL Atlanta</div><div class="time">11h05</div></div><div class="arrow">→</div><div><div class="code">OKC Oklahoma City</div><div class="time">12h24 · 21/04</div></div></div><div class="duration">Tempo de voo: 2h19</div></div></div><div class="connection">Conexão em Atlanta: 3h34</div><p class="return-total">Tempo total da volta: 16h34</p></div>
 </div></div>
@@ -682,12 +729,12 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 <section id="bagagem">
  <div class="sec-head"><h2>Bagagem</h2></div>
  <div class="panel">
-  <p class="flight-bag" style="margin:0"><b>Bagagem despachada incluída nas três opções:</b> 1 bagagem despachada para o passageiro, já dentro do valor total de cada opção. Bagagem de mão e artigo pessoal conforme as regras de cada companhia.</p>
+  <ul class="sec-list"><li><b>Bagagem despachada:</b> 1 incluída nas três opções, já dentro do valor total de cada opção</li><li><b>Bagagem de mão e artigo pessoal:</b> conforme as regras de cada companhia</li></ul>
  </div>
 </section>
 
 <section id="valores">
-<div class="sec-head"><h2>Valores e condições</h2><p>Somente passagens aéreas, valores totais por passageiro, com bagagem despachada incluída.</p></div>
+<div class="sec-head"><h2>Valores e condições</h2><ul class="sec-list"><li>Somente passagens aéreas</li><li>Valores totais por passageiro</li><li>Bagagem despachada incluída</li></ul></div>
 <div class="panel knj-fare-card">
  <div class="knj-fare-scroll" tabindex="0" aria-label="Quadro de valores das opções">
   <table class="knj-fare">
@@ -703,7 +750,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
    </tbody>
   </table>
  </div>
- <p class="knj-fare-note">Pagamento em reais (R$), pelo valor total de cada opção. As condições de pagamento e o parcelamento são confirmados no ato da emissão.</p>
+ <ul class="sec-list" style="margin-top:14px"><li><b>Pagamento:</b> em reais (R$), pelo valor total de cada opção</li><li><b>Condições de pagamento e parcelamento:</b> confirmados no ato da emissão</li></ul>
 </div>
 <p class="knj-aviso-valores">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
 </section>
