@@ -160,7 +160,7 @@ footer a img,footer a svg{width:19px;height:19px;flex:0 0 19px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Tema preto completo */
-html[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0c;--bg-soft:#121214;--card:#17171a;--card-2:#1d1d21;--line:#2b2b30;--ink:#f5f1e8;--ink-soft:#c9c4b8;--ink-mute:#9a958a;--orange:#f88800;--orange-dark:#ffb35c;--warn-bg:#1c150a;--ok:#7fc97f}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0c;--bg-soft:#121214;--card:#17171a;--card-2:#202026;--line:#2b2b30;--ink:#f5f1e8;--ink-soft:#c9c4b8;--ink-mute:#9a958a;--orange:#f88800;--orange-dark:#ffb35c;--warn-bg:#1c150a;--ok:#7fc97f}
 html[data-theme="dark"] .hero::after{background:linear-gradient(180deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,.52) 48%,rgba(11,11,12,.97) 100%)}
 html[data-theme="dark"] .hero h1{color:#fff}
 html[data-theme="dark"] .client{background:rgba(8,8,9,.85);border:1px solid rgba(248,136,0,.72)}
@@ -459,6 +459,17 @@ section[id]{scroll-margin-top:72px}
 :root{--bg-soft:rgba(255,255,255,.94);--card-2:rgba(255,255,255,.94);--warn-bg:rgba(255,255,255,.94);--price-bg:rgba(255,255,255,.94)}
 .preview{background:#16130e;color:#fff;border:none}
 html:not([data-theme="dark"]) .flight{background:#faf6ec}
+
+/* KNJ 2026-12-17: quadros continuos, sem vaos, centralizados, sem sobra de fundo */
+.hero-list{display:flex;flex-wrap:wrap;gap:0;justify-content:center;align-items:stretch;max-width:fit-content;margin:18px auto 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
+.hero-list li{background:transparent;border:0;border-radius:0;padding:10px 20px;color:var(--ink-soft)}
+.hero-list li+li{border-left:1px solid var(--line)}
+@media(max-width:640px){.hero-list{flex-direction:column;max-width:100%}.hero-list li+li{border-left:0;border-top:1px solid var(--line)}}
+.sec-list{gap:0;max-width:640px}
+.sec-list li{background:transparent;border:0;border-radius:0;padding:9px 16px}
+.sec-list li+li{border-top:1px solid var(--line)}
+.knj-fare-card{padding:0;overflow:hidden}
+.knj-fare{min-width:0;width:100%}
 </style>
 <style>/* KNJ 2026-12-15 revisao: barra sempre visivel, sem depender de cache/JS */
 .knj-topbar{display:block!important;position:sticky!important;top:0!important;z-index:65!important;visibility:visible!important;opacity:1!important}
@@ -560,7 +571,7 @@ html[data-theme="dark"] .hero-period{background:rgba(15,15,17,.85);border-color:
 #bagagem th,#bagagem td{border-top:1px solid var(--line);padding:12px 10px;text-align:center;vertical-align:middle}
 #bagagem th{background:var(--bg-soft);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
 #bagagem td:first-child,#bagagem th:first-child{text-align:left;font-weight:700}
-html[data-theme="dark"] #bagagem th{background:#1d1d21;color:var(--ink)}
+html[data-theme="dark"] #bagagem th{background:#202026;color:var(--ink)}
 @media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}.hero-periods{grid-template-columns:1fr;max-width:440px}}
 @media(max-width:560px){#bagagem th,#bagagem td{padding:11px 6px;font-size:.88rem}}
 .knj-topbar-brand{line-height:1.05;position:relative;z-index:2;text-align:left}
@@ -716,8 +727,8 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
   <p class="client passenger">Passageiro: <b>Michelle Lee Jacobsen</b></p>
   <ul class="hero-list">
    <li><b>Rota:</b> Nova York → São Paulo/Guarulhos</li>
-   <li><b>Ida:</b> quinta-feira, 15/04/2027</li>
-   <li><b>Volta:</b> terça-feira, 20/04/2027</li>
+   <li><b>Ida</b></li>
+   <li><b>Volta</b></li>
   </ul>
  </div>
 </header>
@@ -737,14 +748,14 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
    </tbody>
   </table>
   <ul class="cal-legend">
-   <li><span class="dot trip"></span><b>Ida:</b> quinta-feira, 15/04/2027</li>
-   <li><span class="dot period"></span><b>Período da viagem:</b> 15/04 a 20/04/2027</li>
-   <li><span class="dot trip"></span><b>Volta:</b> terça-feira, 20/04/2027</li>
+   <li><span class="dot trip"></span><b>Ida</b></li>
+   <li><span class="dot period"></span><b>Período da viagem</b></li>
+   <li><span class="dot trip"></span><b>Volta</b></li>
   </ul>
  </div>
 </section>
 
-<section id="voos"><div class="sec-head"><h2>Voos</h2><ul class="sec-list"><li><b>Passageiro:</b> Michelle Lee Jacobsen</li><li><b>Classe:</b> econômica</li><li><b>Bagagem:</b> 1 despachada incluída nas quatro opções</li><li><b>Ida:</b> quinta-feira, 15/04/2027</li><li><b>Volta:</b> terça-feira, 20/04/2027</li><li><b>Famílias tarifárias:</b> LATAM PLU · United ECO · Delta MAI · American MC</li></ul></div>
+<section id="voos"><div class="sec-head"><h2>Voos</h2></div>
 <div class="panel"><div class="flights"><div class="flight return" id="opcao-latam"><div class="k">Opção 1 · LATAM · Ida · quinta-feira, 15/04/2027 · Direto</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><div class="return-legs"><div class="return-leg"><h4>LATAM 8181</h4><div class="leg"><div><div class="code">JFK Nova York</div><div class="time">20h10</div></div><div class="arrow">→</div><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">07h00 · 16/04</div></div></div><div class="duration">Tempo de voo: 9h50</div></div></div><p class="return-total">Tempo total da ida: 9h50</p></div><div class="flight return"><div class="k">Opção 1 · LATAM · Volta · terça-feira, 20/04/2027 · Direto</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><div class="return-legs"><div class="return-leg"><h4>LATAM 8180</h4><div class="leg"><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">23h10</div></div><div class="arrow">→</div><div><div class="code">JFK Nova York</div><div class="time">07h55 · 21/04</div></div></div><div class="duration">Tempo de voo: 9h45</div></div></div><p class="return-total">Tempo total da volta: 9h45</p></div><div class="flight return" id="opcao-united"><div class="k">Opção 2 · United · Ida · quinta-feira, 15/04/2027 · Direto</div><h3>Newark (EWR) → São Paulo/Guarulhos</h3><div class="return-legs"><div class="return-leg"><h4>United 149</h4><div class="leg"><div><div class="code">EWR Newark</div><div class="time">20h30</div></div><div class="arrow">→</div><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">07h10 · 16/04</div></div></div><div class="duration">Tempo de voo: 8h40</div></div></div><p class="return-total">Tempo total da ida: 8h40</p></div><div class="flight return"><div class="k">Opção 2 · United · Volta · terça-feira, 20/04/2027 · Direto</div><h3>São Paulo/Guarulhos → Newark (EWR)</h3><div class="return-legs"><div class="return-leg"><h4>United 148</h4><div class="leg"><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">21h00</div></div><div class="arrow">→</div><div><div class="code">EWR Newark</div><div class="time">05h35 · 21/04</div></div></div><div class="duration">Tempo de voo: 10h35</div></div></div><p class="return-total">Tempo total da volta: 10h35</p></div><div class="flight return" id="opcao-delta"><div class="k">Opção 3 · Delta · Ida · quinta-feira, 15/04/2027 · Direto</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><div class="return-legs"><div class="return-leg"><h4>Delta 227</h4><div class="leg"><div><div class="code">JFK Nova York</div><div class="time">21h45</div></div><div class="arrow">→</div><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">08h50 · 16/04</div></div></div><div class="duration">Tempo de voo: 9h05</div></div></div><p class="return-total">Tempo total da ida: 9h05</p></div><div class="flight return"><div class="k">Opção 3 · Delta · Volta · terça-feira, 20/04/2027 · Direto</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><div class="return-legs"><div class="return-leg"><h4>Delta 226</h4><div class="leg"><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">20h30</div></div><div class="arrow">→</div><div><div class="code">JFK Nova York</div><div class="time">05h26 · 21/04</div></div></div><div class="duration">Tempo de voo: 10h56</div></div></div><p class="return-total">Tempo total da volta: 10h56</p></div><div class="flight return" id="opcao-american"><div class="k">Opção 4 · American · Ida · quinta-feira, 15/04/2027 · Direto</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><div class="return-legs"><div class="return-leg"><h4>American 951</h4><div class="leg"><div><div class="code">JFK Nova York</div><div class="time">20h20</div></div><div class="arrow">→</div><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">06h55 · 16/04</div></div></div><div class="duration">Tempo de voo: 9h35</div></div></div><p class="return-total">Tempo total da ida: 9h35</p></div><div class="flight return"><div class="k">Opção 4 · American · Volta · terça-feira, 20/04/2027 · Direto</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><div class="return-legs"><div class="return-leg"><h4>American 950</h4><div class="leg"><div><div class="code">GRU São Paulo/Guarulhos</div><div class="time">22h30</div></div><div class="arrow">→</div><div><div class="code">JFK Nova York</div><div class="time">07h10 · 21/04</div></div></div><div class="duration">Tempo de voo: 9h40</div></div></div><p class="return-total">Tempo total da volta: 9h40</p></div></div></div>
 </section>
 
@@ -756,7 +767,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </section>
 
 <section id="valores">
-<div class="sec-head"><h2>Valores e condições</h2><ul class="sec-list"><li>Somente passagens aéreas</li><li>Valores totais por passageiro</li><li>Bagagem despachada incluída</li></ul></div>
+<div class="sec-head"><h2>Valores e condições</h2><ul class="sec-list"><li>Somente passagens aéreas</li><li>Valores totais por passageiro</li></ul></div>
 <div class="panel knj-fare-card">
  <div class="knj-fare-scroll" tabindex="0" aria-label="Quadro de valores das opções">
   <table class="knj-fare">
