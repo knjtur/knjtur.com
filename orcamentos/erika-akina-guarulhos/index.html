@@ -707,6 +707,45 @@ section{padding:34px 0 6px}
 .seg-logo{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:6px;border-radius:4px;background:#fff}
 .flight .leg-title{font-family:"Philosopher",serif;font-size:1.35rem;font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--ink);margin:2px 0 0}
 </style>
+<style>
+/* KNJ 2026-12-17: layout DESKTOP (computador) no padrao KNJ — restaura as proporcoes de tela grande que os ajustes compactos de celular haviam reduzido, e unifica a largura dos quadros; celular (ate 860px) nao muda */
+@media(min-width:861px){
+ section{padding:46px 0 4px}
+ .sec-head{margin-bottom:28px}
+ .panel{padding:26px 28px}
+ .knj-fare-card{width:100%;max-width:100%;margin-left:0;margin-right:0;padding:20px}
+ .knj-fare{width:100%;min-width:0;font-size:1rem}
+ .knj-fare th,.knj-fare td{padding:17px 16px}
+ .knj-fare thead th{font-size:1.12rem}
+ .knj-fare td b,.knj-fare tbody th b{font-size:1.08rem}
+ .knj-fare td .total{font-size:1.42rem}
+ .knj-fare .fare-logo{width:24px;height:24px;margin-right:7px}
+ .flights{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .flights-all .flights + .flights{margin-top:20px;padding-top:20px}
+ #voos .flight{padding:24px 22px;border-radius:18px}
+ #voos .flight h3{font-size:1.4rem;margin:6px 0 18px}
+ .legs-list{gap:10px}
+ .leg-item{padding:12px 14px}
+ .leg-line b{font-size:1.05rem}
+ .duration,.connection{font-size:.85rem}
+ .return-total{font-size:.95rem}
+ .hero-list{width:100%;max-width:520px}
+}
+</style>
+<style>
+/* KNJ 2026-12-17: divisor "Opcao N" entre as companhias na secao de voos (nao entra no quadro de valores) */
+.knj-opcao-div{display:flex;align-items:center;gap:14px;grid-column:1/-1;margin:4px 2px 10px;color:var(--orange-dark);font-family:"Philosopher",serif;font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-align:center}
+.knj-opcao-div::before,.knj-opcao-div::after{content:"";flex:1 1 auto;border-top:2px solid var(--orange);opacity:.5}
+.flights-all .flights + .flights{border-top:0;padding-top:0}
+</style>
+<style>
+/* KNJ 2026-12-17: secao final so "Condicoes de pagamento", com espaco entre cada condicao */
+#valores .panel .sec-list{display:grid;gap:0;padding:14px 20px}
+#valores .panel .sec-list li{padding:11px 0;line-height:1.55}
+#valores .panel .sec-list li:first-child{padding-top:3px}
+#valores .panel .sec-list li:last-child{padding-bottom:3px}
+#valores .panel .sec-list li + li{border-top:1px solid var(--line)}
+</style>
 </head>
 <body>
 
@@ -726,7 +765,7 @@ section{padding:34px 0 6px}
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-american">American</a><a href="#opcao-delta">Delta</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Valores e condições</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-american">American</a><a href="#opcao-delta">Delta</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -798,10 +837,10 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 <div class="panel flights-all"><div class="flights" id="opcao-american">
 <div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 951</b><div class="leg-line"><span>JFK Nova York <b>20h20</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>06h55 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h35 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (MC)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 950</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>22h30</b></span><span class="arrow">→</span><span>JFK Nova York <b>07h10 · 22/04</b></span></div><div class="duration">Tempo de voo: 9h40 · Direto</div></li></ul></div>
 </div>
-<div class="flights" id="opcao-delta">
+<div class="flights" id="opcao-delta"><div class="knj-opcao-div">Opção 2</div>
 <div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 227</b><div class="leg-line"><span>JFK Nova York <b>21h45</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>08h50 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h05 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (MAI)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 226</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>20h30</b></span><span class="arrow">→</span><span>JFK Nova York <b>05h26 · 22/04</b></span></div><div class="duration">Tempo de voo: 10h56 · Direto</div></li></ul></div>
 </div>
-<div class="flights" id="opcao-united">
+<div class="flights" id="opcao-united"><div class="knj-opcao-div">Opção 3</div>
 <div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Newark (EWR) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 149</b><div class="leg-line"><span>EWR Newark <b>20h30</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>07h10 · 16/04</b></span></div><div class="duration">Tempo de voo: 8h40 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (ECO)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Newark (EWR)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 148</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>21h00</b></span><span class="arrow">→</span><span>EWR Newark <b>05h35 · 22/04</b></span></div><div class="duration">Tempo de voo: 10h35 · Direto</div></li></ul></div>
 </div></div>
 </section>
@@ -815,7 +854,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </section>
 
 <section id="valores">
-<div class="sec-head"><h2>Valores e condições</h2></div>
+<div class="sec-head"><h2>Condições de pagamento</h2></div>
 <div class="panel knj-fare-card">
  <ul class="sec-list"><li>Somente passagens aéreas</li><li><b>Pagamento:</b> em reais (R$), pelo valor total de cada opção</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt=""><b>American:</b> até 6x sem juros nos cartões Visa, Master, Amex e Diners · sem parcela mínima · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt=""><b>Delta:</b> até 6x sem juros nos cartões Visa, Master, Amex e Diners · parcela mínima de US$ 300,00 · duas formas de pagamento · parcelamento válido somente para cartões de pessoa física emitidos no Brasil</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt=""><b>United:</b> até 5x sem juros nos cartões Visa, Master, Amex, Diners e Elo · parcela mínima de US$ 50,00 · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><b>Taxas:</b> todas as taxas são cobradas na primeira parcela</li><li><b>Câmbio:</b> valores orçados em reais, no câmbio do dólar a 5,7691 (US$ 1 = R$ 5,7691)</li></ul>
 </div>
