@@ -746,6 +746,13 @@ section{padding:34px 0 6px}
 #valores .panel .sec-list li:last-child{padding-bottom:3px}
 #valores .panel .sec-list li + li{border-top:1px solid var(--line)}
 </style>
+<style>
+/* KNJ 2026-12-17: alternancia das opcoes no tema claro — cartao branco / tom cru, com as caixas internas invertidas para nao sumirem no cartao cru */
+html:not([data-theme="dark"]) .flights-all .flights:nth-child(odd) .flight{background:#fff}
+html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .flight{background:#faf6ec}
+html:not([data-theme="dark"]) .flights-all .flights:nth-child(odd) .leg-item{background:#faf6ec}
+html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .leg-item{background:#fff}
+</style>
 </head>
 <body>
 
