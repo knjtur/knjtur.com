@@ -652,6 +652,32 @@ html[data-theme="dark"] .fare-profile:nth-child(even),html[data-theme="dark"] .b
 .knj-fare tbody th span,.knj-fare tbody td span{font-size:.88rem}
 .knj-fare .fare-logo{width:24px;height:24px;margin-right:6px}
 #valores .sec-list li{padding:8px 14px}
+.knj-fare{min-width:560px;font-size:.92rem}
+.knj-fare th,.knj-fare td{padding:7px 10px}
+/* ida e volta juntas na mesma vista, quadros com cerca de metade do espaco */
+#voos .flights{grid-template-columns:1fr 1fr;gap:12px}
+#voos .flight.return{grid-column:auto}
+#voos .flight{padding:12px 10px}
+#voos .flight h3{font-size:1.05rem;margin:4px 0 8px}
+#voos .flight .k{font-size:.68rem}
+#voos .return-leg{padding:10px 8px}
+#voos .return-leg h4{margin:0 0 6px;font-size:1rem}
+#voos .leg .time{font-size:1.1rem}
+#voos .leg .code{font-size:.85rem}
+#voos .duration{font-size:.85rem;margin-top:4px}
+#voos .return-total{margin:8px 0 0;font-size:.92rem}
+#voos .panel{margin-bottom:12px}
+section#voos,section#valores{padding-top:26px}
+@media (max-width:720px){
+ #voos .flights{grid-template-columns:1fr 1fr;gap:8px}
+ #voos .flight{padding:9px 6px}
+ #voos .flight h3{font-size:.88rem}
+ #voos .leg .time{font-size:.95rem}
+ #voos .leg .code{font-size:.72rem}
+ #voos .return-leg{padding:8px 5px}
+ #voos .duration{font-size:.75rem}
+ #voos .return-total{font-size:.8rem}
+}
 </style>
 </head>
 <body>
