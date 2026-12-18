@@ -766,6 +766,27 @@ html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .leg-item{ba
 html[data-theme="dark"] .flights-all .flights:nth-child(odd) .leg-item{background:#202026}
 html[data-theme="dark"] .flights-all .flights:nth-child(even) .leg-item{background:#17171a}
 </style>
+<style>
+main h2{color:var(--orange)}
+.voo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.voo-grid>*{min-width:0}
+.voo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+html:not([data-theme="dark"]) .voo-card{background:#fff;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+.voo-grid.alt .voo-card{background:var(--card-2)}
+html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
+.voo-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.voo-top img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:4px}
+.voo-dir{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dark);border:1.5px solid var(--orange);border-radius:999px;padding:4px 12px}
+.voo-card h3{font-size:1.18rem;margin:0 0 6px;color:var(--orange)}
+.voo-route{font-size:1.02rem;margin:0 0 10px;color:var(--ink-soft)}
+.voo-route b{color:var(--ink)}
+.voo-list{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.93rem;display:grid;gap:3px}
+.voo-list b{color:var(--ink)}
+@media (max-width:860px){.voo-grid{grid-template-columns:1fr}}
+
+#bagagem .sec-head p{color:var(--ink-soft);max-width:70ch}
+
+</style>
 </head>
 <body>
 
@@ -797,7 +818,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
  <img class="bg" src="https://images.pexels.com/photos/2529048/pexels-photo-2529048.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" alt="São Paulo, Brasil" />
  <div class="hero-inner">
   <p class="brand"><b>KNJ TUR&reg;</b> &nbsp;·&nbsp; Agência de Turismo</p>
-  <div class="preview">Orçamento</div>
+  
   <h1><em>São Paulo · Guarulhos</em></h1>
   <p class="client">Cliente: <b>Erika</b></p>
   <p class="client passenger">Passageiro: <b>Jeremy Scott Duvall</b></p>
@@ -854,23 +875,100 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </section>
 
 <section id="voos"><div class="sec-head"><h2>Voos</h2></div>
-<div class="panel flights-all"><div class="flights" id="opcao-delta">
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Oklahoma City → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 1184</b><div class="leg-line"><span>OKC Oklahoma City <b>05h45</b></span><span class="arrow">→</span><span>ATL Atlanta <b>08h54</b></span></div><div class="duration">Tempo de voo: 2h09</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 105</b><div class="leg-line"><span>ATL Atlanta <b>18h55</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>05h40 · 16/04</b></span></div><div class="duration">Tempo de voo: 8h45</div></li></ul><div class="connection">Conexão em Atlanta: 10h01</div><p class="return-total">Tempo total da ida: 20h55</p></div><div class="flight return"><div class="k leg-title">Volta — terça-feira, 20/04/2027</div><h3>São Paulo/Guarulhos → Oklahoma City</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 104</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>22h50</b></span><span class="arrow">→</span><span>ATL Atlanta <b>07h31 · 21/04</b></span></div><div class="duration">Tempo de voo: 10h41</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 2020</b><div class="leg-line"><span>ATL Atlanta <b>11h05</b></span><span class="arrow">→</span><span>OKC Oklahoma City <b>12h24 · 21/04</b></span></div><div class="duration">Tempo de voo: 2h19</div></li></ul><div class="connection">Conexão em Atlanta: 3h34</div><p class="return-total">Tempo total da volta: 16h34</p></div>
+<div class="voo-grid" id="opcao-delta">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>05h45</b> OKC Oklahoma City → <b>05h40 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>Delta 1184</b> · OKC Oklahoma City <b>05h45</b> → ATL Atlanta <b>08h54</b> · duração de 2h09</li>
+<li><b>Delta 105</b> · ATL Atlanta <b>18h55</b> → GRU São Paulo/Guarulhos <b>05h40 · 16/04</b> · duração de 8h45</li>
+<li>Conexão em Atlanta: 10h01</li>
+<li>Tempo total da ida: 20h55</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Volta</span></div>
+<h3>Terça-feira, 20/04/2027</h3>
+<p class="voo-route"><b>22h50</b> GRU São Paulo/Guarulhos → <b>12h24 · 21/04</b> OKC Oklahoma City</p>
+<ul class="voo-list">
+<li><b>Delta 104</b> · GRU São Paulo/Guarulhos <b>22h50</b> → ATL Atlanta <b>07h31 · 21/04</b> · duração de 10h41</li>
+<li><b>Delta 2020</b> · ATL Atlanta <b>11h05</b> → OKC Oklahoma City <b>12h24 · 21/04</b> · duração de 2h19</li>
+<li>Conexão em Atlanta: 3h34</li>
+<li>Tempo total da volta: 16h34</li>
+</ul>
+</article>
 </div>
-<div class="flights" id="opcao-american"><div class="knj-opcao-div">Opção 2</div>
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Oklahoma City → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 3477</b><div class="leg-line"><span>OKC Oklahoma City <b>13h32</b></span><span class="arrow">→</span><span>DFW Dallas <b>14h39</b></span></div><div class="duration">Tempo de voo: 1h07</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 963</b><div class="leg-line"><span>DFW Dallas <b>21h10</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>09h00 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h50</div></li></ul><div class="connection">Conexão em Dallas: 6h31</div><p class="return-total">Tempo total da ida: 17h28</p></div><div class="flight return"><div class="k leg-title">Volta — terça-feira, 20/04/2027</div><h3>São Paulo/Guarulhos → Oklahoma City</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 962</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>23h15</b></span><span class="arrow">→</span><span>DFW Dallas <b>07h50 · 21/04</b></span></div><div class="duration">Tempo de voo: 10h35</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 3476</b><div class="leg-line"><span>DFW Dallas <b>14h35</b></span><span class="arrow">→</span><span>OKC Oklahoma City <b>15h42 · 21/04</b></span></div><div class="duration">Tempo de voo: 1h07</div></li></ul><div class="connection">Conexão em Dallas: 6h45</div><p class="return-total">Tempo total da volta: 18h27</p></div>
+<div class="knj-opcao-div">Opção 2</div>
+<div class="voo-grid alt" id="opcao-american">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>13h32</b> OKC Oklahoma City → <b>09h00 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>American 3477</b> · OKC Oklahoma City <b>13h32</b> → DFW Dallas <b>14h39</b> · duração de 1h07</li>
+<li><b>American 963</b> · DFW Dallas <b>21h10</b> → GRU São Paulo/Guarulhos <b>09h00 · 16/04</b> · duração de 9h50</li>
+<li>Conexão em Dallas: 6h31</li>
+<li>Tempo total da ida: 17h28</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Volta</span></div>
+<h3>Terça-feira, 20/04/2027</h3>
+<p class="voo-route"><b>23h15</b> GRU São Paulo/Guarulhos → <b>15h42 · 21/04</b> OKC Oklahoma City</p>
+<ul class="voo-list">
+<li><b>American 962</b> · GRU São Paulo/Guarulhos <b>23h15</b> → DFW Dallas <b>07h50 · 21/04</b> · duração de 10h35</li>
+<li><b>American 3476</b> · DFW Dallas <b>14h35</b> → OKC Oklahoma City <b>15h42 · 21/04</b> · duração de 1h07</li>
+<li>Conexão em Dallas: 6h45</li>
+<li>Tempo total da volta: 18h27</li>
+</ul>
+</article>
 </div>
-<div class="flights" id="opcao-united"><div class="knj-opcao-div">Opção 3</div>
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Oklahoma City → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 5531</b><div class="leg-line"><span>OKC Oklahoma City <b>13h38</b></span><span class="arrow">→</span><span>IAH Houston <b>15h19</b></span></div><div class="duration">Tempo de voo: 1h41</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 62</b><div class="leg-line"><span>IAH Houston <b>18h35</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>06h30 · 16/04</b></span></div><div class="duration">Tempo de voo: 8h55</div></li></ul><div class="connection">Conexão em Houston: 3h16</div><p class="return-total">Tempo total da ida: 13h52</p></div><div class="flight return"><div class="k leg-title">Volta — terça-feira, 20/04/2027</div><h3>São Paulo/Guarulhos → Oklahoma City</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 844</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>22h20</b></span><span class="arrow">→</span><span>ORD Chicago <b>06h50 · 21/04</b></span></div><div class="duration">Tempo de voo: 11h30</div></li><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 5557</b><div class="leg-line"><span>ORD Chicago <b>09h25</b></span><span class="arrow">→</span><span>OKC Oklahoma City <b>11h46 · 21/04</b></span></div><div class="duration">Tempo de voo: 2h21</div></li></ul><div class="connection">Conexão em Chicago: 2h35</div><p class="return-total">Tempo total da volta: 16h26</p></div>
-</div></div>
+<div class="knj-opcao-div">Opção 3</div>
+<div class="voo-grid" id="opcao-united">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>13h38</b> OKC Oklahoma City → <b>06h30 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>United 5531</b> · OKC Oklahoma City <b>13h38</b> → IAH Houston <b>15h19</b> · duração de 1h41</li>
+<li><b>United 62</b> · IAH Houston <b>18h35</b> → GRU São Paulo/Guarulhos <b>06h30 · 16/04</b> · duração de 8h55</li>
+<li>Conexão em Houston: 3h16</li>
+<li>Tempo total da ida: 13h52</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Volta</span></div>
+<h3>Terça-feira, 20/04/2027</h3>
+<p class="voo-route"><b>22h20</b> GRU São Paulo/Guarulhos → <b>11h46 · 21/04</b> OKC Oklahoma City</p>
+<ul class="voo-list">
+<li><b>United 844</b> · GRU São Paulo/Guarulhos <b>22h20</b> → ORD Chicago <b>06h50 · 21/04</b> · duração de 11h30</li>
+<li><b>United 5557</b> · ORD Chicago <b>09h25</b> → OKC Oklahoma City <b>11h46 · 21/04</b> · duração de 2h21</li>
+<li>Conexão em Chicago: 2h35</li>
+<li>Tempo total da volta: 16h26</li>
+</ul>
+</article>
+</div>
 </section>
 
 <section id="bagagem">
- <div class="sec-head"><h2>Bagagem</h2></div>
- <div class="panel">
-  <ul class="sec-list"><li><b>Bagagem despachada:</b> 1 incluída nas três opções, já dentro do valor total de cada opção</li><li><b>Delta — bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</li><li><b>Delta — bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li><li><b>American — bagagem de mão:</b> até 56 × 36 × 23 cm, incluindo alças e rodinhas</li><li><b>American — bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li><li><b>United — bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</li><li><b>United — bagagem despachada:</b> até 76 × 52 × 30 cm ou 157 cm na soma das medidas, e até 23 kg</li></ul>
-  <p class="bag-src">Medidas máximas conforme as páginas oficiais de bagagem de cada companhia.</p>
- </div>
+ <div class="sec-head"><h2>Bagagem</h2>
+<p><b>Bagagem despachada:</b> 1 incluída nas três opções, já dentro do valor total de cada opção</p></div>
+ <div class="bag-grid">
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>Delta</h3>
+<p><b>Bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>American</h3>
+<p><b>Bagagem de mão:</b> até 56 × 36 × 23 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>United</h3>
+<p><b>Bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 76 × 52 × 30 cm ou 157 cm na soma das medidas, e até 23 kg</p></article>
+</div>
+<p class="bag-src">Medidas máximas conforme as páginas oficiais de bagagem de cada companhia.</p>
 </section>
 
 <section id="valores">

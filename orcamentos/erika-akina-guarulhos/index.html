@@ -766,6 +766,27 @@ html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .leg-item{ba
 html[data-theme="dark"] .flights-all .flights:nth-child(odd) .leg-item{background:#202026}
 html[data-theme="dark"] .flights-all .flights:nth-child(even) .leg-item{background:#17171a}
 </style>
+<style>
+main h2{color:var(--orange)}
+.voo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px}
+.voo-grid>*{min-width:0}
+.voo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+html:not([data-theme="dark"]) .voo-card{background:#fff;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+.voo-grid.alt .voo-card{background:var(--card-2)}
+html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
+.voo-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.voo-top img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:4px}
+.voo-dir{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-dark);border:1.5px solid var(--orange);border-radius:999px;padding:4px 12px}
+.voo-card h3{font-size:1.18rem;margin:0 0 6px;color:var(--orange)}
+.voo-route{font-size:1.02rem;margin:0 0 10px;color:var(--ink-soft)}
+.voo-route b{color:var(--ink)}
+.voo-list{margin:0;padding-left:18px;color:var(--ink-soft);font-size:.93rem;display:grid;gap:3px}
+.voo-list b{color:var(--ink)}
+@media (max-width:860px){.voo-grid{grid-template-columns:1fr}}
+
+#bagagem .sec-head p{color:var(--ink-soft);max-width:70ch}
+
+</style>
 </head>
 <body>
 
@@ -797,7 +818,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
  <img class="bg" src="https://images.pexels.com/photos/2529048/pexels-photo-2529048.jpeg?auto=compress&amp;w=1260&amp;h=750&amp;dpr=1" alt="São Paulo, Brasil" />
  <div class="hero-inner">
   <p class="brand"><b>KNJ TUR&reg;</b> &nbsp;·&nbsp; Agência de Turismo</p>
-  <div class="preview">Orçamento</div>
+  
   <h1><em>São Paulo · Guarulhos</em></h1>
   <p class="client">Cliente: <b>Erika</b></p>
   <p class="client passenger">Passageira: <b>Akina Kitazawa</b></p>
@@ -855,26 +876,109 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </section>
 
 <section id="voos"><div class="sec-head"><h2>Voos</h2></div>
-<div class="panel flights-all"><div class="flights" id="opcao-latam">
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="">LATAM 8181</b><div class="leg-line"><span>JFK Nova York <b>20h10</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>07h00 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h50 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (PLU)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="">LATAM 8180</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>23h10</b></span><span class="arrow">→</span><span>JFK Nova York <b>07h55 · 22/04</b></span></div><div class="duration">Tempo de voo: 9h45 · Direto</div></li></ul></div>
+<div class="voo-grid" id="opcao-latam">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="Logo LATAM"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>20h10</b> JFK Nova York → <b>07h00 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>LATAM 8181</b> · JFK Nova York <b>20h10</b> → GRU São Paulo/Guarulhos <b>07h00 · 16/04</b> · Direto · duração de 9h50</li>
+<li><b>Classe econômica (PLU)</b> · 1 bagagem despachada incluída</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="Logo LATAM"><span class="voo-dir">Volta</span></div>
+<h3>Quarta-feira, 21/04/2027</h3>
+<p class="voo-route"><b>23h10</b> GRU São Paulo/Guarulhos → <b>07h55 · 22/04</b> JFK Nova York</p>
+<ul class="voo-list">
+<li><b>LATAM 8180</b> · GRU São Paulo/Guarulhos <b>23h10</b> → JFK Nova York <b>07h55 · 22/04</b> · Direto · duração de 9h45</li>
+</ul>
+</article>
 </div>
-<div class="flights" id="opcao-american"><div class="knj-opcao-div">Opção 2</div>
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 951</b><div class="leg-line"><span>JFK Nova York <b>20h20</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>06h55 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h35 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (MC)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="">American 950</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>22h30</b></span><span class="arrow">→</span><span>JFK Nova York <b>07h10 · 22/04</b></span></div><div class="duration">Tempo de voo: 9h40 · Direto</div></li></ul></div>
+<div class="knj-opcao-div">Opção 2</div>
+<div class="voo-grid alt" id="opcao-american">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>20h20</b> JFK Nova York → <b>06h55 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>American 951</b> · JFK Nova York <b>20h20</b> → GRU São Paulo/Guarulhos <b>06h55 · 16/04</b> · Direto · duração de 9h35</li>
+<li><b>Classe econômica (MC)</b> · 1 bagagem despachada incluída</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Volta</span></div>
+<h3>Quarta-feira, 21/04/2027</h3>
+<p class="voo-route"><b>22h30</b> GRU São Paulo/Guarulhos → <b>07h10 · 22/04</b> JFK Nova York</p>
+<ul class="voo-list">
+<li><b>American 950</b> · GRU São Paulo/Guarulhos <b>22h30</b> → JFK Nova York <b>07h10 · 22/04</b> · Direto · duração de 9h40</li>
+</ul>
+</article>
 </div>
-<div class="flights" id="opcao-delta"><div class="knj-opcao-div">Opção 3</div>
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Nova York (JFK) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 227</b><div class="leg-line"><span>JFK Nova York <b>21h45</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>08h50 · 16/04</b></span></div><div class="duration">Tempo de voo: 9h05 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (MAI)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Nova York (JFK)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="">Delta 226</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>20h30</b></span><span class="arrow">→</span><span>JFK Nova York <b>05h26 · 22/04</b></span></div><div class="duration">Tempo de voo: 10h56 · Direto</div></li></ul></div>
+<div class="knj-opcao-div">Opção 3</div>
+<div class="voo-grid" id="opcao-delta">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>21h45</b> JFK Nova York → <b>08h50 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>Delta 227</b> · JFK Nova York <b>21h45</b> → GRU São Paulo/Guarulhos <b>08h50 · 16/04</b> · Direto · duração de 9h05</li>
+<li><b>Classe econômica (MAI)</b> · 1 bagagem despachada incluída</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Volta</span></div>
+<h3>Quarta-feira, 21/04/2027</h3>
+<p class="voo-route"><b>20h30</b> GRU São Paulo/Guarulhos → <b>05h26 · 22/04</b> JFK Nova York</p>
+<ul class="voo-list">
+<li><b>Delta 226</b> · GRU São Paulo/Guarulhos <b>20h30</b> → JFK Nova York <b>05h26 · 22/04</b> · Direto · duração de 10h56</li>
+</ul>
+</article>
 </div>
-<div class="flights" id="opcao-united"><div class="knj-opcao-div">Opção 4</div>
-<div class="flight return"><div class="k leg-title">Ida — quinta-feira, 15/04/2027</div><h3>Newark (EWR) → São Paulo/Guarulhos</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 149</b><div class="leg-line"><span>EWR Newark <b>20h30</b></span><span class="arrow">→</span><span>GRU São Paulo/Guarulhos <b>07h10 · 16/04</b></span></div><div class="duration">Tempo de voo: 8h40 · Direto</div></li></ul><p class="flight-bag"><b>Classe econômica (ECO)</b> · 1 bagagem despachada incluída</p></div><div class="flight return"><div class="k leg-title">Volta — quarta-feira, 21/04/2027</div><h3>São Paulo/Guarulhos → Newark (EWR)</h3><ul class="legs-list"><li class="leg-item"><b class="leg-flight"><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="">United 148</b><div class="leg-line"><span>GRU São Paulo/Guarulhos <b>21h00</b></span><span class="arrow">→</span><span>EWR Newark <b>05h35 · 22/04</b></span></div><div class="duration">Tempo de voo: 10h35 · Direto</div></li></ul></div>
-</div></div>
+<div class="knj-opcao-div">Opção 4</div>
+<div class="voo-grid alt" id="opcao-united">
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Ida</span></div>
+<h3>Quinta-feira, 15/04/2027</h3>
+<p class="voo-route"><b>20h30</b> EWR Newark → <b>07h10 · 16/04</b> GRU São Paulo/Guarulhos</p>
+<ul class="voo-list">
+<li><b>United 149</b> · EWR Newark <b>20h30</b> → GRU São Paulo/Guarulhos <b>07h10 · 16/04</b> · Direto · duração de 8h40</li>
+<li><b>Classe econômica (ECO)</b> · 1 bagagem despachada incluída</li>
+</ul>
+</article>
+<article class="voo-card">
+<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Volta</span></div>
+<h3>Quarta-feira, 21/04/2027</h3>
+<p class="voo-route"><b>21h00</b> GRU São Paulo/Guarulhos → <b>05h35 · 22/04</b> EWR Newark</p>
+<ul class="voo-list">
+<li><b>United 148</b> · GRU São Paulo/Guarulhos <b>21h00</b> → EWR Newark <b>05h35 · 22/04</b> · Direto · duração de 10h35</li>
+</ul>
+</article>
+</div>
 </section>
 
 <section id="bagagem">
- <div class="sec-head"><h2>Bagagem</h2></div>
- <div class="panel">
-  <ul class="sec-list"><li><b>Bagagem despachada:</b> 1 incluída nas quatro opções, já dentro do valor total de cada opção</li><li><b>LATAM — bagagem de mão:</b> até 55 × 35 × 25 cm, incluindo alças e rodinhas</li><li><b>LATAM — bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li><li><b>American — bagagem de mão:</b> até 56 × 36 × 23 cm, incluindo alças e rodinhas</li><li><b>American — bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li><li><b>Delta — bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</li><li><b>Delta — bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li><li><b>United — bagagem de mão:</b> até 56 × 35 × 22 cm, incluindo alças e rodinhas</li><li><b>United — bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</li></ul>
-  <p class="bag-src">Medidas máximas conforme as páginas oficiais de bagagem de cada companhia.</p>
- </div>
+ <div class="sec-head"><h2>Bagagem</h2>
+<p><b>Bagagem despachada:</b> 1 incluída nas quatro opções, já dentro do valor total de cada opção</p></div>
+ <div class="bag-grid">
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>LATAM</h3>
+<p><b>Bagagem de mão:</b> até 55 × 35 × 25 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>American</h3>
+<p><b>Bagagem de mão:</b> até 56 × 36 × 23 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>Delta</h3>
+<p><b>Bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+<h3>United</h3>
+<p><b>Bagagem de mão:</b> até 56 × 35 × 22 cm, incluindo alças e rodinhas</p>
+<p><b>Bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
+</div>
+<p class="bag-src">Medidas máximas conforme as páginas oficiais de bagagem de cada companhia.</p>
 </section>
 
 <section id="valores">
