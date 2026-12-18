@@ -543,7 +543,7 @@ html:not([data-theme="dark"]) .sum-cols{background:#efe9db;border-radius:10px;pa
 html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:1px solid #e3ddd0;border-radius:10px;padding:11px 10px;margin-top:8px}
 </style>
 <style>/* KNJ seta subir/descer fina, sem circulo */
-.scroll-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
+.scroll-btn{position:fixed;z-index:70;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
 .scroll-btn:hover{background:transparent!important}
 </style>
 <style>/* KNJ 2026-12-18: titulos das secoes no laranja da marca (regra copiada da pagina da Rose) */
@@ -840,6 +840,10 @@ html[data-theme="dark"] .price-grid div:nth-child(even){background:#202026}
 .knj-wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(max-width:560px){.knj-wa-float{right:13px;bottom:54px}}
 </style>
+<style>/* KNJ 2026-12-18 (tarde): marca do quadro "Para onde voce quer ir?" nas cores do menu fixo superior */
+.logo-choice-brand{color:var(--ink)}
+.logo-choice-brand span{color:var(--orange)}
+</style>
 </head>
 <body>
 
@@ -848,12 +852,11 @@ html[data-theme="dark"] .price-grid div:nth-child(even){background:#202026}
 <div class="logo-choice" id="logo-choice" hidden>
  <div class="logo-choice-card" role="dialog" aria-modal="true" aria-labelledby="logo-choice-title">
   <button type="button" class="logo-choice-close" id="logo-choice-close" aria-label="Fechar e voltar ao orçamento">&times;</button>
-  <p class="logo-choice-brand">KNJ TUR&reg;</p>
+  <p class="logo-choice-brand">KNJ <span>TUR</span>&reg;</p>
   <h2 id="logo-choice-title">Para onde você quer ir?</h2>
-  <p>Escolha o Instagram da agência ou o nosso site.</p>
+  <p>Visite o Instagram da agência.</p>
   <div class="logo-choice-links">
    <a href="https://www.instagram.com/knjtur/" target="_blank" rel="noopener"><b>Instagram</b><span>@knjtur</span></a>
-   <a href="https://www.knjtur.com/" target="_blank" rel="noopener"><b>Site</b><span>www.knjtur.com</span></a>
   </div>
   <button type="button" class="logo-choice-back" id="logo-choice-back">Voltar ao orçamento</button>
  </div>
