@@ -441,7 +441,16 @@ html[data-theme="dark"] .cmp-row:nth-child(even),html[data-theme="dark"] .knj-fa
 .knj-voo li{margin:3px 0}
 .fare-logo{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:7px;border-radius:5px;background:#fff}
 @media(max-width:560px){.knj-voo{flex-direction:column;gap:8px}}
-</style></head>
+</style><style>/* KNJ 2026-12-18: barra no celular sem cortar os rotulos das secoes; botao de topo menor, recuado e translucido, sem cobrir o texto */
+@media(max-width:860px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:132px!important}}
+@media(max-width:560px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:118px!important}.knj-topbar-inner{padding-left:60px}.knj-topbar nav{gap:2px}.knj-topbar nav a{font-size:.66rem;letter-spacing:.03em;padding:8px 6px}.theme-btn{width:38px;height:38px;min-height:38px}.knj-topbar-more{right:52px}.knj-topbar nav a.knj-wa-round{right:82px!important}}
+.scroll-btn{width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
+</head>
   <body>
 
     <!-- Logo KNJ TUR fixo no canto superior esquerdo -->

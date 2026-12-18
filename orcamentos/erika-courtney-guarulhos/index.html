@@ -770,6 +770,15 @@ html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .flight{back
 html:not([data-theme="dark"]) .flights-all .flights:nth-child(odd) .leg-item{background:#faf6ec}
 html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .leg-item{background:#fff}
 </style>
+<style>/* KNJ 2026-12-18: barra no celular sem cortar os rotulos das secoes; botao de topo menor, recuado e translucido, sem cobrir o texto */
+@media(max-width:860px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:132px!important}}
+@media(max-width:560px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:118px!important}.knj-topbar-inner{padding-left:60px}.knj-topbar nav{gap:2px}.knj-topbar nav a{font-size:.66rem;letter-spacing:.03em;padding:8px 6px}.theme-btn{width:38px;height:38px;min-height:38px}.knj-topbar-more{right:52px}.knj-topbar nav a.knj-wa-round{right:82px!important}}
+.scroll-btn{width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
 </head>
 <body>
 
