@@ -464,12 +464,12 @@ html[data-theme="dark"] .voo-price .price-grid div:nth-child(odd),html[data-them
 html[data-theme="dark"] .voo-price .price-grid div:nth-child(even),html[data-theme="dark"] .house .price-grid div:nth-child(even){background:#202026}
 html[data-theme="dark"] .voo-price .price-grid div span,html[data-theme="dark"] .house .price-grid div span{color:#c9c4b8}
 html[data-theme="dark"] .voo-price .price-grid div b,html[data-theme="dark"] .house .price-grid div b{color:#ffffff}
-.resumo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);text-align:left;margin:20px auto 0;max-width:780px}
-.resumo>div{padding:10px 14px;border-bottom:1px solid var(--line)}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);text-align:left;margin:16px auto 0;max-width:860px}
+.resumo>div{padding:7px 11px;border-bottom:1px solid var(--line)}
 .resumo span{display:block;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
-.resumo b{font-size:.93rem;line-height:1.35}
+.resumo b{font-size:.86rem;line-height:1.3}
 .resumo .resumo-wide{grid-column:1/-1;border-bottom:0;background:var(--accent-soft)}
-@media(max-width:560px){.resumo{grid-template-columns:1fr}}
+@media(max-width:860px){.resumo{grid-template-columns:1fr 1fr}}@media(max-width:560px){.resumo{grid-template-columns:1fr}}
 .cmp-row:nth-of-type(odd){background:#ffffff}
 .cmp-row:nth-of-type(even){background:#f7f1e3}
 html[data-theme="dark"] .cmp-row:nth-of-type(odd){background:#101012}
@@ -478,6 +478,8 @@ html[data-theme="dark"] .cmp-row:nth-of-type(even){background:#16161a}
 table.cmp tbody tr:nth-child(even) td{background:#f7f1e3}
 html[data-theme="dark"] table.cmp tbody tr:nth-child(even) td{background:#16161a}
 table.cmp tbody tr.best td{background:var(--accent-soft)}
+.hero .client{display:block;width:fit-content;margin:14px auto 0;background:#0b0b0c;color:#fff;padding:9px 24px;border-radius:10px;font-size:clamp(1.05rem,2.6vw,1.35rem);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.hero .client b{color:#fff;font-weight:800}
 
 </style>
 </head>
@@ -487,7 +489,7 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
     <div class="fixed-logo"><img src="#" data-i="0" alt="KNJ TUR — Agência de Turismo" /></div>
     <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo branco" title="Fundo branco"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
 
-    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#casas">Casas</a><a href="#voos">Voos</a><a href="#ingressos">Ingressos</a><a href="#carro">Carro</a><a href="#valores">Valores</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#casas">Hospedagem</a><a href="#ingressos">Ingressos</a><a href="#carro">Carro</a><a href="#valores">Valores</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 
     <!-- ================= HERO ================= -->
     <header class="hero">
@@ -496,14 +498,14 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
         <p class="brand">KNJ TUR<b>®</b> · Orçamento de viagem</p>
         <div class="preview">Orçamento</div>
         <h1>Orlando — Voos, Casas, Ingressos e Carro</h1>
-        <p class="client">Cliente: <em>Rose e Cleuton</em></p>
+        <p class="client">Cliente — <b>Rose e Cleuton</b></p>
           <div class="resumo" role="group" aria-label="Resumo do orçamento">
             <div><span>Destino</span><b>Orlando, Flórida</b></div>
             <div><span>Período</span><b>seg. 03/05 a dom. 16/05/2027 · 13 noites</b></div>
             <div><span>Grupo</span><b>8 pessoas</b></div>
             <div><span>Voos</span><b>Azul · direto Campinas × Orlando</b></div>
-            <div><span>Casas</span><b>3 opções · Orinter e Diversa</b></div>
-            <div><span>Carro</span><b>SUV · Aeroporto de Sanford · 03 a 16/05</b></div>
+            <div><span>Casas</span><b>3 opções de casas</b></div>
+            <div><span>Carro</span><b>SUV · Aeroporto de Orlando (MCO) · 03 a 16/05</b></div>
             <div class="resumo-wide"><span>Ingressos</span><b>Universal de 04 a 08/05/2027 e Disney de 09 a 13/05/2027 — as janelas dos parques não se sobrepõem</b></div>
           </div>
         <p class="hero-note">Valores orçados em 18/12/2026 · reservas ainda não efetivadas — a disponibilidade pode mudar sem aviso prévio.</p>
@@ -511,112 +513,6 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
     </header>
 
     <main class="wrap">
-
-      <!-- ================= CASAS ================= -->
-      <section aria-labelledby="casas-title" id="casas">
-        <div class="sec-head">
-          <h2 id="casas-title">Casas — 3 opções em Orlando</h2>
-          <p>Hospedagem de <b style="color:var(--ink)">segunda-feira, 03/05</b>, a <b style="color:var(--ink)">domingo, 16/05/2027</b> (13 noites), para 8 pessoas. As três casas foram cotadas na <b style="color:var(--ink)">Orinter</b> e na <b style="color:var(--ink)">Diversa</b>; cada uma entra pelo <b style="color:var(--ink)">menor valor</b> entre as duas operadoras. A primeira é a preferida; as demais seguem em ordem crescente de valor. Todas as fotos de cada casa estão nos carrosséis, incluindo todos os quartos e banheiros.</p>
-        </div>
-        <div class="cards">
-          <article class="house house-featured" id="casa-storey-lake">
-            <div class="carousel" data-carousel>
-              <div class="track"><img src="#" data-i="6" alt="Storey Lake — Deslumbrante Villa — foto 1 de 33: fachada da casa" /><img src="#" data-i="7" alt="Storey Lake — Deslumbrante Villa — foto 2 de 33: piscina privativa" loading="lazy" /><img src="#" data-i="8" alt="Storey Lake — Deslumbrante Villa — foto 3 de 33: sala de estar" loading="lazy" /><img src="#" data-i="9" alt="Storey Lake — Deslumbrante Villa — foto 4 de 33: sala de estar" loading="lazy" /><img src="#" data-i="10" alt="Storey Lake — Deslumbrante Villa — foto 5 de 33: sala de jantar" loading="lazy" /><img src="#" data-i="11" alt="Storey Lake — Deslumbrante Villa — foto 6 de 33: sala de jantar e cozinha" loading="lazy" /><img src="#" data-i="12" alt="Storey Lake — Deslumbrante Villa — foto 7 de 33: cozinha" loading="lazy" /><img src="#" data-i="13" alt="Storey Lake — Deslumbrante Villa — foto 8 de 33: suíte com cama king" loading="lazy" /><img src="#" data-i="14" alt="Storey Lake — Deslumbrante Villa — foto 9 de 33: banheiro com pia dupla e banheira" loading="lazy" /><img src="#" data-i="15" alt="Storey Lake — Deslumbrante Villa — foto 10 de 33: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="16" alt="Storey Lake — Deslumbrante Villa — foto 11 de 33: piscina privativa" loading="lazy" /><img src="#" data-i="17" alt="Storey Lake — Deslumbrante Villa — foto 12 de 33: quarto com cama queen" loading="lazy" /><img src="#" data-i="18" alt="Storey Lake — Deslumbrante Villa — foto 13 de 33: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="19" alt="Storey Lake — Deslumbrante Villa — foto 14 de 33: suíte com cama king" loading="lazy" /><img src="#" data-i="20" alt="Storey Lake — Deslumbrante Villa — foto 15 de 33: banheiro" loading="lazy" /><img src="#" data-i="21" alt="Storey Lake — Deslumbrante Villa — foto 16 de 33: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="22" alt="Storey Lake — Deslumbrante Villa — foto 17 de 33: banheiro com pia dupla" loading="lazy" /><img src="#" data-i="23" alt="Storey Lake — Deslumbrante Villa — foto 18 de 33: lavanderia" loading="lazy" /><img src="#" data-i="24" alt="Storey Lake — Deslumbrante Villa — foto 19 de 33: fachada da casa" loading="lazy" /><img src="#" data-i="25" alt="Storey Lake — Deslumbrante Villa — foto 20 de 33: vista aérea do resort" loading="lazy" /><img src="#" data-i="26" alt="Storey Lake — Deslumbrante Villa — foto 21 de 33: lago e píer do resort" loading="lazy" /><img src="#" data-i="27" alt="Storey Lake — Deslumbrante Villa — foto 22 de 33: rio lento e minigolfe do resort" loading="lazy" /><img src="#" data-i="28" alt="Storey Lake — Deslumbrante Villa — foto 23 de 33: quadra esportiva do resort" loading="lazy" /><img src="#" data-i="29" alt="Storey Lake — Deslumbrante Villa — foto 24 de 33: toboáguas e piscina do resort" loading="lazy" /><img src="#" data-i="30" alt="Storey Lake — Deslumbrante Villa — foto 25 de 33: academia do resort" loading="lazy" /><img src="#" data-i="31" alt="Storey Lake — Deslumbrante Villa — foto 26 de 33: área aquática infantil do resort" loading="lazy" /><img src="#" data-i="32" alt="Storey Lake — Deslumbrante Villa — foto 27 de 33: piscina do clube do resort" loading="lazy" /><img src="#" data-i="33" alt="Storey Lake — Deslumbrante Villa — foto 28 de 33: rio lento do resort" loading="lazy" /><img src="#" data-i="34" alt="Storey Lake — Deslumbrante Villa — foto 29 de 33: píer no lago do resort" loading="lazy" /><img src="#" data-i="35" alt="Storey Lake — Deslumbrante Villa — foto 30 de 33: área aquática infantil do resort" loading="lazy" /><img src="#" data-i="36" alt="Storey Lake — Deslumbrante Villa — foto 31 de 33: vista aérea da piscina do clube" loading="lazy" /><img src="#" data-i="37" alt="Storey Lake — Deslumbrante Villa — foto 32 de 33: vista aérea do resort" loading="lazy" /><img src="#" data-i="38" alt="Storey Lake — Deslumbrante Villa — foto 33 de 33: vista aérea do resort" loading="lazy" /></div>
-              <span class="rank">★ Preferida</span>
-              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Storey Lake">‹</button>
-              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Storey Lake">›</button>
-              <span class="car-hint">Casa e resort</span>
-              <span class="car-count">1 / 33</span>
-            </div>
-            <div class="house-body">
-              <div>
-                <h3>Storey Lake — Deslumbrante Villa</h3>
-                <p class="addr">📍 4822 Brier Rose Ln · Storey Lake Resort · Kissimmee</p>
-              </div>
-              <div class="badges">
-                <span class="badge hot">⭐ Preferida</span><span class="badge">🛏️ 5 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 10 hóspedes</span><span class="badge">🏊 Piscina privativa</span>
-              </div>
-              <p class="desc">Casa de 5 quartos no Storey Lake Resort, a cerca de 10 minutos de carro da Disney. Sala de estar integrada à sala de jantar e à cozinha completa, piscina privativa aquecível (aquecimento pago à parte), lavanderia com lava e seca, Wi-Fi e estacionamento. O resort tem clube com piscina, rio lento, minigolfe e academia — fotos no carrossel.</p>
-              <div class="mini">
-                <div><b>Quartos</b>No térreo, um quarto com cama queen e um quarto com 2 camas de solteiro, dividindo um banheiro. No andar de cima, duas suítes com cama king e banheiro, e o quinto quarto, com 2 camas de solteiro e banheiro privativo.</div>
-                <div><b>Localização</b>Storey Lake Resort, em Kissimmee — condomínio com clube, piscinas e rio lento, próximo a restaurantes, lojas e mercados.</div>
-              </div>
-              <div class="price">
-                <p class="p-lbl">Total · 13 noites · pela Diversa</p>
-                <p class="p-total">R$ 19.713,99</p>
-                <p class="p-pp">R$ 2.464,25 <small>por pessoa · 8 pessoas</small></p>
-                <div class="price-grid"><div><span>Produtos</span><b>R$ 15.097,47</b></div><div><span>Taxas</span><b>R$ 4.089,36</b></div><div><span>Impostos</span><b>R$ 527,16</b></div><div><span>Operadora</span><b>Diversa</b></div></div><p class="price-break">Pagamento pela Diversa: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.971,40) ou boleto Santander em até 10x sem juros.</p><p class="price-break">Esta casa também foi cotada na Orinter, por R$ 19.864,99 — vale o menor valor, o da Diversa.</p>
-              </div>
-              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Storey%20Lake%20%E2%80%94%20Deslumbrante%20Villa%20%28total%20R%24%2019.713%2C99%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
-            </div>
-          </article>
-
-          <article class="house" id="casa-formosa-valley">
-            <div class="carousel" data-carousel>
-              <div class="track"><img src="#" data-i="39" alt="Formosa Valley — Ampla Casa Térrea — foto 1 de 27: piscina privativa" /><img src="#" data-i="40" alt="Formosa Valley — Ampla Casa Térrea — foto 2 de 27: piscina privativa" loading="lazy" /><img src="#" data-i="41" alt="Formosa Valley — Ampla Casa Térrea — foto 3 de 27: terraço da piscina" loading="lazy" /><img src="#" data-i="42" alt="Formosa Valley — Ampla Casa Térrea — foto 4 de 27: sala de estar" loading="lazy" /><img src="#" data-i="43" alt="Formosa Valley — Ampla Casa Térrea — foto 5 de 27: sala de estar" loading="lazy" /><img src="#" data-i="44" alt="Formosa Valley — Ampla Casa Térrea — foto 6 de 27: cozinha" loading="lazy" /><img src="#" data-i="45" alt="Formosa Valley — Ampla Casa Térrea — foto 7 de 27: cozinha" loading="lazy" /><img src="#" data-i="46" alt="Formosa Valley — Ampla Casa Térrea — foto 8 de 27: sala de jantar" loading="lazy" /><img src="#" data-i="47" alt="Formosa Valley — Ampla Casa Térrea — foto 9 de 27: quarto com cama king" loading="lazy" /><img src="#" data-i="48" alt="Formosa Valley — Ampla Casa Térrea — foto 10 de 27: quarto com cama king" loading="lazy" /><img src="#" data-i="49" alt="Formosa Valley — Ampla Casa Térrea — foto 11 de 27: banheiro" loading="lazy" /><img src="#" data-i="50" alt="Formosa Valley — Ampla Casa Térrea — foto 12 de 27: suíte master com cama king" loading="lazy" /><img src="#" data-i="51" alt="Formosa Valley — Ampla Casa Térrea — foto 13 de 27: suíte master com cama king" loading="lazy" /><img src="#" data-i="52" alt="Formosa Valley — Ampla Casa Térrea — foto 14 de 27: banheiro" loading="lazy" /><img src="#" data-i="53" alt="Formosa Valley — Ampla Casa Térrea — foto 15 de 27: quarto temático Harry Potter, com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="54" alt="Formosa Valley — Ampla Casa Térrea — foto 16 de 27: quarto temático Harry Potter" loading="lazy" /><img src="#" data-i="55" alt="Formosa Valley — Ampla Casa Térrea — foto 17 de 27: quarto temático Mickey, com camas de solteiro" loading="lazy" /><img src="#" data-i="56" alt="Formosa Valley — Ampla Casa Térrea — foto 18 de 27: quarto temático Mickey" loading="lazy" /><img src="#" data-i="57" alt="Formosa Valley — Ampla Casa Térrea — foto 19 de 27: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="58" alt="Formosa Valley — Ampla Casa Térrea — foto 20 de 27: banheiro com pia dupla" loading="lazy" /><img src="#" data-i="59" alt="Formosa Valley — Ampla Casa Térrea — foto 21 de 27: lavanderia" loading="lazy" /><img src="#" data-i="60" alt="Formosa Valley — Ampla Casa Térrea — foto 22 de 27: rua e fachadas do condomínio" loading="lazy" /><img src="#" data-i="61" alt="Formosa Valley — Ampla Casa Térrea — foto 23 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="62" alt="Formosa Valley — Ampla Casa Térrea — foto 24 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="63" alt="Formosa Valley — Ampla Casa Térrea — foto 25 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="64" alt="Formosa Valley — Ampla Casa Térrea — foto 26 de 27: área de convivência do resort" loading="lazy" /><img src="#" data-i="65" alt="Formosa Valley — Ampla Casa Térrea — foto 27 de 27: piscina do resort" loading="lazy" /></div>
-              
-              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Formosa Valley">‹</button>
-              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Formosa Valley">›</button>
-              <span class="car-hint">Casa e resort</span>
-              <span class="car-count">1 / 27</span>
-            </div>
-            <div class="house-body">
-              <div>
-                <h3>Formosa Valley — Ampla Casa Térrea</h3>
-                <p class="addr">📍 8013 Formosa Valley Place · Formosa Valley Resort · Kissimmee</p>
-              </div>
-              <div class="badges">
-                <span class="badge">🛏️ 4 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 8 hóspedes</span><span class="badge">🏊 Piscina privativa</span><span class="badge">🎠 Quartos temáticos</span>
-              </div>
-              <p class="desc">Casa térrea de 4 quartos, cada um com banheiro privativo: duas suítes com cama king e dois quartos temáticos (Mickey e Harry Potter), com 2 camas de solteiro cada um. Piscina privativa aquecível (aquecimento pago à parte), cozinha completa, lavanderia interna, Wi-Fi e estacionamento.</p>
-              <div class="mini">
-                <div><b>Quartos</b>Quarto 1 (térreo): cama king e banheiro privativo. Quarto 2: suíte master com cama king e banheiro. Quarto 3: temático Mickey, 2 camas de solteiro e banheiro privativo. Quarto 4: temático Harry Potter, 2 camas de solteiro e banheiro privativo.</div>
-                <div><b>Localização</b>Formosa Valley, em Kissimmee — a poucos minutos da Disney, com mercados e restaurantes no entorno.</div>
-                <div><b>Cancelamento</b>Sem multa até 15 dias antes do check-in. A partir de 16/04/2027, penalização de USD 2.120,45.</div>
-              </div>
-              <div class="price">
-                <p class="p-lbl">Total · 13 noites · pela Orinter</p>
-                <p class="p-total">R$ 16.405,00</p>
-                <p class="p-pp">R$ 2.050,63 <small>por pessoa · 8 pessoas</small></p>
-                <div class="price-grid"><div><span>Tarifa</span><b>R$ 12.807,14</b></div><div><span>Taxas</span><b>R$ 3.247,47</b></div><div><span>Impostos</span><b>R$ 350,39</b></div><div><span>Operadora</span><b>Orinter</b></div></div><p class="price-break">Pagamento pela Orinter: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 1.640,50; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p><p class="price-break">Esta casa também foi cotada na Diversa, por R$ 17.868,99 — vale o menor valor, o da Orinter.</p>
-              </div>
-              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Formosa%20Valley%20%E2%80%94%20Ampla%20Casa%20T%C3%A9rrea%20%28total%20R%24%2016.405%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
-            </div>
-          </article>
-
-          <article class="house" id="casa-champions-gate">
-            <div class="carousel" data-carousel>
-              <div class="track"><img src="#" data-i="66" alt="Champions Gate — Casa com Piscina Privativa — foto 1 de 53: fachada da casa ao entardecer" /><img src="#" data-i="67" alt="Champions Gate — Casa com Piscina Privativa — foto 2 de 53: piscina privativa ao entardecer" loading="lazy" /><img src="#" data-i="68" alt="Champions Gate — Casa com Piscina Privativa — foto 3 de 53: sala de estar" loading="lazy" /><img src="#" data-i="69" alt="Champions Gate — Casa com Piscina Privativa — foto 4 de 53: área externa da piscina" loading="lazy" /><img src="#" data-i="70" alt="Champions Gate — Casa com Piscina Privativa — foto 5 de 53: área da churrasqueira" loading="lazy" /><img src="#" data-i="71" alt="Champions Gate — Casa com Piscina Privativa — foto 6 de 53: piscina privativa" loading="lazy" /><img src="#" data-i="72" alt="Champions Gate — Casa com Piscina Privativa — foto 7 de 53: piscina privativa" loading="lazy" /><img src="#" data-i="73" alt="Champions Gate — Casa com Piscina Privativa — foto 8 de 53: sala de estar e jantar" loading="lazy" /><img src="#" data-i="74" alt="Champions Gate — Casa com Piscina Privativa — foto 9 de 53: cozinha" loading="lazy" /><img src="#" data-i="75" alt="Champions Gate — Casa com Piscina Privativa — foto 10 de 53: cozinha" loading="lazy" /><img src="#" data-i="76" alt="Champions Gate — Casa com Piscina Privativa — foto 11 de 53: cozinha integrada à sala" loading="lazy" /><img src="#" data-i="77" alt="Champions Gate — Casa com Piscina Privativa — foto 12 de 53: sala de jantar" loading="lazy" /><img src="#" data-i="78" alt="Champions Gate — Casa com Piscina Privativa — foto 13 de 53: sala de jantar" loading="lazy" /><img src="#" data-i="79" alt="Champions Gate — Casa com Piscina Privativa — foto 14 de 53: quarto com cama de solteiro" loading="lazy" /><img src="#" data-i="80" alt="Champions Gate — Casa com Piscina Privativa — foto 15 de 53: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="81" alt="Champions Gate — Casa com Piscina Privativa — foto 16 de 53: quarto com cama queen" loading="lazy" /><img src="#" data-i="82" alt="Champions Gate — Casa com Piscina Privativa — foto 17 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="83" alt="Champions Gate — Casa com Piscina Privativa — foto 18 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="84" alt="Champions Gate — Casa com Piscina Privativa — foto 19 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="85" alt="Champions Gate — Casa com Piscina Privativa — foto 20 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="86" alt="Champions Gate — Casa com Piscina Privativa — foto 21 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="87" alt="Champions Gate — Casa com Piscina Privativa — foto 22 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="88" alt="Champions Gate — Casa com Piscina Privativa — foto 23 de 53: quarto com 2 camas queen" loading="lazy" /><img src="#" data-i="89" alt="Champions Gate — Casa com Piscina Privativa — foto 24 de 53: quarto com 2 camas queen" loading="lazy" /><img src="#" data-i="90" alt="Champions Gate — Casa com Piscina Privativa — foto 25 de 53: banheiro com pia dupla e banheira" loading="lazy" /><img src="#" data-i="91" alt="Champions Gate — Casa com Piscina Privativa — foto 26 de 53: banheiro" loading="lazy" /><img src="#" data-i="92" alt="Champions Gate — Casa com Piscina Privativa — foto 27 de 53: banheiro" loading="lazy" /><img src="#" data-i="93" alt="Champions Gate — Casa com Piscina Privativa — foto 28 de 53: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="94" alt="Champions Gate — Casa com Piscina Privativa — foto 29 de 53: banheiro" loading="lazy" /><img src="#" data-i="95" alt="Champions Gate — Casa com Piscina Privativa — foto 30 de 53: banheiro com chuveiro amplo" loading="lazy" /><img src="#" data-i="96" alt="Champions Gate — Casa com Piscina Privativa — foto 31 de 53: lavanderia" loading="lazy" /><img src="#" data-i="97" alt="Champions Gate — Casa com Piscina Privativa — foto 32 de 53: toboágua do parque aquático do resort" loading="lazy" /><img src="#" data-i="98" alt="Champions Gate — Casa com Piscina Privativa — foto 33 de 53: vista aérea do condomínio" loading="lazy" /><img src="#" data-i="99" alt="Champions Gate — Casa com Piscina Privativa — foto 34 de 53: vista aérea do condomínio" loading="lazy" /><img src="#" data-i="100" alt="Champions Gate — Casa com Piscina Privativa — foto 35 de 53: vista aérea do resort" loading="lazy" /><img src="#" data-i="101" alt="Champions Gate — Casa com Piscina Privativa — foto 36 de 53: restaurante do clube" loading="lazy" /><img src="#" data-i="102" alt="Champions Gate — Casa com Piscina Privativa — foto 37 de 53: clube do resort" loading="lazy" /><img src="#" data-i="103" alt="Champions Gate — Casa com Piscina Privativa — foto 38 de 53: piscina do resort" loading="lazy" /><img src="#" data-i="104" alt="Champions Gate — Casa com Piscina Privativa — foto 39 de 53: minigolfe do resort" loading="lazy" /><img src="#" data-i="105" alt="Champions Gate — Casa com Piscina Privativa — foto 40 de 53: quadras de tênis do resort" loading="lazy" /><img src="#" data-i="106" alt="Champions Gate — Casa com Piscina Privativa — foto 41 de 53: entrada do clube do resort" loading="lazy" /><img src="#" data-i="107" alt="Champions Gate — Casa com Piscina Privativa — foto 42 de 53: quadras esportivas do resort" loading="lazy" /><img src="#" data-i="108" alt="Champions Gate — Casa com Piscina Privativa — foto 43 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="109" alt="Champions Gate — Casa com Piscina Privativa — foto 44 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="110" alt="Champions Gate — Casa com Piscina Privativa — foto 45 de 53: campo gramado do resort" loading="lazy" /><img src="#" data-i="111" alt="Champions Gate — Casa com Piscina Privativa — foto 46 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="112" alt="Champions Gate — Casa com Piscina Privativa — foto 47 de 53: área de piquenique do resort" loading="lazy" /><img src="#" data-i="113" alt="Champions Gate — Casa com Piscina Privativa — foto 48 de 53: área de piquenique do resort" loading="lazy" /><img src="#" data-i="114" alt="Champions Gate — Casa com Piscina Privativa — foto 49 de 53: campo gramado do resort" loading="lazy" /><img src="#" data-i="115" alt="Champions Gate — Casa com Piscina Privativa — foto 50 de 53: academia do clube" loading="lazy" /><img src="#" data-i="116" alt="Champions Gate — Casa com Piscina Privativa — foto 51 de 53: cinema do clube" loading="lazy" /><img src="#" data-i="117" alt="Champions Gate — Casa com Piscina Privativa — foto 52 de 53: sala de jogos do clube" loading="lazy" /><img src="#" data-i="118" alt="Champions Gate — Casa com Piscina Privativa — foto 53 de 53: fachada da casa" loading="lazy" /></div>
-              
-              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Champions Gate">‹</button>
-              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Champions Gate">›</button>
-              <span class="car-hint">Casa e resort</span>
-              <span class="car-count">1 / 53</span>
-            </div>
-            <div class="house-body">
-              <div>
-                <h3>Champions Gate — Casa com Piscina Privativa</h3>
-                <p class="addr">📍 266 Ocean Course Avenue · Champions Gate Resort · Davenport</p>
-              </div>
-              <div class="badges">
-                <span class="badge">🛏️ 5 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 13 hóspedes</span><span class="badge">🏊 Piscina privativa com tela</span>
-              </div>
-              <p class="desc">Casa geminada de 5 quartos e 4 banheiros no Champions Gate Resort. Piscina privativa com tela e área externa com churrasqueira, cozinha completa e lavanderia. O resort tem parque aquático com toboáguas, clube com cinema, academia e sala de jogos, quadras esportivas e minigolfe — fotos no carrossel.</p>
-              <div class="mini">
-                <div><b>Quartos</b>Suíte master com cama king e banheiro privativo; quarto com 2 camas queen e banheiro privativo; quarto com cama queen e banheiro privativo; e dois quartos com cama queen — um deles também com cama de solteiro — dividindo um banheiro.</div>
-                <div><b>Localização</b>Champions Gate Resort, em Davenport — a cerca de 20 minutos da Disney, junto à rodovia I-4, com lojas e restaurantes no entorno.</div>
-              </div>
-              <div class="price">
-                <p class="p-lbl">Total · 13 noites · pela Diversa</p>
-                <p class="p-total">R$ 18.534,00</p>
-                <p class="p-pp">R$ 2.316,75 <small>por pessoa · 8 pessoas</small></p>
-                <div class="price-grid"><div><span>Produtos</span><b>R$ 14.062,37</b></div><div><span>Taxas</span><b>R$ 3.975,22</b></div><div><span>Impostos</span><b>R$ 496,41</b></div><div><span>Operadora</span><b>Diversa</b></div></div><p class="price-break">Pagamento pela Diversa: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.853,40) ou boleto Santander em até 10x sem juros.</p><p class="price-break">Esta casa também foi cotada na Orinter, por R$ 18.654,99 — vale o menor valor, o da Diversa.</p>
-              </div>
-              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Champions%20Gate%20%E2%80%94%20266%20Ocean%20Course%20Avenue%20%28total%20R%24%2018.534%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
-            </div>
-          </article>
-        </div>
-      </section>
 
       <!-- ================= VOOS ================= -->
       <section aria-labelledby="voos-title" id="voos">
@@ -666,6 +562,112 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
             <div><span>Volta AD8707 · dom. 16/05/2027</span><b>318.000 pontos + R$ 191,81</b></div>
           </div>
           <p class="price-break">Os mesmos voos diretos, em Economy, pagos com pontos Azul. As taxas são pagas em dinheiro; os pontos não foram convertidos em reais. É uma alternativa à tarifa em dinheiro acima — os valores não se somam.</p>
+        </div>
+      </section>
+
+      <!-- ================= CASAS ================= -->
+      <section aria-labelledby="casas-title" id="casas">
+        <div class="sec-head">
+          <h2 id="casas-title">Hospedagem — 3 casas em Orlando</h2>
+          <p>Hospedagem de <b style="color:var(--ink)">segunda-feira, 03/05</b>, a <b style="color:var(--ink)">domingo, 16/05/2027</b> (13 noites), para 8 pessoas. Cada casa entra pelo <b style="color:var(--ink)">menor valor</b> entre as cotações recebidas para ela. A primeira é a preferida; as demais seguem em ordem crescente de valor. Todas as fotos de cada casa estão nos carrosséis, incluindo todos os quartos e banheiros.</p>
+        </div>
+        <div class="cards">
+          <article class="house house-featured" id="casa-storey-lake">
+            <div class="carousel" data-carousel>
+              <div class="track"><img src="#" data-i="6" alt="Storey Lake — Deslumbrante Villa — foto 1 de 33: fachada da casa" /><img src="#" data-i="7" alt="Storey Lake — Deslumbrante Villa — foto 2 de 33: piscina privativa" loading="lazy" /><img src="#" data-i="8" alt="Storey Lake — Deslumbrante Villa — foto 3 de 33: sala de estar" loading="lazy" /><img src="#" data-i="9" alt="Storey Lake — Deslumbrante Villa — foto 4 de 33: sala de estar" loading="lazy" /><img src="#" data-i="10" alt="Storey Lake — Deslumbrante Villa — foto 5 de 33: sala de jantar" loading="lazy" /><img src="#" data-i="11" alt="Storey Lake — Deslumbrante Villa — foto 6 de 33: sala de jantar e cozinha" loading="lazy" /><img src="#" data-i="12" alt="Storey Lake — Deslumbrante Villa — foto 7 de 33: cozinha" loading="lazy" /><img src="#" data-i="13" alt="Storey Lake — Deslumbrante Villa — foto 8 de 33: suíte com cama king" loading="lazy" /><img src="#" data-i="14" alt="Storey Lake — Deslumbrante Villa — foto 9 de 33: banheiro com pia dupla e banheira" loading="lazy" /><img src="#" data-i="15" alt="Storey Lake — Deslumbrante Villa — foto 10 de 33: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="16" alt="Storey Lake — Deslumbrante Villa — foto 11 de 33: piscina privativa" loading="lazy" /><img src="#" data-i="17" alt="Storey Lake — Deslumbrante Villa — foto 12 de 33: quarto com cama queen" loading="lazy" /><img src="#" data-i="18" alt="Storey Lake — Deslumbrante Villa — foto 13 de 33: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="19" alt="Storey Lake — Deslumbrante Villa — foto 14 de 33: suíte com cama king" loading="lazy" /><img src="#" data-i="20" alt="Storey Lake — Deslumbrante Villa — foto 15 de 33: banheiro" loading="lazy" /><img src="#" data-i="21" alt="Storey Lake — Deslumbrante Villa — foto 16 de 33: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="22" alt="Storey Lake — Deslumbrante Villa — foto 17 de 33: banheiro com pia dupla" loading="lazy" /><img src="#" data-i="23" alt="Storey Lake — Deslumbrante Villa — foto 18 de 33: lavanderia" loading="lazy" /><img src="#" data-i="24" alt="Storey Lake — Deslumbrante Villa — foto 19 de 33: fachada da casa" loading="lazy" /><img src="#" data-i="25" alt="Storey Lake — Deslumbrante Villa — foto 20 de 33: vista aérea do resort" loading="lazy" /><img src="#" data-i="26" alt="Storey Lake — Deslumbrante Villa — foto 21 de 33: lago e píer do resort" loading="lazy" /><img src="#" data-i="27" alt="Storey Lake — Deslumbrante Villa — foto 22 de 33: rio lento e minigolfe do resort" loading="lazy" /><img src="#" data-i="28" alt="Storey Lake — Deslumbrante Villa — foto 23 de 33: quadra esportiva do resort" loading="lazy" /><img src="#" data-i="29" alt="Storey Lake — Deslumbrante Villa — foto 24 de 33: toboáguas e piscina do resort" loading="lazy" /><img src="#" data-i="30" alt="Storey Lake — Deslumbrante Villa — foto 25 de 33: academia do resort" loading="lazy" /><img src="#" data-i="31" alt="Storey Lake — Deslumbrante Villa — foto 26 de 33: área aquática infantil do resort" loading="lazy" /><img src="#" data-i="32" alt="Storey Lake — Deslumbrante Villa — foto 27 de 33: piscina do clube do resort" loading="lazy" /><img src="#" data-i="33" alt="Storey Lake — Deslumbrante Villa — foto 28 de 33: rio lento do resort" loading="lazy" /><img src="#" data-i="34" alt="Storey Lake — Deslumbrante Villa — foto 29 de 33: píer no lago do resort" loading="lazy" /><img src="#" data-i="35" alt="Storey Lake — Deslumbrante Villa — foto 30 de 33: área aquática infantil do resort" loading="lazy" /><img src="#" data-i="36" alt="Storey Lake — Deslumbrante Villa — foto 31 de 33: vista aérea da piscina do clube" loading="lazy" /><img src="#" data-i="37" alt="Storey Lake — Deslumbrante Villa — foto 32 de 33: vista aérea do resort" loading="lazy" /><img src="#" data-i="38" alt="Storey Lake — Deslumbrante Villa — foto 33 de 33: vista aérea do resort" loading="lazy" /></div>
+              <span class="rank">★ Preferida</span>
+              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Storey Lake">‹</button>
+              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Storey Lake">›</button>
+              <span class="car-hint">Casa e resort</span>
+              <span class="car-count">1 / 33</span>
+            </div>
+            <div class="house-body">
+              <div>
+                <h3>Storey Lake — Deslumbrante Villa</h3>
+                <p class="addr">📍 4822 Brier Rose Ln · Storey Lake Resort · Kissimmee</p>
+              </div>
+              <div class="badges">
+                <span class="badge hot">⭐ Preferida</span><span class="badge">🛏️ 5 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 10 hóspedes</span><span class="badge">🏊 Piscina privativa</span>
+              </div>
+              <p class="desc">Casa de 5 quartos no Storey Lake Resort, a cerca de 10 minutos de carro da Disney. Sala de estar integrada à sala de jantar e à cozinha completa, piscina privativa aquecível (aquecimento pago à parte), lavanderia com lava e seca, Wi-Fi e estacionamento. O resort tem clube com piscina, rio lento, minigolfe e academia — fotos no carrossel.</p>
+              <div class="mini">
+                <div><b>Quartos</b>No térreo, um quarto com cama queen e um quarto com 2 camas de solteiro, dividindo um banheiro. No andar de cima, duas suítes com cama king e banheiro, e o quinto quarto, com 2 camas de solteiro e banheiro privativo.</div>
+                <div><b>Localização</b>Storey Lake Resort, em Kissimmee — condomínio com clube, piscinas e rio lento, próximo a restaurantes, lojas e mercados.</div>
+              </div>
+              <div class="price">
+                <p class="p-lbl">Total · 13 noites</p>
+                <p class="p-total">R$ 19.713,99</p>
+                <p class="p-pp">R$ 2.464,25 <small>por pessoa · 8 pessoas</small></p>
+                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.971,40) ou boleto em até 10x sem juros.</p>
+              </div>
+              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Storey%20Lake%20%E2%80%94%20Deslumbrante%20Villa%20%28total%20R%24%2019.713%2C99%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
+            </div>
+          </article>
+
+          <article class="house" id="casa-formosa-valley">
+            <div class="carousel" data-carousel>
+              <div class="track"><img src="#" data-i="39" alt="Formosa Valley — Ampla Casa Térrea — foto 1 de 27: piscina privativa" /><img src="#" data-i="40" alt="Formosa Valley — Ampla Casa Térrea — foto 2 de 27: piscina privativa" loading="lazy" /><img src="#" data-i="41" alt="Formosa Valley — Ampla Casa Térrea — foto 3 de 27: terraço da piscina" loading="lazy" /><img src="#" data-i="42" alt="Formosa Valley — Ampla Casa Térrea — foto 4 de 27: sala de estar" loading="lazy" /><img src="#" data-i="43" alt="Formosa Valley — Ampla Casa Térrea — foto 5 de 27: sala de estar" loading="lazy" /><img src="#" data-i="44" alt="Formosa Valley — Ampla Casa Térrea — foto 6 de 27: cozinha" loading="lazy" /><img src="#" data-i="45" alt="Formosa Valley — Ampla Casa Térrea — foto 7 de 27: cozinha" loading="lazy" /><img src="#" data-i="46" alt="Formosa Valley — Ampla Casa Térrea — foto 8 de 27: sala de jantar" loading="lazy" /><img src="#" data-i="47" alt="Formosa Valley — Ampla Casa Térrea — foto 9 de 27: quarto com cama king" loading="lazy" /><img src="#" data-i="48" alt="Formosa Valley — Ampla Casa Térrea — foto 10 de 27: quarto com cama king" loading="lazy" /><img src="#" data-i="49" alt="Formosa Valley — Ampla Casa Térrea — foto 11 de 27: banheiro" loading="lazy" /><img src="#" data-i="50" alt="Formosa Valley — Ampla Casa Térrea — foto 12 de 27: suíte master com cama king" loading="lazy" /><img src="#" data-i="51" alt="Formosa Valley — Ampla Casa Térrea — foto 13 de 27: suíte master com cama king" loading="lazy" /><img src="#" data-i="52" alt="Formosa Valley — Ampla Casa Térrea — foto 14 de 27: banheiro" loading="lazy" /><img src="#" data-i="53" alt="Formosa Valley — Ampla Casa Térrea — foto 15 de 27: quarto temático Harry Potter, com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="54" alt="Formosa Valley — Ampla Casa Térrea — foto 16 de 27: quarto temático Harry Potter" loading="lazy" /><img src="#" data-i="55" alt="Formosa Valley — Ampla Casa Térrea — foto 17 de 27: quarto temático Mickey, com camas de solteiro" loading="lazy" /><img src="#" data-i="56" alt="Formosa Valley — Ampla Casa Térrea — foto 18 de 27: quarto temático Mickey" loading="lazy" /><img src="#" data-i="57" alt="Formosa Valley — Ampla Casa Térrea — foto 19 de 27: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="58" alt="Formosa Valley — Ampla Casa Térrea — foto 20 de 27: banheiro com pia dupla" loading="lazy" /><img src="#" data-i="59" alt="Formosa Valley — Ampla Casa Térrea — foto 21 de 27: lavanderia" loading="lazy" /><img src="#" data-i="60" alt="Formosa Valley — Ampla Casa Térrea — foto 22 de 27: rua e fachadas do condomínio" loading="lazy" /><img src="#" data-i="61" alt="Formosa Valley — Ampla Casa Térrea — foto 23 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="62" alt="Formosa Valley — Ampla Casa Térrea — foto 24 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="63" alt="Formosa Valley — Ampla Casa Térrea — foto 25 de 27: piscina do resort" loading="lazy" /><img src="#" data-i="64" alt="Formosa Valley — Ampla Casa Térrea — foto 26 de 27: área de convivência do resort" loading="lazy" /><img src="#" data-i="65" alt="Formosa Valley — Ampla Casa Térrea — foto 27 de 27: piscina do resort" loading="lazy" /></div>
+              
+              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Formosa Valley">‹</button>
+              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Formosa Valley">›</button>
+              <span class="car-hint">Casa e resort</span>
+              <span class="car-count">1 / 27</span>
+            </div>
+            <div class="house-body">
+              <div>
+                <h3>Formosa Valley — Ampla Casa Térrea</h3>
+                <p class="addr">📍 8013 Formosa Valley Place · Formosa Valley Resort · Kissimmee</p>
+              </div>
+              <div class="badges">
+                <span class="badge">🛏️ 4 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 8 hóspedes</span><span class="badge">🏊 Piscina privativa</span><span class="badge">🎠 Quartos temáticos</span>
+              </div>
+              <p class="desc">Casa térrea de 4 quartos, cada um com banheiro privativo: duas suítes com cama king e dois quartos temáticos (Mickey e Harry Potter), com 2 camas de solteiro cada um. Piscina privativa aquecível (aquecimento pago à parte), cozinha completa, lavanderia interna, Wi-Fi e estacionamento.</p>
+              <div class="mini">
+                <div><b>Quartos</b>Quarto 1 (térreo): cama king e banheiro privativo. Quarto 2: suíte master com cama king e banheiro. Quarto 3: temático Mickey, 2 camas de solteiro e banheiro privativo. Quarto 4: temático Harry Potter, 2 camas de solteiro e banheiro privativo.</div>
+                <div><b>Localização</b>Formosa Valley, em Kissimmee — a poucos minutos da Disney, com mercados e restaurantes no entorno.</div>
+                <div><b>Cancelamento</b>Sem multa até 15 dias antes do check-in. A partir de 16/04/2027, penalização de USD 2.120,45.</div>
+              </div>
+              <div class="price">
+                <p class="p-lbl">Total · 13 noites</p>
+                <p class="p-total">R$ 16.405,00</p>
+                <p class="p-pp">R$ 2.050,63 <small>por pessoa · 8 pessoas</small></p>
+                <p class="price-break">Pagamento: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 1.640,50; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p>
+              </div>
+              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Formosa%20Valley%20%E2%80%94%20Ampla%20Casa%20T%C3%A9rrea%20%28total%20R%24%2016.405%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
+            </div>
+          </article>
+
+          <article class="house" id="casa-champions-gate">
+            <div class="carousel" data-carousel>
+              <div class="track"><img src="#" data-i="66" alt="Champions Gate — Casa com Piscina Privativa — foto 1 de 53: fachada da casa ao entardecer" /><img src="#" data-i="67" alt="Champions Gate — Casa com Piscina Privativa — foto 2 de 53: piscina privativa ao entardecer" loading="lazy" /><img src="#" data-i="68" alt="Champions Gate — Casa com Piscina Privativa — foto 3 de 53: sala de estar" loading="lazy" /><img src="#" data-i="69" alt="Champions Gate — Casa com Piscina Privativa — foto 4 de 53: área externa da piscina" loading="lazy" /><img src="#" data-i="70" alt="Champions Gate — Casa com Piscina Privativa — foto 5 de 53: área da churrasqueira" loading="lazy" /><img src="#" data-i="71" alt="Champions Gate — Casa com Piscina Privativa — foto 6 de 53: piscina privativa" loading="lazy" /><img src="#" data-i="72" alt="Champions Gate — Casa com Piscina Privativa — foto 7 de 53: piscina privativa" loading="lazy" /><img src="#" data-i="73" alt="Champions Gate — Casa com Piscina Privativa — foto 8 de 53: sala de estar e jantar" loading="lazy" /><img src="#" data-i="74" alt="Champions Gate — Casa com Piscina Privativa — foto 9 de 53: cozinha" loading="lazy" /><img src="#" data-i="75" alt="Champions Gate — Casa com Piscina Privativa — foto 10 de 53: cozinha" loading="lazy" /><img src="#" data-i="76" alt="Champions Gate — Casa com Piscina Privativa — foto 11 de 53: cozinha integrada à sala" loading="lazy" /><img src="#" data-i="77" alt="Champions Gate — Casa com Piscina Privativa — foto 12 de 53: sala de jantar" loading="lazy" /><img src="#" data-i="78" alt="Champions Gate — Casa com Piscina Privativa — foto 13 de 53: sala de jantar" loading="lazy" /><img src="#" data-i="79" alt="Champions Gate — Casa com Piscina Privativa — foto 14 de 53: quarto com cama de solteiro" loading="lazy" /><img src="#" data-i="80" alt="Champions Gate — Casa com Piscina Privativa — foto 15 de 53: quarto com 2 camas de solteiro" loading="lazy" /><img src="#" data-i="81" alt="Champions Gate — Casa com Piscina Privativa — foto 16 de 53: quarto com cama queen" loading="lazy" /><img src="#" data-i="82" alt="Champions Gate — Casa com Piscina Privativa — foto 17 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="83" alt="Champions Gate — Casa com Piscina Privativa — foto 18 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="84" alt="Champions Gate — Casa com Piscina Privativa — foto 19 de 53: suíte master com cama king" loading="lazy" /><img src="#" data-i="85" alt="Champions Gate — Casa com Piscina Privativa — foto 20 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="86" alt="Champions Gate — Casa com Piscina Privativa — foto 21 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="87" alt="Champions Gate — Casa com Piscina Privativa — foto 22 de 53: quarto com cama king" loading="lazy" /><img src="#" data-i="88" alt="Champions Gate — Casa com Piscina Privativa — foto 23 de 53: quarto com 2 camas queen" loading="lazy" /><img src="#" data-i="89" alt="Champions Gate — Casa com Piscina Privativa — foto 24 de 53: quarto com 2 camas queen" loading="lazy" /><img src="#" data-i="90" alt="Champions Gate — Casa com Piscina Privativa — foto 25 de 53: banheiro com pia dupla e banheira" loading="lazy" /><img src="#" data-i="91" alt="Champions Gate — Casa com Piscina Privativa — foto 26 de 53: banheiro" loading="lazy" /><img src="#" data-i="92" alt="Champions Gate — Casa com Piscina Privativa — foto 27 de 53: banheiro" loading="lazy" /><img src="#" data-i="93" alt="Champions Gate — Casa com Piscina Privativa — foto 28 de 53: banheiro com box de vidro" loading="lazy" /><img src="#" data-i="94" alt="Champions Gate — Casa com Piscina Privativa — foto 29 de 53: banheiro" loading="lazy" /><img src="#" data-i="95" alt="Champions Gate — Casa com Piscina Privativa — foto 30 de 53: banheiro com chuveiro amplo" loading="lazy" /><img src="#" data-i="96" alt="Champions Gate — Casa com Piscina Privativa — foto 31 de 53: lavanderia" loading="lazy" /><img src="#" data-i="97" alt="Champions Gate — Casa com Piscina Privativa — foto 32 de 53: toboágua do parque aquático do resort" loading="lazy" /><img src="#" data-i="98" alt="Champions Gate — Casa com Piscina Privativa — foto 33 de 53: vista aérea do condomínio" loading="lazy" /><img src="#" data-i="99" alt="Champions Gate — Casa com Piscina Privativa — foto 34 de 53: vista aérea do condomínio" loading="lazy" /><img src="#" data-i="100" alt="Champions Gate — Casa com Piscina Privativa — foto 35 de 53: vista aérea do resort" loading="lazy" /><img src="#" data-i="101" alt="Champions Gate — Casa com Piscina Privativa — foto 36 de 53: restaurante do clube" loading="lazy" /><img src="#" data-i="102" alt="Champions Gate — Casa com Piscina Privativa — foto 37 de 53: clube do resort" loading="lazy" /><img src="#" data-i="103" alt="Champions Gate — Casa com Piscina Privativa — foto 38 de 53: piscina do resort" loading="lazy" /><img src="#" data-i="104" alt="Champions Gate — Casa com Piscina Privativa — foto 39 de 53: minigolfe do resort" loading="lazy" /><img src="#" data-i="105" alt="Champions Gate — Casa com Piscina Privativa — foto 40 de 53: quadras de tênis do resort" loading="lazy" /><img src="#" data-i="106" alt="Champions Gate — Casa com Piscina Privativa — foto 41 de 53: entrada do clube do resort" loading="lazy" /><img src="#" data-i="107" alt="Champions Gate — Casa com Piscina Privativa — foto 42 de 53: quadras esportivas do resort" loading="lazy" /><img src="#" data-i="108" alt="Champions Gate — Casa com Piscina Privativa — foto 43 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="109" alt="Champions Gate — Casa com Piscina Privativa — foto 44 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="110" alt="Champions Gate — Casa com Piscina Privativa — foto 45 de 53: campo gramado do resort" loading="lazy" /><img src="#" data-i="111" alt="Champions Gate — Casa com Piscina Privativa — foto 46 de 53: quadra de vôlei de areia" loading="lazy" /><img src="#" data-i="112" alt="Champions Gate — Casa com Piscina Privativa — foto 47 de 53: área de piquenique do resort" loading="lazy" /><img src="#" data-i="113" alt="Champions Gate — Casa com Piscina Privativa — foto 48 de 53: área de piquenique do resort" loading="lazy" /><img src="#" data-i="114" alt="Champions Gate — Casa com Piscina Privativa — foto 49 de 53: campo gramado do resort" loading="lazy" /><img src="#" data-i="115" alt="Champions Gate — Casa com Piscina Privativa — foto 50 de 53: academia do clube" loading="lazy" /><img src="#" data-i="116" alt="Champions Gate — Casa com Piscina Privativa — foto 51 de 53: cinema do clube" loading="lazy" /><img src="#" data-i="117" alt="Champions Gate — Casa com Piscina Privativa — foto 52 de 53: sala de jogos do clube" loading="lazy" /><img src="#" data-i="118" alt="Champions Gate — Casa com Piscina Privativa — foto 53 de 53: fachada da casa" loading="lazy" /></div>
+              
+              <button type="button" class="car-btn prev" aria-label="Foto anterior da casa Champions Gate">‹</button>
+              <button type="button" class="car-btn next" aria-label="Próxima foto da casa Champions Gate">›</button>
+              <span class="car-hint">Casa e resort</span>
+              <span class="car-count">1 / 53</span>
+            </div>
+            <div class="house-body">
+              <div>
+                <h3>Champions Gate — Casa com Piscina Privativa</h3>
+                <p class="addr">📍 266 Ocean Course Avenue · Champions Gate Resort · Davenport</p>
+              </div>
+              <div class="badges">
+                <span class="badge">🛏️ 5 quartos</span><span class="badge">🚿 4 banheiros</span><span class="badge">👥 até 13 hóspedes</span><span class="badge">🏊 Piscina privativa com tela</span>
+              </div>
+              <p class="desc">Casa geminada de 5 quartos e 4 banheiros no Champions Gate Resort. Piscina privativa com tela e área externa com churrasqueira, cozinha completa e lavanderia. O resort tem parque aquático com toboáguas, clube com cinema, academia e sala de jogos, quadras esportivas e minigolfe — fotos no carrossel.</p>
+              <div class="mini">
+                <div><b>Quartos</b>Suíte master com cama king e banheiro privativo; quarto com 2 camas queen e banheiro privativo; quarto com cama queen e banheiro privativo; e dois quartos com cama queen — um deles também com cama de solteiro — dividindo um banheiro.</div>
+                <div><b>Localização</b>Champions Gate Resort, em Davenport — a cerca de 20 minutos da Disney, junto à rodovia I-4, com lojas e restaurantes no entorno.</div>
+              </div>
+              <div class="price">
+                <p class="p-lbl">Total · 13 noites</p>
+                <p class="p-total">R$ 18.534,00</p>
+                <p class="p-pp">R$ 2.316,75 <small>por pessoa · 8 pessoas</small></p>
+                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.853,40) ou boleto em até 10x sem juros.</p>
+              </div>
+              <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Champions%20Gate%20%E2%80%94%20266%20Ocean%20Course%20Avenue%20%28total%20R%24%2018.534%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -733,7 +735,7 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
       <section aria-labelledby="carro-title" id="carro">
         <div class="sec-head">
           <h2 id="carro-title">Carro — locação em Orlando</h2>
-          <p>Retirada na <b style="color:var(--ink)">segunda-feira, 03/05/2027, às 22h00</b>, e devolução no <b style="color:var(--ink)">domingo, 16/05/2027, às 18h00</b>, no <b style="color:var(--ink)">Aeroporto Internacional de Sanford (Orlando Sanford)</b> — 13 diárias, pela <b style="color:var(--ink)">Orinter</b>. As quatro opções têm o mesmo plano, <b style="color:var(--ink)">ALL INCLUSIVE LIGHT</b>, com quilometragem livre, proteções, taxas e impostos locais e o 1º condutor adicional incluídos. Os modelos são os da categoria, ou similar.</p>
+          <p>Retirada na <b style="color:var(--ink)">segunda-feira, 03/05/2027, às 22h00</b>, e devolução no <b style="color:var(--ink)">domingo, 16/05/2027, às 18h00</b>, no <b style="color:var(--ink)">Aeroporto Internacional de Orlando (MCO)</b> — 13 diárias. As quatro opções têm o mesmo plano, <b style="color:var(--ink)">ALL INCLUSIVE LIGHT</b>, com quilometragem livre, proteções, taxas e impostos locais e o 1º condutor adicional incluídos. Os modelos são os da categoria, ou similar.</p>
         </div>
         <div class="table-scroll" role="region" aria-label="Opções de carro" tabindex="0">
           <table class="cmp">
@@ -751,22 +753,22 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
           <div class="house-body">
             <div>
               <h3>Alamo — Nissan Rogue ou similar · SUV intermediário</h3>
-              <p class="addr">📍 8100 Red Cleveland Blvd · Aeroporto de Sanford · Alamo (ORLT72)</p>
+              <p class="addr">📍 Aeroporto Internacional de Orlando (MCO) · Alamo</p>
             </div>
             <div class="badges">
               <span class="badge">🛣️ Km livre</span><span class="badge">🛡️ CDW/EP incluído</span><span class="badge">👥 1º condutor adicional incluído</span><span class="badge">🧳 2 malas pequenas</span>
             </div>
             <div class="mini">
               <div><b>O plano inclui</b>Quilometragem livre; proteção CDW/EP — danos ao veículo (CDW) e cobertura a terceiros (EP); taxas e impostos locais; e o 1º condutor adicional, sem custo.</div>
-              <div><b>Retirada e devolução</b>Retirada em 03/05/2027, às 22h00, e devolução em 16/05/2027, às 18h00, na Alamo do Aeroporto Internacional de Sanford (8100 Red Cleveland Blvd, Sanford).</div>
+              <div><b>Retirada e devolução</b>Retirada em 03/05/2027, às 22h00, e devolução em 16/05/2027, às 18h00, na Alamo do Aeroporto Internacional de Orlando (MCO).</div>
               <div><b>Condições da locação</b>É obrigatória a apresentação de cartão de crédito físico e nominal ao locatário na retirada. A CNH deve ser a física — a versão eletrônica não é aceita em locação internacional. O pedágio eletrônico (E-toll) não está incluído e é contratado direto na locadora, assim como as coberturas opcionais de vidros e pneus.</div>
             </div>
             <div class="price">
-              <p class="p-lbl">Total · 13 diárias · pela Orinter</p>
+              <p class="p-lbl">Total · 13 diárias</p>
               <p class="p-total">R$ 4.633,68</p>
               <p class="p-pp">R$ 579,21 <small>por pessoa · 8 pessoas</small></p>
-              <div class="price-grid"><div><span>Tarifa</span><b>R$ 4.464,03</b></div><div><span>Taxas</span><b>R$ 0,00</b></div><div><span>Impostos</span><b>R$ 169,65</b></div><div><span>Operadora</span><b>Orinter</b></div></div>
-              <p class="price-break">Pagamento pela Orinter: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 463,37; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p>
+              <div class="price-grid"><div><span>Tarifa</span><b>R$ 4.464,03</b></div><div><span>Taxas</span><b>R$ 0,00</b></div><div><span>Impostos</span><b>R$ 169,65</b></div></div>
+              <p class="price-break">Pagamento: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 463,37; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p>
             </div>
             <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20no%20carro%20Alamo%20SUV%20intermedi%C3%A1rio%20%28Nissan%20Rogue%20ou%20similar%2C%20total%20R%24%204.633%2C68%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse neste carro</a>
           </div>
@@ -807,7 +809,7 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">🚗</span>
             <span><span class="cmp-name">Carro — Alamo · Nissan Rogue ou similar (SUV intermediário)</span>
-            <span class="cmp-meta" style="display:block">Retirada seg. 03/05/2027 às 22h00 · devolução dom. 16/05/2027 às 18h00 · Aeroporto de Sanford · 13 diárias · plano ALL INCLUSIVE LIGHT (km livre, CDW/EP, taxas locais e 1º condutor adicional)</span></span>
+            <span class="cmp-meta" style="display:block">Retirada seg. 03/05/2027 às 22h00 · devolução dom. 16/05/2027 às 18h00 · Aeroporto de Orlando (MCO) · 13 diárias · plano ALL INCLUSIVE LIGHT (km livre, CDW/EP, taxas locais e 1º condutor adicional)</span></span>
             <span class="cmp-price"><span class="total">R$ 4.633,68</span><br /><span class="pp">total · R$ 579,21 por pessoa</span></span>
           </div>
           <div class="cmp-row cmp-total" role="listitem">
@@ -815,6 +817,24 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
             <span><span class="cmp-name">Total por pessoa — voos + ingressos</span>
             <span class="cmp-meta" style="display:block">Aéreo R$ 6.748,68 + Universal R$ 2.761,98 + Disney R$ 3.261,40</span></span>
             <span class="cmp-price"><span class="total">R$ 12.772,06</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span class="cmp-num">=</span>
+            <span><span class="cmp-name">Total do pacote por pessoa — com a casa Formosa Valley</span>
+            <span class="cmp-meta" style="display:block">Casa R$ 2.050,63 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-price"><span class="total">R$ 15.401,90</span><br /><span class="pp">por pessoa · pacote completo</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span class="cmp-num">=</span>
+            <span><span class="cmp-name">Total do pacote por pessoa — com a casa Champions Gate</span>
+            <span class="cmp-meta" style="display:block">Casa R$ 2.316,75 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-price"><span class="total">R$ 15.668,02</span><br /><span class="pp">por pessoa · pacote completo</span></span>
+          </div>
+          <div class="cmp-row cmp-total" role="listitem">
+            <span class="cmp-num">=</span>
+            <span><span class="cmp-name">Total do pacote por pessoa — com a casa Storey Lake (a preferida)</span>
+            <span class="cmp-meta" style="display:block">Casa R$ 2.464,25 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-price"><span class="total">R$ 15.815,52</span><br /><span class="pp">por pessoa · pacote completo</span></span>
           </div>
         </div>
         <p class="busch-line"><b>Busch Gardens Tampa (à parte):</b> R$ 615,78 por pessoa · R$ 1.231,56 pelos 2 ingressos de Alice e Matheus — <b>não incluído</b> nos totais acima.</p>
@@ -825,6 +845,7 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
             <li><b>Ingressos de parques nos EUA:</b> em até <b>5x no cartão de crédito</b> (parcela mínima de R$ 80,00).</li>
             <li><b>Aéreo Azul:</b> o total de R$ 40.492,08 (USD 7.072,14) já inclui tarifa, taxa de embarque e taxa DU, discriminadas na seção de voos.</li>
             <li><b>Datas dos ingressos:</b> na Disney e na Universal, o preço e a janela de utilização nascem da data de início escolhida; dia de janela não utilizado é perdido. Os dias sugeridos podem ser trocados dentro da própria janela.</li>
+            <li><b>Seguro viagem:</b> opcional, cotado à parte — não está incluído nos totais desta página.</li>
             <li><b>Importante:</b> este orçamento ainda não é uma reserva — a disponibilidade e os valores podem mudar sem aviso prévio até a confirmação, e os valores internacionais são atualizados ao câmbio do dia do pagamento.</li>
           </ul>
         </div>
