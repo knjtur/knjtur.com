@@ -475,9 +475,18 @@ html[data-theme="dark"] .voo-price .price-grid div b,html[data-theme="dark"] .ho
 html[data-theme="dark"] .cmp-row:nth-of-type(odd){background:#101012}
 html[data-theme="dark"] .cmp-row:nth-of-type(even){background:#16161a}
 .cmp-row.cmp-total{background:var(--accent-soft)}
+table.cmp{border-collapse:collapse;width:100%}
+table.cmp thead th{background:#0b0b0c;color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:13px 14px;border-bottom:3px solid var(--orange)}
+table.cmp thead th.num{text-align:right}
+table.cmp tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+table.cmp tbody td.num{text-align:right;white-space:nowrap}
+table.cmp tbody tr:nth-child(odd) td{background:#ffffff}
 table.cmp tbody tr:nth-child(even) td{background:#f7f1e3}
-html[data-theme="dark"] table.cmp tbody tr:nth-child(even) td{background:#16161a}
-table.cmp tbody tr.best td{background:var(--accent-soft)}
+table.cmp tbody tr.best td{background:#fff1de}
+html[data-theme="dark"] table.cmp thead th{background:#000;color:#fff;border-bottom:3px solid var(--orange)}
+html[data-theme="dark"] table.cmp tbody tr:nth-child(odd) td{background:#17171a}
+html[data-theme="dark"] table.cmp tbody tr:nth-child(even) td{background:#202026}
+html[data-theme="dark"] table.cmp tbody tr.best td{background:#2a1e0c}
 .hero .client{display:block;width:fit-content;margin:14px auto 0;background:#0b0b0c;color:#fff;padding:9px 24px;border-radius:10px;font-size:clamp(1.05rem,2.6vw,1.35rem);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .hero .client b{color:#fff;font-weight:800}
 
@@ -836,65 +845,53 @@ table.cmp tbody tr.best td{background:var(--accent-soft)}
       <section id="valores">
         <div class="sec-head">
           <h2 id="cmp-title">Valores e condições</h2>
-          <p>Os voos, os ingressos e o carro deste orçamento, reunidos. Os ingressos são <b style="color:var(--ink)">por pessoa</b>; o aéreo está discriminado com o valor por pessoa e o total dos 6 passageiros; o carro é o total das 13 diárias.</p>
+          <p>Os voos, os ingressos e o carro deste orçamento, reunidos pelos seus <b style="color:var(--ink)">totais</b>. No fechamento, somente o <b style="color:var(--ink)">total do pacote por pessoa</b> — um para cada opção de casa.</p>
         </div>
         <div class="cmp" role="list">
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">✈</span>
             <span><span class="cmp-name"><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AD.png" alt="Logo Azul" loading="lazy" />Azul — Campinas (VCP) × Orlando (MCO)</span>
-            <span class="cmp-meta" style="display:block">Ida seg. 03/05/2027 · volta dom. 16/05/2027 · Direto · classe econômica · 1 bagagem despachada incluída<br /><span class="knj-valor-detalhe">Tarifa por adulto R$ 5.849,85 · tarifa total R$ 35.099,10 · taxa de embarque R$ 2.936,04 · taxa DU R$ 2.456,94</span></span></span>
-            <span class="cmp-price"><span class="total">R$ 40.492,08</span><br /><span class="pp">R$ 6.748,68 por pessoa</span></span>
-          </div>
-          <div class="cmp-row" role="listitem">
-            <span class="cmp-num">✈</span>
-            <span><span class="cmp-name">Azul em pontos — alternativa à tarifa em dinheiro</span>
-            <span class="cmp-meta" style="display:block">Ida AD8708: 254.000 pontos + R$ 297,53 · Volta AD8707: 318.000 pontos + R$ 191,81 — taxas por pessoa, pagas em dinheiro</span></span>
-            <span class="cmp-price"><span class="total">572.000 pontos</span><br /><span class="pp">+ R$ 489,34 em taxas · por pessoa</span></span>
+            <span class="cmp-meta" style="display:block">Ida seg. 03/05/2027 · volta dom. 16/05/2027 · Direto · classe econômica · 1 bagagem despachada incluída<br /><span class="knj-valor-detalhe">Tarifa total R$ 35.099,10 · taxa de embarque R$ 2.936,04 · taxa DU R$ 2.456,94</span></span></span>
+            <span class="cmp-price"><span class="total">R$ 40.492,08</span><br /><span class="pp">total do aéreo</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">U</span>
             <span><span class="cmp-name">Universal — 3 Parques · 3 Dias Parque a Parque</span>
             <span class="cmp-meta" style="display:block">Início ter. 04/05/2027 · janela de 04 a 08/05/2027 · dias sugeridos 04, 06 e 07/05</span></span>
-            <span class="cmp-price"><span class="total">R$ 2.761,98</span><br /><span class="pp">por pessoa · R$ 22.095,84 p/ 8 pessoas</span></span>
+            <span class="cmp-price"><span class="total">R$ 22.095,84</span><br /><span class="pp">total · 8 pessoas</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">D</span>
             <span><span class="cmp-name">Disney — 3 Dias · 1 Parque por Dia</span>
             <span class="cmp-meta" style="display:block">Início dom. 09/05/2027 · janela de 09 a 13/05/2027 · dias sugeridos 09, 11 e 13/05</span></span>
-            <span class="cmp-price"><span class="total">R$ 3.261,40</span><br /><span class="pp">por pessoa · R$ 26.091,20 p/ 8 pessoas</span></span>
+            <span class="cmp-price"><span class="total">R$ 26.091,20</span><br /><span class="pp">total · 8 pessoas</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">🚗</span>
             <span><span class="cmp-name">Carro — Alamo · Nissan Rogue ou similar (SUV intermediário)</span>
             <span class="cmp-meta" style="display:block">Retirada seg. 03/05/2027 às 22h00 · devolução dom. 16/05/2027 às 18h00 · Aeroporto de Orlando (MCO) · 13 diárias · plano ALL INCLUSIVE LIGHT (km livre, CDW/EP, taxas locais e 1º condutor adicional)</span></span>
-            <span class="cmp-price"><span class="total">R$ 4.633,68</span><br /><span class="pp">total · R$ 579,21 por pessoa</span></span>
-          </div>
-          <div class="cmp-row cmp-total" role="listitem">
-            <span class="cmp-num">=</span>
-            <span><span class="cmp-name">Total por pessoa — voos + ingressos</span>
-            <span class="cmp-meta" style="display:block">Aéreo R$ 6.748,68 + Universal R$ 2.761,98 + Disney R$ 3.261,40</span></span>
-            <span class="cmp-price"><span class="total">R$ 12.772,06</span><br /><span class="pp">por pessoa</span></span>
+            <span class="cmp-price"><span class="total">R$ 4.633,68</span><br /><span class="pp">total · 13 diárias</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">=</span>
             <span><span class="cmp-name">Total do pacote por pessoa — com a casa Formosa Valley</span>
-            <span class="cmp-meta" style="display:block">Casa R$ 2.050,63 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-meta" style="display:block">Pacote completo: casa + voos + ingressos + carro</span></span>
             <span class="cmp-price"><span class="total">R$ 15.401,90</span><br /><span class="pp">por pessoa · pacote completo</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span class="cmp-num">=</span>
             <span><span class="cmp-name">Total do pacote por pessoa — com a casa Champions Gate</span>
-            <span class="cmp-meta" style="display:block">Casa R$ 2.316,75 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-meta" style="display:block">Pacote completo: casa + voos + ingressos + carro</span></span>
             <span class="cmp-price"><span class="total">R$ 15.668,02</span><br /><span class="pp">por pessoa · pacote completo</span></span>
           </div>
           <div class="cmp-row cmp-total" role="listitem">
             <span class="cmp-num">=</span>
             <span><span class="cmp-name">Total do pacote por pessoa — com a casa Storey Lake (a preferida)</span>
-            <span class="cmp-meta" style="display:block">Casa R$ 2.464,25 + voos R$ 6.748,68 + ingressos R$ 6.023,38 + carro R$ 579,21</span></span>
+            <span class="cmp-meta" style="display:block">Pacote completo: casa + voos + ingressos + carro</span></span>
             <span class="cmp-price"><span class="total">R$ 15.815,52</span><br /><span class="pp">por pessoa · pacote completo</span></span>
           </div>
         </div>
-        <p class="busch-line"><b>Busch Gardens Tampa (à parte):</b> R$ 615,78 por pessoa · R$ 1.231,56 pelos 2 ingressos de Alice e Matheus — <b>não incluído</b> nos totais acima.</p>
+        <p class="busch-line"><b>Busch Gardens Tampa (à parte):</b> R$ 1.231,56 pelos 2 ingressos de Alice e Matheus — <b>não incluído</b> nos totais acima.</p>
 
         <div class="cond">
           <ul>
