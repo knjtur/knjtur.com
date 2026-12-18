@@ -529,7 +529,7 @@ html:not([data-theme="dark"]) .sum-cols{background:#efe9db;border-radius:10px;pa
 html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:1px solid #e3ddd0;border-radius:10px;padding:11px 10px;margin-top:8px}
 </style>
 <style>/* KNJ seta subir/descer fina, sem circulo */
-.scroll-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
+.scroll-btn{position:fixed;z-index:70;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
 .scroll-btn:hover{background:transparent!important}
 </style>
 <style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:96px!important}@media(max-width:560px){#valores{scroll-margin-top:92px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}/* KNJ 2026-12-16: aviso final dos valores com fonte e destaque KNJ, contraste padrao nos dois temas */
@@ -808,22 +808,21 @@ html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
 <body>
 
 <button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button>
-<button type="button" class="scroll-btn" id="scroll-btn" data-dir="down" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
+<button type="button" class="scroll-btn scroll-btn-up" id="scroll-top" aria-label="Voltar ao topo da página" title="Voltar ao topo da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><button type="button" class="scroll-btn scroll-btn-down" id="scroll-bottom" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
 <div class="logo-choice" id="logo-choice" hidden>
  <div class="logo-choice-card" role="dialog" aria-modal="true" aria-labelledby="logo-choice-title">
   <button type="button" class="logo-choice-close" id="logo-choice-close" aria-label="Fechar e voltar ao orçamento">&times;</button>
-  <p class="logo-choice-brand">KNJ TUR&reg;</p>
+  <p class="logo-choice-brand">KNJ <span>TUR</span>&reg;</p>
   <h2 id="logo-choice-title">Para onde você quer ir?</h2>
-  <p>Escolha o Instagram da agência ou o nosso site.</p>
+  <p>Visite o Instagram da agência.</p>
   <div class="logo-choice-links">
    <a href="https://www.instagram.com/knjtur/" target="_blank" rel="noopener"><b>Instagram</b><span>@knjtur</span></a>
-   <a href="https://www.knjtur.com/" target="_blank" rel="noopener"><b>Site</b><span>www.knjtur.com</span></a>
   </div>
   <button type="button" class="logo-choice-back" id="logo-choice-back">Voltar ao orçamento</button>
  </div>
 </div>
 <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-american">American</a><a href="#opcao-latam">LATAM</a><a href="#opcao-delta">Delta</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-american">American</a><a href="#opcao-latam">LATAM</a><a href="#opcao-delta">Delta</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -1089,5 +1088,30 @@ btn.addEventListener("click",function(){if(bar.classList.contains("at-end")){nav
 nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{passive:true});
 window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
 </script>
+<a class="knj-wa-float" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<script>(function(){var bUp=document.getElementById("scroll-top"),bDown=document.getElementById("scroll-bottom");function goTopo(y){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});}if(bUp){bUp.addEventListener("click",function(){goTopo(0);});}if(bDown){bDown.addEventListener("click",function(){goTopo(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));});}})();</script>
+<style>/* KNJ PADRAO 2026-12-18 (tarde): texto sobre a imagem com contorno, barra no preto do site, setas duplas fixas, WhatsApp 28px acima das setas, menu em negrito, titulos laranja */
+html[data-theme="dark"]{--ink-soft:#ddd8cc;--ink-mute:#bdb8ac}
+.knj-topbar nav a{color:var(--ink);font-weight:700}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h1 em{color:#fff;font-weight:700;-webkit-text-stroke:2px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html[data-theme="dark"] .hero .brand,html[data-theme="dark"] .hero .sub{color:#fff;font-weight:700;-webkit-text-stroke:1px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero h1 em{color:#16130e;font-weight:700;-webkit-text-stroke:2px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html:not([data-theme="dark"]) .hero .brand,html:not([data-theme="dark"]) .hero .sub{color:#16130e;font-weight:700;-webkit-text-stroke:1px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html[data-theme="dark"] .knj-topbar{background:#000000}
+html:not([data-theme="dark"]) .knj-topbar{background:#EFE9DB}
+main h2,main h3{color:var(--orange)}
+.logo-choice-brand{color:var(--ink)}
+.logo-choice-brand span{color:var(--orange)}
+.scroll-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+.scroll-btn.scroll-btn-up{bottom:52px!important}
+.knj-scroll-pair{gap:4px}
+.knj-wa-float{position:fixed;right:15px;bottom:96px!important;z-index:71;width:28px;height:28px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.knj-wa-float svg{width:16px;height:16px;fill:#fff;display:block}
+.knj-wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}.scroll-btn.scroll-btn-up{bottom:50px!important}.knj-wa-float{right:13px;bottom:94px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
 </body>
 </html>
