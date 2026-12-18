@@ -1600,5 +1600,45 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </script>
 <script>(function(){var btn=document.getElementById("knj-scroll-btn");if(!btn)return;function upd(){var down=window.scrollY<300;btn.setAttribute("data-dir",down?"down":"up");var l=down?"Ir para o fim da página":"Voltar ao topo da página";btn.setAttribute("aria-label",l);btn.title=l;}btn.addEventListener("click",function(e){e.preventDefault();var y=btn.getAttribute("data-dir")==="down"?Math.max(document.documentElement.scrollHeight,document.body.scrollHeight):0;window.scrollTo({top:y,behavior:"smooth"});});window.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});upd();})();</script>
 <script>(function(){var bUp=document.getElementById("scroll-top"),bDown=document.getElementById("scroll-bottom");function goTopo(y){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});}if(bUp){bUp.addEventListener("click",function(){goTopo(0);});}if(bDown){bDown.addEventListener("click",function(){goTopo(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));});}})();</script>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 3): barra fixa de verdade, conteudo abaixo da barra */
+header{position:fixed!important;top:0!important;left:0!important;right:0!important}
+body{padding-top:var(--knj-barh,59px)}
+html{scroll-padding-top:calc(var(--knj-barh,59px) + 14px)}
+</style>
+<script>(function(){var b=document.querySelector("header");if(!b)return;function set(){document.documentElement.style.setProperty("--knj-barh",b.offsetHeight+"px");}set();window.addEventListener("resize",set);window.addEventListener("load",set);})();</script>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 4): barra do site igual a barra dos orcamentos */
+header{height:59px!important;background:#000;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="light"] header{background:#EFE9DB}
+header .wrap{height:59px!important;display:flex!important;align-items:center!important;padding:0 14px!important;max-width:none!important}
+header .nav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;width:100%!important;min-width:0;gap:12px}
+.brand .btext{display:none!important}
+header .brand>span:last-child{display:none!important}
+.brand img{width:46px!important;height:46px!important;padding:0!important;border-radius:0!important;background:#000!important;box-shadow:none!important}
+#burger,.burger{display:none!important}
+header .menu{position:static!important;transform:none!important;left:auto!important;top:auto!important;width:auto!important;max-width:none!important;flex:1 1 auto;justify-content:flex-start!important;padding:0 74px 0 0!important}
+header .menu a{font-weight:700}
+.theme-btn{top:8px!important}
+@media(max-width:700px){header{height:57px!important}header .wrap{height:57px!important}.theme-btn{top:7px!important}}
+</style>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 4b): nav em linha unica dentro da barra */
+header .nav{flex-direction:row!important;align-items:center!important;padding:0!important;height:100%}
+header .menu{height:100%;align-items:center}
+</style>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 4c): menu da barra sempre em linha, visivel */
+header .menu{display:flex!important}
+header .menu a{font-size:.95rem}
+</style>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 4d): menu em linha horizontal com rolagem, logo sem encolher */
+header .menu{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+header .menu::-webkit-scrollbar{display:none}
+header .menu a{white-space:nowrap}
+header .brand{flex:0 0 auto!important}
+.brand img{flex:0 0 auto}
+</style>
 </body>
 </html>
