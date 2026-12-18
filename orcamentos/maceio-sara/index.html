@@ -319,6 +319,8 @@ main h2{color:var(--orange)}
 <style>/* KNJ 2026-12-18: WhatsApp FORA da barra — flutuante de 28px logo acima das setas; setas de rolagem DUAS e fixas (subir tudo / descer tudo), finas e laranjas, sem circulo */
 @media(min-width:861px){.knj-topbar-inner{padding-right:100px!important}}
 .knj-topbar nav a{font-weight:700!important}
+html:not([data-theme="dark"]){--ink:#000;--ink-soft:#141414}
+html[data-theme="dark"]{--ink:#fff;--ink-soft:#e9e9e9}
 .knj-wa-float{position:fixed;right:15px;bottom:96px;z-index:71;width:28px;height:28px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .knj-wa-float svg{width:16px;height:16px;fill:#fff;display:block}
 .knj-wa-float:focus-visible{outline:3px solid var(--orange,#f88800);outline-offset:2px}
