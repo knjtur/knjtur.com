@@ -470,6 +470,15 @@ html[data-theme="dark"] .voo-price .price-grid div b,html[data-theme="dark"] .ho
 .resumo b{font-size:.93rem;line-height:1.35}
 .resumo .resumo-wide{grid-column:1/-1;border-bottom:0;background:var(--accent-soft)}
 @media(max-width:560px){.resumo{grid-template-columns:1fr}}
+.cmp-row:nth-of-type(odd){background:#ffffff}
+.cmp-row:nth-of-type(even){background:#f7f1e3}
+html[data-theme="dark"] .cmp-row:nth-of-type(odd){background:#101012}
+html[data-theme="dark"] .cmp-row:nth-of-type(even){background:#16161a}
+.cmp-row.cmp-total{background:var(--accent-soft)}
+table.cmp tbody tr:nth-child(even) td{background:#f7f1e3}
+html[data-theme="dark"] table.cmp tbody tr:nth-child(even) td{background:#16161a}
+table.cmp tbody tr.best td{background:var(--accent-soft)}
+
 </style>
 </head>
   <body>
@@ -486,7 +495,7 @@ html[data-theme="dark"] .voo-price .price-grid div b,html[data-theme="dark"] .ho
       <div class="hero-inner wrap">
         <p class="brand">KNJ TUR<b>®</b> · Orçamento de viagem</p>
         <div class="preview">Orçamento</div>
-        <h1>Orlando — Voos, Casas e Ingressos</h1>
+        <h1>Orlando — Voos, Casas, Ingressos e Carro</h1>
         <p class="client">Cliente: <em>Rose e Cleuton</em></p>
           <div class="resumo" role="group" aria-label="Resumo do orçamento">
             <div><span>Destino</span><b>Orlando, Flórida</b></div>
