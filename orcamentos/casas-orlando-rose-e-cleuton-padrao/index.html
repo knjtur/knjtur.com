@@ -510,6 +510,16 @@ html[data-theme="dark"] .theme-btn{background:#17171a!important}
 #bagagem .note{font-size:.82rem;color:var(--ink-mute);text-align:center;margin:14px auto 0;max-width:82ch}
 @media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}}
 </style>
+<style>/* KNJ 2026-12-18: trava de layout no celular — pagina presa a largura da tela, sem overflow horizontal */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,svg,video,iframe,table{max-width:100%}
+.table-scroll{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.cmp-row{grid-template-columns:44px minmax(0,1fr) auto}
+.cmp-row>*,.cards>*,.rec-grid>*,.mini>*,.price-grid>*,.voo-grid>*,.resumo>*,.bag-grid>*{min-width:0}
+.cmp-name,.addr,.fineprint,.car-topics li,.fact{overflow-wrap:break-word}
+@media(max-width:860px){.cmp-row{grid-template-columns:38px minmax(0,1fr)}}
+@media(max-width:560px){table.cmp thead th,table.cmp tbody td{padding:10px 8px}table.cmp thead th{font-size:.7rem;letter-spacing:.05em}}
+</style>
 </head>
   <body>
 
