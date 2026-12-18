@@ -531,5 +531,12 @@ html:not([data-theme="dark"]) .hero-list{background:#fff}
 html[data-theme="dark"] .fact{background:#17171a;color:var(--ink)}
 html:not([data-theme="dark"]) .fact{background:#fff;color:var(--ink)}
 </style>
+
+<style>/* KNJ PADRAO 2026-12-18 (tarde 3): barra fixa de verdade, conteudo abaixo da barra */
+.knj-topbar{position:fixed!important;top:0!important;left:0!important;right:0!important}
+body{padding-top:var(--knj-barh,59px)}
+html{scroll-padding-top:calc(var(--knj-barh,59px) + 14px)}
+</style>
+<script>(function(){var b=document.querySelector(".knj-topbar");if(!b)return;function set(){document.documentElement.style.setProperty("--knj-barh",b.offsetHeight+"px");}set();window.addEventListener("resize",set);window.addEventListener("load",set);})();</script>
 </body>
 </html>
