@@ -577,5 +577,28 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
     <div class="knj-scroll-pair"><button type="button" class="scroll-btn scroll-btn-up" id="scroll-btn-up" aria-label="Voltar ao topo da página" title="Voltar ao topo da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button><button type="button" class="scroll-btn scroll-btn-down" id="scroll-btn-down" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button></div>
     <script>(function(){function go(y){var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:y,behavior:r?"auto":"smooth"});}var u=document.getElementById("scroll-btn-up"),d=document.getElementById("scroll-btn-down");if(u)u.addEventListener("click",function(){go(0);});if(d)d.addEventListener("click",function(){go(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));});})();</script>
 <script>(function(){var btn=document.getElementById("scroll-btn");if(!btn)return;var destino=null,trava=0;function pinta(dir){btn.setAttribute("data-dir",dir);var l=dir==="down"?"Ir para o fim da página":"Voltar ao topo da página";btn.setAttribute("aria-label",l);btn.title=l;}function upd(){var y=window.scrollY||document.documentElement.scrollTop||0;var max=Math.max(0,Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)-window.innerHeight);if(destino!==null&&Date.now()<trava){if((destino==="up"&&y>=max-2)||(destino==="down"&&y<=2)){pinta(destino);destino=null;}else{pinta(destino);}return;}destino=null;pinta(y<300?"down":"up");}btn.addEventListener("click",function(){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var descer=btn.getAttribute("data-dir")==="down";var y=descer?Math.max(document.documentElement.scrollHeight,document.body.scrollHeight):0;destino=descer?"up":"down";trava=Date.now()+4000;pinta(destino);window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});setTimeout(upd,60);setTimeout(upd,600);setTimeout(function(){destino=null;upd();},4100);});window.addEventListener("scroll",function(){window.requestAnimationFrame(upd);},{passive:true});window.addEventListener("scrollend",upd);window.addEventListener("resize",upd);window.addEventListener("load",upd);window.addEventListener("pageshow",upd);upd();})();</script>
+<style>/* KNJ PADRAO 2026-12-18 (tarde): texto sobre a imagem com contorno, barra no preto do site, setas duplas fixas, WhatsApp 28px acima das setas, menu em negrito, titulos laranja */
+html[data-theme="dark"]{--ink-soft:#ddd8cc;--ink-mute:#bdb8ac}
+.knj-topbar nav a{color:var(--ink);font-weight:700}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h1 em{color:#fff;font-weight:700;-webkit-text-stroke:2px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html[data-theme="dark"] .hero .brand,html[data-theme="dark"] .hero .sub{color:#fff;font-weight:700;-webkit-text-stroke:1px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero h1 em{color:#16130e;font-weight:700;-webkit-text-stroke:2px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html:not([data-theme="dark"]) .hero .brand,html:not([data-theme="dark"]) .hero .sub{color:#16130e;font-weight:700;-webkit-text-stroke:1px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html[data-theme="dark"] .knj-topbar{background:#000000}
+html:not([data-theme="dark"]) .knj-topbar{background:#EFE9DB}
+main h2,main h3{color:var(--orange)}
+.logo-choice-brand{color:var(--ink)}
+.logo-choice-brand span{color:var(--orange)}
+.scroll-btn{position:fixed;z-index:70;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+.scroll-btn.scroll-btn-up{bottom:52px!important}
+.knj-scroll-pair{gap:4px}
+.knj-wa-float{position:fixed;right:15px;bottom:96px!important;z-index:71;width:28px;height:28px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.knj-wa-float svg{width:16px;height:16px;fill:#fff;display:block}
+.knj-wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}.scroll-btn.scroll-btn-up{bottom:50px!important}.knj-wa-float{right:13px;bottom:94px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
 </body>
 </html>
