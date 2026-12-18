@@ -630,6 +630,10 @@ html[data-theme="dark"] .fare-profile:nth-child(even),html[data-theme="dark"] .b
 @media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}}
 @media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
 </style>
+<style>/* KNJ 2026-12-18: contraste dentro do card de voos - caixas dos trechos com fundo distinto do fundo do cartao nos temas claro e preto (antes ficavam na mesma cor do cartao, camufladas) */
+html:not([data-theme="dark"]) .return-leg{background:#fff}
+html[data-theme="dark"] .return-leg{background:#202026}
+</style>
 </head>
 <body>
 

@@ -762,6 +762,10 @@ html:not([data-theme="dark"]) .flights-all .flights:nth-child(even) .leg-item{ba
 @media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}}
 @media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
 </style>
+<style>/* KNJ 2026-12-18: contraste dentro do card de voos no tema preto - linhas dos trechos com o fundo invertido ao do cartao, espelhando a inversao que ja existe no tema claro */
+html[data-theme="dark"] .flights-all .flights:nth-child(odd) .leg-item{background:#202026}
+html[data-theme="dark"] .flights-all .flights:nth-child(even) .leg-item{background:#17171a}
+</style>
 </head>
 <body>
 
