@@ -520,6 +520,12 @@ img,svg,video,iframe,table{max-width:100%}
 @media(max-width:860px){.cmp-row{grid-template-columns:38px minmax(0,1fr)}}
 @media(max-width:560px){table.cmp thead th,table.cmp tbody td{padding:10px 8px}table.cmp thead th{font-size:.7rem;letter-spacing:.05em}}
 </style>
+<style>/* KNJ 2026-12-18: WhatsApp travado no canto direito da barra (fixo, fora do fluxo do menu, em todas as larguras) */
+.knj-topbar nav a.knj-wa-round{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:66!important}
+@media(min-width:861px){.knj-topbar nav a.knj-wa-round{right:100px!important}.knj-topbar-inner{padding-right:150px!important}}
+@media(max-width:860px){.knj-topbar nav a.knj-wa-round{right:96px!important}}
+@media(max-width:560px){.knj-topbar nav a.knj-wa-round{right:82px!important}}
+</style>
 </head>
   <body>
 
