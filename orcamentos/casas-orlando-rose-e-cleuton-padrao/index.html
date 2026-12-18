@@ -65,8 +65,8 @@
       .hero .brand{margin:0 0 14px}
       .hero h1{font-size:clamp(2.3rem,6vw,4rem);max-width:19ch;margin:0 auto;text-wrap:balance}
       .hero h1 em{font-style:italic;color:var(--orange-soft)}
-      .hero .client{font-family:"Philosopher",serif;font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:700;line-height:1.2;margin:10px auto 0;text-align:center;color:var(--ink);text-wrap:balance}
-      .hero .client em{font-style:italic;color:var(--orange-soft)}
+      .client{display:inline-block;margin:16px auto 0;background:#16130e;color:#fff;border-radius:999px;padding:9px 24px;font-size:clamp(1.15rem,3vw,1.45rem)}
+      .client b{color:#ffb04d}
       .hero .sub{margin:16px auto 0;font-size:clamp(1rem,2.4vw,1.2rem);color:var(--ink-soft);max-width:62ch;text-wrap:balance}
       .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin:24px auto 0;justify-content:center;max-width:940px}
       .fact{background:rgba(255,255,255,.88);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:999px;padding:9px 16px;font-size:.92rem;font-weight:600;box-shadow:0 2px 8px rgba(60,45,10,.08)}
@@ -487,10 +487,28 @@ html[data-theme="dark"] table.cmp thead th{background:#000;color:#fff;border-bot
 html[data-theme="dark"] table.cmp tbody tr:nth-child(odd) td{background:#17171a}
 html[data-theme="dark"] table.cmp tbody tr:nth-child(even) td{background:#202026}
 html[data-theme="dark"] table.cmp tbody tr.best td{background:#2a1e0c}
-.hero .client{display:block;width:fit-content;margin:14px auto 0;background:#0b0b0c;color:#fff;padding:9px 24px;border-radius:10px;border:1.5px solid var(--orange);font-size:clamp(1.05rem,2.6vw,1.35rem);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 main h2,main h3{color:var(--orange)}
-.hero .client b{color:#fff;font-weight:800}
 
+</style>
+<style>/* KNJ 2026-12-18: cliente = regra do tema preto da Izabela; lampada padrao restaurada; topicos do carro; secao de bagagem */
+html[data-theme="dark"] .client{background:rgba(8,8,9,.85);border:1px solid rgba(248,136,0,.72)}
+.theme-btn{border:1.5px solid var(--orange)!important;border-radius:50%!important;background:#ffffff!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
+html[data-theme="dark"] .theme-btn{background:#17171a!important}
+.car-topics{list-style:none;margin:12px auto 0;padding:0;max-width:780px;text-align:left}
+.car-topics li{padding:7px 2px;border-bottom:1px dashed var(--line)}
+.car-topics li:last-child{border-bottom:none}
+.car-topics b{color:var(--ink)}
+.mini .car-topics{margin:0;max-width:none}
+.mini .car-topics li{padding:5px 0}
+#bagagem{scroll-margin-top:180px!important}@media(max-width:560px){#bagagem{scroll-margin-top:176px!important}}
+#bagagem .bag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#bagagem .bag{margin-top:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink)}
+#bagagem .bag h3{font-size:1.3rem;margin:0}
+#bagagem .bag .dims{font-size:1.35rem;font-weight:700;color:var(--orange-dark,var(--orange-soft));margin:10px 0 4px}
+#bagagem .bag p{color:var(--ink-soft);margin:7px auto 0;max-width:42ch;font-size:.94rem}
+#bagagem .bag svg{display:block;margin:4px auto 8px}
+#bagagem .note{font-size:.82rem;color:var(--ink-mute);text-align:center;margin:14px auto 0;max-width:82ch}
+@media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}}
 </style>
 </head>
   <body>
@@ -499,7 +517,7 @@ main h2,main h3{color:var(--orange)}
     <div class="fixed-logo"><img src="#" data-i="0" alt="KNJ TUR — Agência de Turismo" /></div>
     <button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo branco" title="Fundo branco"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
 
-    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#casas">Hospedagem</a><a href="#ingressos">Ingressos</a><a href="#carro">Carro</a><a href="#valores">Valores</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#voos">Voos</a><a href="#bagagem">Bagagem</a><a href="#casas">Hospedagem</a><a href="#ingressos">Ingressos</a><a href="#carro">Carro</a><a href="#valores">Valores</a><a class="knj-wa-round" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 
     <!-- ================= HERO ================= -->
     <header class="hero">
@@ -575,6 +593,30 @@ main h2,main h3{color:var(--orange)}
       </section>
 
       <!-- ================= CASAS ================= -->
+      <section aria-labelledby="bagagem-title" id="bagagem">
+        <div class="sec-head">
+          <h2 id="bagagem-title">Bagagem</h2>
+          <p>Os voos deste orçamento são da tarifa <b style="color:var(--ink)">Mais Azul (+AZ)</b>, com <b style="color:var(--ink)">1 bagagem despachada incluída por passageiro</b>. As medidas e os pesos abaixo são as regras da Azul para cada tipo de bagagem.</p>
+        </div>
+        <div class="bag-grid">
+          <article class="bag">
+            <svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+            <h3>Bagagem de mão</h3><div class="dims">55 × 35 × 25 cm · até 10 kg</div>
+            <p>Altura × largura × profundidade. Soma dos lados de até 115 cm, <b>incluindo bolsos, rodinhas e alças</b>. Vai no compartimento superior da cabine, sem custo adicional.</p>
+          </article>
+          <article class="bag">
+            <svg width="86" height="104" viewBox="0 0 86 104" aria-hidden="true"><path d="M28 30c0-14 30-14 30 0" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="16" y="30" width="54" height="62" rx="14" fill="#16130e"/><rect x="29" y="58" width="28" height="24" rx="7" fill="#f88800"/></svg>
+            <h3>Artigo pessoal</h3><div class="dims">45 × 35 × 20 cm</div>
+            <p>Mochila ou bolsa, com soma dos lados de até 100 cm e sem restrição de peso nas regras da Azul. Vai <b>embaixo do assento da frente</b>.</p>
+          </article>
+          <article class="bag">
+            <svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
+            <h3>Bagagem despachada</h3><div class="dims">Até 23 kg · até 158 cm lineares</div>
+            <p>Soma da altura, da largura e da profundidade. <b>1 incluída por passageiro</b> nesta tarifa (Mais Azul +AZ), conforme a cotação destes voos.</p>
+          </article>
+        </div>
+        <p class="note">Regras de <a href="https://www.voeazul.com.br/br/pt/sua-viagem/planeje/bagagens/de-mao.html" target="_blank" rel="noopener">bagagem de mão e artigo pessoal</a> e de <a href="https://www.voeazul.com.br/br/pt/sua-viagem/planeje/bagagens/despachada" target="_blank" rel="noopener">bagagem despachada</a> da Azul Linhas Aéreas conferidas em 18/12/2026; podem mudar até a viagem.</p>
+      </section>
       <section aria-labelledby="casas-title" id="casas">
         <div class="sec-head">
           <h2 id="casas-title">Hospedagem — 3 casas em Orlando</h2>
@@ -607,7 +649,7 @@ main h2,main h3{color:var(--orange)}
                 <p class="p-lbl">Total · 13 noites</p>
                 <p class="p-total">R$ 19.713,99</p>
                 <p class="p-pp">R$ 2.464,25 <small>por pessoa · 8 pessoas</small></p>
-                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.971,40) ou boleto em até 10x sem juros.</p>
+                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.971,40).</p>
               </div>
               <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Storey%20Lake%20%E2%80%94%20Deslumbrante%20Villa%20%28total%20R%24%2019.713%2C99%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
             </div>
@@ -640,7 +682,7 @@ main h2,main h3{color:var(--orange)}
                 <p class="p-lbl">Total · 13 noites</p>
                 <p class="p-total">R$ 16.405,00</p>
                 <p class="p-pp">R$ 2.050,63 <small>por pessoa · 8 pessoas</small></p>
-                <p class="price-break">Pagamento: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 1.640,50; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p>
+                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.640,50).</p>
               </div>
               <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Formosa%20Valley%20%E2%80%94%20Ampla%20Casa%20T%C3%A9rrea%20%28total%20R%24%2016.405%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
             </div>
@@ -672,7 +714,7 @@ main h2,main h3{color:var(--orange)}
                 <p class="p-lbl">Total · 13 noites</p>
                 <p class="p-total">R$ 18.534,00</p>
                 <p class="p-pp">R$ 2.316,75 <small>por pessoa · 8 pessoas</small></p>
-                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.853,40) ou boleto em até 10x sem juros.</p>
+                <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 1.853,40).</p>
               </div>
               <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20na%20casa%20Champions%20Gate%20%E2%80%94%20266%20Ocean%20Course%20Avenue%20%28total%20R%24%2018.534%2C00%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse nesta casa</a>
             </div>
@@ -744,16 +786,24 @@ main h2,main h3{color:var(--orange)}
       <section aria-labelledby="carro-title" id="carro">
         <div class="sec-head">
           <h2 id="carro-title">Carro — locação em Orlando</h2>
-          <p>Retirada na <b style="color:var(--ink)">segunda-feira, 03/05/2027, às 22h00</b>, e devolução no <b style="color:var(--ink)">domingo, 16/05/2027, às 18h00</b>, no <b style="color:var(--ink)">Aeroporto Internacional de Orlando (MCO)</b> — 13 diárias. As quatro opções têm o mesmo plano, <b style="color:var(--ink)">ALL INCLUSIVE LIGHT</b>, com quilometragem livre, proteções, taxas e impostos locais e o 1º condutor adicional incluídos. Os modelos são os da categoria, ou similar.</p>
+          <ul class="car-topics">
+            <li><b>Locadora:</b> Alamo</li>
+            <li><b>Retirada:</b> segunda-feira, 03/05/2027, às 22h00</li>
+            <li><b>Devolução:</b> domingo, 16/05/2027, às 18h00</li>
+            <li><b>Local:</b> Aeroporto Internacional de Orlando (MCO)</li>
+            <li><b>Diárias:</b> 13</li>
+            <li><b>Plano:</b> ALL INCLUSIVE LIGHT — quilometragem livre, proteções CDW/EP (danos ao veículo e terceiros), taxas e impostos locais e 1º condutor adicional incluídos; o mesmo plano nas quatro opções</li>
+          </ul>
+          <p>Os modelos são os da categoria, ou similar.</p>
         </div>
         <div class="table-scroll" role="region" aria-label="Opções de carro" tabindex="0">
           <table class="cmp">
-            <thead><tr><th>Veículo</th><th>Locadora</th><th>Categoria</th><th>Proteções do plano</th><th class="num">Total · 13 diárias</th></tr></thead>
+            <thead><tr><th>Veículo</th><th>Categoria</th><th>Proteções do plano</th><th class="num">Total · 13 diárias</th></tr></thead>
             <tbody>
-              <tr class="best"><td><b>Nissan Rogue</b> ou similar</td><td>Alamo</td><td>IFAR · SUV intermediário</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 4.633,68</b></td></tr>
-              <tr><td><b>Chevrolet Equinox</b> ou similar</td><td>Alamo</td><td>SFAR · SUV standard</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 4.967,63</b></td></tr>
-              <tr><td><b>Dodge Durango</b> ou similar</td><td>Alamo</td><td>PGAR · Premium</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 6.092,76</b></td></tr>
-              <tr><td><b>Nissan Pathfinder</b> ou similar</td><td>Alamo</td><td>SGAR · Standard</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 6.092,76</b></td></tr>
+              <tr class="best"><td><b>Nissan Rogue</b> ou similar</td><td>IFAR · SUV intermediário</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 4.633,68</b></td></tr>
+              <tr><td><b>Chevrolet Equinox</b> ou similar</td><td>SFAR · SUV standard</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 4.967,63</b></td></tr>
+              <tr><td><b>Dodge Durango</b> ou similar</td><td>PGAR · Premium</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 6.092,76</b></td></tr>
+              <tr><td><b>Nissan Pathfinder</b> ou similar</td><td>SGAR · Standard</td><td>CDW/EP (danos ao veículo e terceiros)</td><td class="num"><b>R$ 6.092,76</b></td></tr>
             </tbody>
           </table>
         </div>
@@ -762,15 +812,15 @@ main h2,main h3{color:var(--orange)}
           <div class="carousel"><div class="track"><img src="#" data-i="119" alt="Nissan Rogue branco — foto da cotação da locadora" style="object-fit:contain;background:#fff" /></div></div>
           <div class="house-body">
             <div>
-              <h3>Alamo — Nissan Rogue ou similar · SUV intermediário</h3>
-              <p class="addr">📍 Aeroporto Internacional de Orlando (MCO) · Alamo</p>
+              <h3>Nissan Rogue ou similar · SUV intermediário</h3>
+              <p class="addr">📍 Aeroporto Internacional de Orlando (MCO)</p>
             </div>
             <div class="badges">
               <span class="badge">🛣️ Km livre</span><span class="badge">🛡️ CDW/EP incluído</span><span class="badge">👥 1º condutor adicional incluído</span><span class="badge">🧳 2 malas pequenas</span>
             </div>
             <div class="mini">
               <div><b>O plano inclui</b>Quilometragem livre; proteção CDW/EP — danos ao veículo (CDW) e cobertura a terceiros (EP); taxas e impostos locais; e o 1º condutor adicional, sem custo.</div>
-              <div><b>Retirada e devolução</b>Retirada em 03/05/2027, às 22h00, e devolução em 16/05/2027, às 18h00, na Alamo do Aeroporto Internacional de Orlando (MCO).</div>
+              <div><b>Retirada e devolução</b><ul class="car-topics"><li><b>Retirada:</b> 03/05/2027, às 22h00</li><li><b>Devolução:</b> 16/05/2027, às 18h00</li><li><b>Local:</b> Aeroporto Internacional de Orlando (MCO)</li><li><b>Diárias:</b> 13</li></ul></div>
               <div><b>Condições da locação</b>É obrigatória a apresentação de cartão de crédito físico e nominal ao locatário na retirada. A CNH deve ser a física — a versão eletrônica não é aceita em locação internacional. O pedágio eletrônico (E-toll) não está incluído e é contratado direto na locadora, assim como as coberturas opcionais de vidros e pneus.</div>
             </div>
             <div class="price">
@@ -778,7 +828,7 @@ main h2,main h3{color:var(--orange)}
               <p class="p-total">R$ 4.633,68</p>
               <p class="p-pp">R$ 579,21 <small>por pessoa · 8 pessoas</small></p>
               <div class="price-grid"><div><span>Tarifa</span><b>R$ 4.464,03</b></div><div><span>Taxas</span><b>R$ 0,00</b></div><div><span>Impostos</span><b>R$ 169,65</b></div></div>
-              <p class="price-break">Pagamento: cartão de crédito ou boleto em até <b>10x sem juros</b> (10 × R$ 463,37; parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</p>
+              <p class="price-break">Pagamento: cartão de crédito em até <b>10x sem juros</b> (10 × R$ 463,37).</p>
             </div>
             <a class="wa-btn" href="https://wa.me/5511994085822?text=Ol%C3%A1%2C%20Kenji%21%20Somos%20a%20Rose%20e%20o%20Cleuton.%20Vimos%20o%20or%C3%A7amento%20de%20Orlando%20e%20temos%20interesse%20no%20carro%20Alamo%20SUV%20intermedi%C3%A1rio%20%28Nissan%20Rogue%20ou%20similar%2C%20total%20R%24%204.633%2C68%29.%20Pode%20nos%20passar%20mais%20detalhes%3F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Tenho interesse neste carro</a>
           </div>
@@ -788,8 +838,8 @@ main h2,main h3{color:var(--orange)}
             <div class="carousel"><div class="track"><img src="#" data-i="120" alt="Chevrolet Equinox branco — foto da cotação da locadora" style="object-fit:contain;background:#fff;height:230px" /></div></div>
             <div class="house-body">
               <div>
-                <h3>Alamo — Chevrolet Equinox ou similar · SUV standard</h3>
-                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO) · Alamo</p>
+                <h3>Chevrolet Equinox ou similar · SUV standard</h3>
+                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO)</p>
               </div>
               <div class="badges">
                 <span class="badge">👥 5 passageiros</span><span class="badge">🧳 2 malas pequenas</span><span class="badge">⚙️ Automático</span>
@@ -806,8 +856,8 @@ main h2,main h3{color:var(--orange)}
             <div class="carousel"><div class="track"><img src="#" data-i="121" alt="Dodge Durango preto — foto da cotação da locadora" style="object-fit:contain;background:#fff;height:230px" /></div></div>
             <div class="house-body">
               <div>
-                <h3>Alamo — Dodge Durango ou similar · Premium</h3>
-                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO) · Alamo</p>
+                <h3>Dodge Durango ou similar · Premium</h3>
+                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO)</p>
               </div>
               <div class="badges">
                 <span class="badge">👥 7 passageiros</span><span class="badge">🧳 2 malas pequenas</span><span class="badge">⚙️ Automático</span>
@@ -824,8 +874,8 @@ main h2,main h3{color:var(--orange)}
             <div class="carousel"><div class="track"><img src="#" data-i="122" alt="Nissan Pathfinder azul — foto da cotação da locadora" style="object-fit:contain;background:#fff;height:230px" /></div></div>
             <div class="house-body">
               <div>
-                <h3>Alamo — Nissan Pathfinder ou similar · Standard</h3>
-                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO) · Alamo</p>
+                <h3>Nissan Pathfinder ou similar · Standard</h3>
+                <p class="addr">📍 Aeroporto Internacional de Orlando (MCO)</p>
               </div>
               <div class="badges">
                 <span class="badge">👥 6 passageiros</span><span class="badge">🧳 2 malas pequenas</span><span class="badge">⚙️ Automático</span>
@@ -895,9 +945,8 @@ main h2,main h3{color:var(--orange)}
 
         <div class="cond">
           <ul>
-            <li><b>Pagamento:</b> cartão de crédito ou boleto em até <b>10x sem juros</b> (parcela mínima de R$ 80,00; boleto sujeito a análise de crédito).</li>
-            <li><b>Ingressos de parques nos EUA:</b> em até <b>5x no cartão de crédito</b> (parcela mínima de R$ 80,00).</li>
-            <li><b>Aéreo Azul:</b> o total de R$ 40.492,08 (USD 7.072,14) já inclui tarifa, taxa de embarque e taxa DU, discriminadas na seção de voos.</li>
+            <li><b>Pagamento:</b> tudo em até <b>10x sem juros no cartão de crédito</b>.</li>
+            <li><b>Aéreo Azul:</b> o total de R$ 40.492,08 (USD 7.072,14) já inclui tarifa, taxa de embarque e taxa DU, discriminadas na seção de voos. Fora da regra geral de pagamento: com o <b>cartão Azul</b>, <b>10% de desconto</b> e parcelamento em mais vezes.</li>
             <li><b>Datas dos ingressos:</b> na Disney e na Universal, o preço e a janela de utilização nascem da data de início escolhida; dia de janela não utilizado é perdido. Os dias sugeridos podem ser trocados dentro da própria janela.</li>
             <li><b>Seguro viagem:</b> opcional, cotado à parte — não está incluído nos totais desta página.</li>
             <li><b>Importante:</b> este orçamento ainda não é uma reserva — a disponibilidade e os valores podem mudar sem aviso prévio até a confirmação, e os valores internacionais são atualizados ao câmbio do dia do pagamento.</li>
