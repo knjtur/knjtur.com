@@ -81,7 +81,7 @@
 
       /* ---------- COMPARISON TABLE ---------- */
       .cmp{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
-      .cmp-row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+      .cmp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
       .cmp-row:first-child{border-top:none}
       a.cmp-row:hover{background:var(--card-2)}
       .cmp-num{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--orange);color:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
@@ -206,8 +206,8 @@
         .cta{padding:30px 22px}
         footer .cols{justify-content:center;text-align:center}
         footer .cols>div:last-child{text-align:center}
-        .cmp-row{grid-template-columns:38px 1fr}
-        .cmp-price{grid-column:2;text-align:left}
+        .cmp-row{grid-template-columns:minmax(0,1fr)}
+        .cmp-price{grid-column:1;text-align:left}
         .price-grid{grid-template-columns:1fr}
         #overview-map{height:360px}
         .map-legend{grid-template-columns:1fr}
@@ -514,10 +514,10 @@ html[data-theme="dark"] .theme-btn{background:#17171a!important}
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 img,svg,video,iframe,table{max-width:100%}
 .table-scroll{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
-.cmp-row{grid-template-columns:44px minmax(0,1fr) auto}
+.cmp-row{grid-template-columns:minmax(0,1fr) auto}
 .cmp-row>*,.cards>*,.rec-grid>*,.mini>*,.price-grid>*,.voo-grid>*,.resumo>*,.bag-grid>*{min-width:0}
 .cmp-name,.addr,.fineprint,.car-topics li,.fact{overflow-wrap:break-word}
-@media(max-width:860px){.cmp-row{grid-template-columns:38px minmax(0,1fr)}}
+@media(max-width:860px){.cmp-row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){table.cmp thead th,table.cmp tbody td{padding:10px 8px}table.cmp thead th{font-size:.7rem;letter-spacing:.05em}}
 </style>
 <style>/* KNJ 2026-12-18: WhatsApp travado no canto direito da barra (fixo, fora do fluxo do menu, em todas as larguras) */
@@ -689,9 +689,9 @@ img,svg,video,iframe,table{max-width:100%}
               </div>
               <p class="desc">2 quartos Standard com 2 camas queen, somente hospedagem. Express Pass Unlimited para os 6 hóspedes nos dias 05 e 06/05/2027. <a href="https://www.universalorlando.com/web/en/us/places-to-stay/hard-rock-hotel" target="_blank" rel="noopener">Site oficial do hotel</a></p>
               <div class="price">
-                <p class="p-lbl">Total da diária · com taxas</p>
-                <p class="p-total">R$ 9.779,92</p>
-                <p class="price-break">R$ 1.629,99 por pessoa, dividindo pelos 6 hóspedes</p>
+                <p class="p-lbl">Por pessoa · com taxas</p>
+                <p class="p-total">R$ 1.629,99</p>
+                <p class="price-break">Por pessoa, dividindo a diária pelos 6 hóspedes · total da diária com taxas: R$ 9.779,92</p>
               </div>
             </div>
           </article>
@@ -707,9 +707,9 @@ img,svg,video,iframe,table{max-width:100%}
               </div>
               <p class="desc">2 quartos Standard com 2 camas queen, somente hospedagem. Express Pass Unlimited para os 6 hóspedes nos dias 05 e 06/05/2027. <a href="https://www.universalorlando.com/web/en/us/places-to-stay/loews-royal-pacific-resort" target="_blank" rel="noopener">Site oficial do hotel</a></p>
               <div class="price">
-                <p class="p-lbl">Total da diária · com taxas</p>
-                <p class="p-total">R$ 9.765,82</p>
-                <p class="price-break">R$ 1.627,64 por pessoa, dividindo pelos 6 hóspedes</p>
+                <p class="p-lbl">Por pessoa · com taxas</p>
+                <p class="p-total">R$ 1.627,64</p>
+                <p class="price-break">Por pessoa, dividindo a diária pelos 6 hóspedes · total da diária com taxas: R$ 9.765,82</p>
               </div>
             </div>
           </article>
@@ -747,8 +747,8 @@ img,svg,video,iframe,table{max-width:100%}
             <p class="busch-tag">À parte · somente SeaWorld</p>
             <h3>SeaWorld Orlando — 1 dia · as outras 4 pessoas do grupo</h3>
             <p class="desc">As outras 4 pessoas do grupo vão <b>somente ao SeaWorld</b>, sem o Busch Gardens. O dia pode ser <b>domingo, 09/05/2027</b>, ou <b>quarta-feira, 12/05/2027</b> — o valor é o mesmo em todas as datas da cotação, de 04 a 12/05/2027.</p>
-            <p class="busch-price">R$ 611,21 <small>por pessoa</small> · R$ 2.444,84 <small>pelas 4 pessoas</small></p>
-            <p class="desc" style="margin-top:10px"><b>Com o All Day Dining incluído:</b> R$ 817,23 por pessoa · R$ 3.268,92 pelas 4 pessoas. <b>Ressalva:</b> na cotação, esse valor com o All Day Dining aparece somente na data de 04/05/2027 — fica a confirmar para o dia escolhido.</p>
+            <p class="busch-price">R$ 611,21 <small>por pessoa</small></p>
+            <p class="desc" style="margin-top:10px"><b>Com o All Day Dining incluído:</b> R$ 817,23 por pessoa. <b>Ressalva:</b> na cotação, esse valor com o All Day Dining aparece somente na data de 04/05/2027 — fica a confirmar para o dia escolhido.</p>
           </div>
         </article>
       </section>
@@ -760,6 +760,16 @@ img,svg,video,iframe,table{max-width:100%}
           <p>Todos os itens deste orçamento complementar, reunidos pelos seus valores. São itens <b style="color:var(--ink)">opcionais e à parte</b>: nenhum deles entra na soma do orçamento principal.</p>
         </div>
         <div class="cmp" role="list">
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">SeaWorld Orlando — 1 dia · as outras 4 pessoas do grupo</span>
+            <span class="cmp-meta" style="display:block">Dom. 09/05 ou qua. 12/05/2027, pelo mesmo valor · R$ 611,21 por pessoa</span></span>
+            <span class="cmp-price"><span class="total">R$ 611,21</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">SeaWorld Orlando — 1 dia com All Day Dining · as outras 4 pessoas do grupo</span>
+            <span class="cmp-meta" style="display:block">R$ 817,23 por pessoa · valor da cotação na data de 04/05/2027 — a confirmar para o dia escolhido (09 ou 12/05)</span></span>
+            <span class="cmp-price"><span class="total">R$ 817,23</span><br /><span class="pp">por pessoa</span></span>
+          </div>
           <div class="cmp-row" role="listitem">
             <span><span class="cmp-name">Universal Express Pass — Epic Universe · 1 dia</span>
             <span class="cmp-meta" style="display:block">Por pessoa · melhor valor com início em ter. 11/05 ou qua. 12/05/2027 · para os 6 do grupo: R$ 6.909,60</span></span>
@@ -776,6 +786,16 @@ img,svg,video,iframe,table{max-width:100%}
             <span class="cmp-price"><span class="total">R$ 1.222,42</span><br /><span class="pp">total · 2 pessoas</span></span>
           </div>
           <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Loews Royal Pacific Resort — 1 diária com Express Unlimited incluído</span>
+            <span class="cmp-meta" style="display:block">Check-in qua. 05/05 · check-out qui. 06/05/2027 · 2 quartos Standard (2 camas queen) · 6 adultos · somente hospedagem · Express para os 6 nos dias 05 e 06/05 · total da diária para os 6: R$ 9.765,82</span></span>
+            <span class="cmp-price"><span class="total">R$ 1.627,64</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Hard Rock Hotel — 1 diária com Express Unlimited incluído</span>
+            <span class="cmp-meta" style="display:block">Check-in qua. 05/05 · check-out qui. 06/05/2027 · 2 quartos Standard (2 camas queen) · 6 adultos · somente hospedagem · Express para os 6 nos dias 05 e 06/05 · total da diária para os 6: R$ 9.779,92</span></span>
+            <span class="cmp-price"><span class="total">R$ 1.629,99</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
             <span><span class="cmp-name">Ingresso 2 Parques com All Day Dining — Busch Gardens + SeaWorld · Alice e Matheus</span>
             <span class="cmp-meta" style="display:block">Promoção: All Day Dining gratuito comprando os 2 parques juntos · R$ 958,14 por pessoa</span></span>
             <span class="cmp-price"><span class="total">R$ 1.916,28</span><br /><span class="pp">total · 2 pessoas</span></span>
@@ -786,40 +806,41 @@ img,svg,video,iframe,table{max-width:100%}
             <span class="cmp-price"><span class="total">R$ 2.170,11</span><br /><span class="pp">por pessoa</span></span>
           </div>
           <div class="cmp-row" role="listitem">
-            <span><span class="cmp-name">SeaWorld Orlando — 1 dia · as outras 4 pessoas do grupo</span>
-            <span class="cmp-meta" style="display:block">Dom. 09/05 ou qua. 12/05/2027, pelo mesmo valor · R$ 611,21 por pessoa</span></span>
-            <span class="cmp-price"><span class="total">R$ 2.444,84</span><br /><span class="pp">total · 4 pessoas</span></span>
+            <span><span class="cmp-name">Universal Express Pass Unlimited — 2 dias · 2 parques, para os 6 (avulso)</span>
+            <span class="cmp-meta" style="display:block">Início em quarta-feira, 05/05/2027 · R$ 2.396,86 por pessoa × 6 — comparativo válido somente se o grupo usar o Express nos 2 dias (05 e 06/05)</span></span>
+            <span class="cmp-price"><span class="total">R$ 2.396,86</span><br /><span class="pp">por pessoa</span></span>
           </div>
           <div class="cmp-row" role="listitem">
             <span><span class="cmp-name">Universal Express Pass — 3 dias · 3 parques</span>
             <span class="cmp-meta" style="display:block">Por pessoa · início em terça-feira, 04/05/2027 · para os 6 do grupo: R$ 14.963,88</span></span>
             <span class="cmp-price"><span class="total">R$ 2.493,98</span><br /><span class="pp">por pessoa</span></span>
           </div>
-          <div class="cmp-row" role="listitem">
-            <span><span class="cmp-name">SeaWorld Orlando — 1 dia com All Day Dining · as outras 4 pessoas do grupo</span>
-            <span class="cmp-meta" style="display:block">R$ 817,23 por pessoa · valor da cotação na data de 04/05/2027 — a confirmar para o dia escolhido (09 ou 12/05)</span></span>
-            <span class="cmp-price"><span class="total">R$ 3.268,92</span><br /><span class="pp">total · 4 pessoas</span></span>
-          </div>
-          <div class="cmp-row" role="listitem">
-            <span><span class="cmp-name">Loews Royal Pacific Resort — 1 diária com Express Unlimited incluído</span>
-            <span class="cmp-meta" style="display:block">Check-in qua. 05/05 · check-out qui. 06/05/2027 · 2 quartos Standard (2 camas queen) · 6 adultos · somente hospedagem · Express para os 6 nos dias 05 e 06/05</span></span>
-            <span class="cmp-price"><span class="total">R$ 9.765,82</span><br /><span class="pp">total · 6 adultos · 2 quartos</span></span>
-          </div>
-          <div class="cmp-row" role="listitem">
-            <span><span class="cmp-name">Hard Rock Hotel — 1 diária com Express Unlimited incluído</span>
-            <span class="cmp-meta" style="display:block">Check-in qua. 05/05 · check-out qui. 06/05/2027 · 2 quartos Standard (2 camas queen) · 6 adultos · somente hospedagem · Express para os 6 nos dias 05 e 06/05</span></span>
-            <span class="cmp-price"><span class="total">R$ 9.779,92</span><br /><span class="pp">total · 6 adultos · 2 quartos</span></span>
-          </div>
-          <div class="cmp-row cmp-total" role="listitem">
-            <span><span class="cmp-name">Universal Express Pass Unlimited — 2 dias · 2 parques, para os 6 (avulso)</span>
-            <span class="cmp-meta" style="display:block">Início em quarta-feira, 05/05/2027 · R$ 2.396,86 por pessoa × 6 — comparativo válido somente se o grupo usar o Express nos 2 dias (05 e 06/05)</span></span>
-            <span class="cmp-price"><span class="total">R$ 14.381,16</span><br /><span class="pp">total · 6 pessoas</span></span>
-          </div>
         </div>
 
-        <h3 style="margin:26px 0 10px">Valor por pessoa — na melhor escolha</h3>
-        <p class="busch-line"><b>Alice e Matheus: R$ 2.286,07 por pessoa</b> — Express Unlimited de 1 dia (R$ 1.327,93) + ingresso Busch Gardens + SeaWorld, 2 Parques com All Day Dining (R$ 958,14).</p>
-        <p class="busch-line"><b>Demais 4 pessoas do grupo: R$ 1.939,14 por pessoa</b> — Express Unlimited de 1 dia (R$ 1.327,93) + SeaWorld de 1 dia (R$ 611,21).</p>
+        <h3 style="margin:26px 0 10px">Total por pessoa — hospedagem no hotel da Universal + ingressos</h3>
+        <p style="margin:0 0 14px">Somando a diária no hotel (dividida pelos 6 hóspedes, com o Express Unlimited incluído), o Express do Epic Universe de 1 dia à parte, os ingressos Disney e Universal do orçamento principal e 1 dia de SeaWorld:</p>
+        <div class="cmp" role="list">
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Total por pessoa · com 1 diária no Loews Royal Pacific Resort</span>
+            <span class="cmp-meta" style="display:block">Diária dividida pelos 6: R$ 1.627,64 · Express do Epic Universe, 1 dia: R$ 1.295,55 · Ingressos Disney + Universal: R$ 6.023,38 · SeaWorld, 1 dia: R$ 611,21</span></span>
+            <span class="cmp-price"><span class="total">R$ 9.557,78</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Total por pessoa · com 1 diária no Hard Rock Hotel</span>
+            <span class="cmp-meta" style="display:block">Diária dividida pelos 6: R$ 1.629,99 · Express do Epic Universe, 1 dia: R$ 1.295,55 · Ingressos Disney + Universal: R$ 6.023,38 · SeaWorld, 1 dia: R$ 611,21</span></span>
+            <span class="cmp-price"><span class="total">R$ 9.560,13</span><br /><span class="pp">por pessoa</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Total de Alice e Matheus (os dois juntos) · com 1 diária no Loews Royal Pacific Resort</span>
+            <span class="cmp-meta" style="display:block">Por pessoa: diária R$ 1.627,64 + Express do Epic Universe R$ 1.295,55 + ingressos Disney + Universal R$ 6.023,38 = R$ 8.946,57 · no lugar do SeaWorld avulso, o ingresso Busch Gardens + SeaWorld (2 Parques com All Day Dining) pelos 2: R$ 1.916,28</span></span>
+            <span class="cmp-price"><span class="total">R$ 19.809,42</span><br /><span class="pp">total · 2 pessoas</span></span>
+          </div>
+          <div class="cmp-row" role="listitem">
+            <span><span class="cmp-name">Total de Alice e Matheus (os dois juntos) · com 1 diária no Hard Rock Hotel</span>
+            <span class="cmp-meta" style="display:block">Por pessoa: diária R$ 1.629,99 + Express do Epic Universe R$ 1.295,55 + ingressos Disney + Universal R$ 6.023,38 = R$ 8.948,92 · no lugar do SeaWorld avulso, o ingresso Busch Gardens + SeaWorld (2 Parques com All Day Dining) pelos 2: R$ 1.916,28</span></span>
+            <span class="cmp-price"><span class="total">R$ 19.814,12</span><br /><span class="pp">total · 2 pessoas</span></span>
+          </div>
+        </div>
 
         <div class="cond">
           <ul>
