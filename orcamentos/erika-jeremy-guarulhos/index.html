@@ -790,7 +790,7 @@ html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
 </head>
 <body>
 
-<button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button>
+
 <button type="button" class="scroll-btn scroll-btn-up" id="scroll-top" aria-label="Voltar ao topo da página" title="Voltar ao topo da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><button type="button" class="scroll-btn scroll-btn-down" id="scroll-bottom" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
 <div class="logo-choice" id="logo-choice" hidden>
  <div class="logo-choice-card" role="dialog" aria-modal="true" aria-labelledby="logo-choice-title">
@@ -804,8 +804,8 @@ html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
   <button type="button" class="logo-choice-back" id="logo-choice-back">Voltar ao orçamento</button>
  </div>
 </div>
-<button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button>
-<div class="knj-topbar"><div class="knj-topbar-inner"><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-delta">Delta</a><a href="#opcao-american">American</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a></nav></div><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+
+<div class="knj-topbar"><div class="knj-topbar-inner"><button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-delta">Delta</a><a href="#opcao-american">American</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a></nav><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button></div></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -1110,5 +1110,24 @@ body{padding-top:var(--knj-barh,59px)}
 html{scroll-padding-top:calc(var(--knj-barh,59px) + 14px)}
 </style>
 <script>(function(){var b=document.querySelector(".knj-topbar");if(!b)return;function set(){document.documentElement.style.setProperty("--knj-barh",b.offsetHeight+"px");}set();window.addEventListener("resize",set);window.addEventListener("load",set);})();</script>
+
+<style>/* KNJ PADRAO 2026-12-18 (correcao barra-lampada): logo e lampada DENTRO da barra, no fluxo — sem camadas fixed separadas, sem padding de reserva */
+.knj-topbar .knj-topbar-inner{display:flex!important;position:relative;padding:6px 14px!important;flex-wrap:nowrap!important}
+.knj-topbar-inner nav{flex:1 1 auto!important;min-width:0!important}
+.knj-topbar-inner .knj-topbar-brand{flex:0 0 auto}
+.knj-topbar.has-more .knj-topbar-inner,.knj-topbar.no-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:14px!important}
+.knj-topbar-inner .fixed-logo{position:static!important;flex:0 0 auto!important;width:46px!important;height:46px!important;box-shadow:none!important}
+.knj-topbar-inner .theme-btn{position:static!important;flex:0 0 auto!important;width:46px!important;height:46px!important;min-height:46px!important;border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.knj-topbar-inner .knj-topbar-more{right:68px!important;top:50%!important;transform:translateY(-50%)!important}
+.knj-topbar.has-more nav{padding-right:34px}
+.knj-topbar .knj-topbar-more{background:#000!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;width:28px!important;height:44px!important}
+html:not([data-theme="dark"]) .knj-topbar .knj-topbar-more{background:#EFE9DB!important}
+@media(max-width:560px){
+.knj-topbar .knj-topbar-inner{padding:5px 10px!important}
+.knj-topbar.has-more .knj-topbar-inner,.knj-topbar.no-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:10px!important}
+.knj-topbar-inner .theme-btn{width:38px!important;height:38px!important;min-height:38px!important}
+.knj-topbar-inner .knj-topbar-more{right:54px!important}
+}
+</style>
 </body>
 </html>
