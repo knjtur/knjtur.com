@@ -462,8 +462,144 @@ section[id]{scroll-margin-top:72px}
 .preview{background:#16130e;color:#fff;border:none}
 html:not([data-theme="dark"]) .flight{background:#faf6ec}
 </style>
+<style>/* KNJ 2026-12-15 revisao: barra sempre visivel, sem depender de cache/JS */
+.knj-topbar{display:block!important;position:sticky!important;top:0!important;z-index:65!important;visibility:visible!important;opacity:1!important}
+.knj-topbar nav{display:flex!important;visibility:visible!important}
+.knj-topbar nav a{display:inline-flex!important}
+</style>
+<style>/* KNJ 2026-12-15: pílula Orçamento preta nos dois temas, igual ao cliente + preto da barra igual ao do logo */
+.preview{display:inline-block;border:none;background:#16130e;color:#fff;border-radius:999px;padding:4px 16px;font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+html[data-theme="dark"] .preview{background:#16130e;color:#fff;border:none}
+html[data-theme="dark"] .knj-topbar{background:#16130e;box-shadow:none}
+</style>
+<style>/* KNJ 2026-12-15: contraste do primeiro texto da capa + valores só no resumo */
+.hero .sub-capa{color:#16130e;font-weight:700;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+html[data-theme="dark"] .hero .sub-capa{color:#f5f1e8;background:rgba(11,11,12,.82);border-color:#2b2b30}
+.sum-vinicunca{border-top:1px solid var(--line);padding-top:11px;margin-top:2px;color:var(--ink-soft);font-size:.9rem;line-height:1.45}
+.sum-vinicunca b{color:var(--ink)}
+</style>
+<style>/* KNJ 2026-12-15: contraste das opções/valores no claro, padrão original */
+html:not([data-theme="dark"]) .sum-card{background:#fff;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+html:not([data-theme="dark"]) .sum-cols{background:#efe9db;border-radius:10px;padding:8px 10px}
+html:not([data-theme="dark"]) .sum-cols span{color:#4a453c}
+html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:1px solid #e3ddd0;border-radius:10px;padding:11px 10px;margin-top:8px}
+html:not([data-theme="dark"]) .sum-vinicunca{background:#fff1de;border:1px solid #e3ddd0;border-radius:10px;padding:11px 12px;margin-top:10px}
+.sum-head p a{color:var(--orange-dark);font-weight:700}
+</style>
+<style>/* KNJ 2026-12-15: seta fina laranja da barra, sem fundo nem circulo */
+.knj-topbar-more{width:24px;height:36px;min-height:36px;background:transparent;border:none;border-radius:0;box-shadow:none;color:var(--orange)}
+.knj-topbar-more svg{width:14px;height:14px;transition:transform .25s ease}
+.knj-topbar.at-end .knj-topbar-more svg{transform:rotate(180deg)}
+</style>
+<style>/* KNJ 2026-12-15: reenquadramento e espacamento */
+.sum-grid{gap:22px;align-items:stretch}
+.sum-card{display:flex;flex-direction:column;padding:24px}
+.sum-head{gap:16px;align-items:flex-start;margin-bottom:18px}
+.sum-head .cmp-num{flex:0 0 38px;width:38px;height:38px;min-width:38px}
+.sum-head>div:last-child{min-width:0;flex:1}
+.sum-head h3{line-height:1.3;margin:0 0 6px;text-wrap:balance}
+.sum-head p{line-height:1.5;margin-top:3px}
+.sum-row{grid-template-columns:minmax(0,1.35fr) minmax(104px,.85fr) minmax(96px,.8fr);gap:14px}
+.sum-row b{font-variant-numeric:tabular-nums}
+.sum-vinicunca{margin-top:auto}
+.sum-card .sum-vinicunca{margin-top:14px}
+section{padding:52px 0 6px}.sec-head{margin-bottom:28px}
+.cards,.days,.train-grid{gap:22px}
+@media(max-width:860px){.sum-grid{gap:18px}section{padding:44px 0 6px}}
+@media(max-width:560px){
+ .sum-card{padding:20px 16px}
+ .sum-head{gap:12px}
+ .sum-head .cmp-num{flex-basis:36px;width:36px;height:36px;min-width:36px}
+ .sum-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px}
+ .sum-row>span{grid-column:1/-1}
+ .sum-row>b{text-align:left;font-size:.98rem}
+ .sum-row>b:last-child{text-align:right}
+ .sum-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .sum-cols span:first-child{grid-column:1/-1}
+ .sum-cols span:nth-child(2){text-align:left}
+ .sum-cols span:nth-child(3){text-align:right}
+}
+</style>
+<style>/* KNJ 2026-12-15: contraste claro unificado, padrao original */
+:root{--bg-soft:#efe9db;--card-2:#faf6ec;--warn-bg:#fff1de;--price-bg:#faf6ec}
+html:not([data-theme="dark"]) .panel,html:not([data-theme="dark"]) .cmp,html:not([data-theme="dark"]) .hotel,html:not([data-theme="dark"]) .day,html:not([data-theme="dark"]) .sum-card,html:not([data-theme="dark"]) .tour,html:not([data-theme="dark"]) .stay,html:not([data-theme="dark"]) .attr,html:not([data-theme="dark"]) .tour-card,html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) .park,html:not([data-theme="dark"]) .house{background:#fff;border:1.5px solid #d8cbb0;box-shadow:0 10px 28px rgba(80,62,30,.10)}
+html:not([data-theme="dark"]) .flight,html:not([data-theme="dark"]) .bag,html:not([data-theme="dark"]) .pay-card,html:not([data-theme="dark"]) .detail-grid div,html:not([data-theme="dark"]) .p-grid div,html:not([data-theme="dark"]) .tl,html:not([data-theme="dark"]) .hotel-facts div,html:not([data-theme="dark"]) .price-compare div{background:#faf6ec;border:1px solid #e3ddd0}
+html:not([data-theme="dark"]) .alert,html:not([data-theme="dark"]) .note,html:not([data-theme="dark"]) .hprice,html:not([data-theme="dark"]) .price{background:#fff1de}
+html:not([data-theme="dark"]) .cmp-row:nth-child(even){background:#faf6ec}
+html:not([data-theme="dark"]) footer{background:#efe9db;border-top:1.5px solid #d8cbb0}
+html:not([data-theme="dark"]) .sum-cols{background:#efe9db;border-radius:10px;padding:8px 10px}
+html:not([data-theme="dark"]) .sum-row:not(.sum-cols){background:#faf6ec;border:1px solid #e3ddd0;border-radius:10px;padding:11px 10px;margin-top:8px}
+</style>
+<style>/* KNJ seta subir/descer fina, sem circulo */
+.scroll-btn{position:fixed;z-index:70;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important}
+.scroll-btn:hover{background:transparent!important}
+</style>
+<style>/* KNJ valores e condicoes unico 2026-12-15 */ #valores{scroll-margin-top:96px!important}@media(max-width:560px){#valores{scroll-margin-top:92px!important}} #valores .knj-final-sub{margin:40px 0 18px} #valores .knj-final-sub h3{font-size:clamp(1.3rem,3vw,1.7rem);text-wrap:balance;margin:0}/* KNJ 2026-12-16: aviso final dos valores com fonte e destaque KNJ, contraste padrao nos dois temas */
+.knj-aviso-valores{font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink);background:#fff1de;border:1.5px solid var(--orange);border-radius:14px;padding:16px 20px;text-align:center;margin:22px auto 0;max-width:82ch}
+html[data-theme="dark"] .knj-aviso-valores{background:#1c150a;color:var(--ink);border-color:var(--orange)}
+ /* KNJ 2026-12-16: imagem de fundo do claro com mais contraste; menu web centralizado; lampada sem contorno */
+ html:not([data-theme="dark"]) .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.52) 48%,rgba(255,255,255,.82) 88%,rgba(255,255,255,.94) 100%)}
+ html:not([data-theme="dark"]) .hero img.bg{filter:contrast(1.10) saturate(1.15)}
+ html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero .sub,html:not([data-theme="dark"]) .hero .brand{text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+ @media(min-width:861px){.knj-topbar-inner{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr)}.knj-topbar-brand{justify-self:start}.knj-topbar nav{grid-column:2;justify-content:safe center;max-width:100%;min-width:0}.knj-topbar.has-more .knj-topbar-inner{padding-right:72px}}
+ .theme-btn{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.knj-topbar-brand{line-height:1.05;position:relative;z-index:2;text-align:left}.knj-topbar-brand small{display:block;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:700;margin-top:6px;line-height:1.2}
+</style>
+<style>/* KNJ 2026-12-16: secao Bagagem no padrao visual, so com os dados ja escritos nos voos; zebra das opcoes so no claro */
+#bagagem .alert{margin-top:0;margin-bottom:20px;padding:18px 20px;font-size:1.02rem;color:var(--ink)}
+#bagagem .bag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#bagagem .bag{margin-top:0;background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink)}
+#bagagem .bag h3{font-size:1.3rem;margin:0}
+#bagagem .bag .dims{font-size:1.35rem;font-weight:700;color:var(--orange-dark);margin:10px 0 4px}
+#bagagem .bag svg{margin:4px auto 8px}
+@media(max-width:860px){#bagagem .bag-grid{grid-template-columns:1fr}}
+html:not([data-theme="dark"]) .sum-card>.sum-row:not(.sum-cols):nth-child(odd){background:#fff}
+html:not([data-theme="dark"]) .sum-card>.sum-row:not(.sum-cols):nth-child(even){background:#faf6ec}
+</style>
+<style>/* KNJ 2026-12-16: WhatsApp redondo na barra fixa, sem cobrir o menu */
+.knj-topbar nav a.knj-wa-round{flex:0 0 auto;width:34px;height:34px;min-height:34px;margin:0 0 0 6px;padding:0;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25);aspect-ratio:1}
+.knj-topbar nav a.knj-wa-round:hover{background:#25D366;color:#fff}
+.knj-topbar nav a.knj-wa-round svg{width:20px;height:20px;fill:#fff;display:block;flex:0 0 auto}
+@media(max-width:860px){.knj-topbar .knj-topbar-inner{padding-right:136px}.knj-topbar nav a.knj-wa-round{position:absolute;right:92px;top:50%;transform:translateY(-50%);z-index:66;margin:0}}
+</style>
+<style>/* KNJ 2026-12-16: alternancia no preto aprovada */
+html[data-theme="dark"] .cmp-row:nth-child(odd),html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(odd) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(odd),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(odd) td{background:#17171a}
+html[data-theme="dark"] .cmp-row:nth-child(even),html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) td,html[data-theme="dark"] .knj-fare tbody tr:nth-child(even) th,html[data-theme="dark"] .sum-card>.sum-row:not(.sum-cols):nth-child(even),html[data-theme="dark"] details[data-table]:not([data-chosen]) tbody tr:nth-child(even) td{background:#202026}
+</style>
+<style>/* KNJ 2026-12-16: cards de perfil de tarifa, padrao */
+.fare-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 16px}.fare-profile{border:1px solid var(--line);border-radius:14px;padding:16px 18px}.fare-profile h3{margin:0 0 8px}.fare-profile p{margin:0}
+html:not([data-theme="dark"]) .fare-profile:nth-child(odd){background:#fff}
+html:not([data-theme="dark"]) .fare-profile:nth-child(even){background:#faf6ec}
+html[data-theme="dark"] .fare-profile:nth-child(odd){background:#17171a}
+html[data-theme="dark"] .fare-profile:nth-child(even){background:#202026}
+</style>
+<style>/* KNJ 2026-12-16: WhatsApp menor e fora do menu rolavel */
+.knj-topbar nav a.knj-wa-round{width:30px!important;height:30px!important;min-height:30px!important}
+.knj-topbar nav a.knj-wa-round svg{width:17px!important;height:17px!important}
+.knj-topbar nav{min-width:0!important;overflow-x:auto!important}
+@media(max-width:860px){
+ .knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:140px!important;box-sizing:border-box!important}
+ .knj-topbar nav{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;justify-content:flex-start!important}
+ .knj-topbar nav a.knj-wa-round{position:absolute!important;right:96px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;z-index:66!important}
+}
+</style>
+<style>/* KNJ 2026-12-18: barra no celular sem cortar os rotulos das secoes; botao de topo menor, recuado e translucido, sem cobrir o texto */
+@media(max-width:860px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:132px!important}}
+@media(max-width:560px){.knj-topbar .knj-topbar-inner,.knj-topbar.has-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:118px!important}.knj-topbar-inner{padding-left:60px}.knj-topbar nav{gap:2px}.knj-topbar nav a{font-size:.66rem;letter-spacing:.03em;padding:8px 6px}.theme-btn{width:38px;height:38px;min-height:38px}.knj-topbar-more{right:52px}.knj-topbar nav a.knj-wa-round{right:82px!important}}
+.scroll-btn{width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
+<style>/* KNJ 2026-12-18: contraste dentro do card de voos - caixas dos trechos com fundo distinto do fundo do cartao nos temas claro e preto (antes ficavam na mesma cor do cartao, camufladas) */
+html:not([data-theme="dark"]) .return-leg{background:#fff}
+html[data-theme="dark"] .return-leg{background:#202026}
+</style>
+<style>
+main h2{color:var(--orange)}
+</style>
 </head>
-<body>
 <body>
 
 <button type="button" class="scroll-btn scroll-btn-up" id="scroll-top" aria-label="Voltar ao topo da página" title="Voltar ao topo da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5"/></svg></button><button type="button" class="scroll-btn scroll-btn-down" id="scroll-bottom" aria-label="Ir para o fim da página" title="Ir para o fim da página"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg></button>
@@ -541,11 +677,6 @@ html:not([data-theme="dark"]) .flight{background:#faf6ec}
  </div>
 </footer>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-J1JQECPL9C');
-</script><script>
 
 document.querySelectorAll("[data-carousel]").forEach(function(c){
  var track=c.querySelector(".track"),count=c.querySelector(".car-count"),total=track.children.length;
@@ -616,5 +747,64 @@ nav.addEventListener("scroll",function(){window.requestAnimationFrame(fit);},{pa
 window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();setTimeout(fit,300);})();
 </script><script>(function(){var bUp=document.getElementById("scroll-top"),bDown=document.getElementById("scroll-bottom");function goTopo(y){var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});}if(bUp){bUp.addEventListener("click",function(){goTopo(0);});}if(bDown){bDown.addEventListener("click",function(){goTopo(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));});}})();</script><script>(function(){var b=document.querySelector(".knj-topbar");if(!b)return;function set(){document.documentElement.style.setProperty("--knj-barh",b.offsetHeight+"px");}set();window.addEventListener("resize",set);window.addEventListener("load",set);})();</script>
 <a class="knj-wa-float" href="https://wa.me/5511994085822" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<style>/* KNJ PADRAO 2026-12-18 (tarde): texto sobre a imagem com contorno, barra no preto do site, setas duplas fixas, WhatsApp 28px acima das setas, menu em negrito, titulos laranja */
+html[data-theme="dark"]{--ink-soft:#ddd8cc;--ink-mute:#bdb8ac}
+.knj-topbar nav a{color:var(--ink);font-weight:700}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h1 em{color:#fff;font-weight:700;-webkit-text-stroke:2px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html[data-theme="dark"] .hero .brand,html[data-theme="dark"] .hero .sub{color:#fff;font-weight:700;-webkit-text-stroke:1px rgba(0,0,0,.92);text-shadow:0 0 7px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.55)}
+html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero h1 em{color:#16130e;font-weight:700;-webkit-text-stroke:2px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html:not([data-theme="dark"]) .hero .brand,html:not([data-theme="dark"]) .hero .sub{color:#16130e;font-weight:700;-webkit-text-stroke:1px rgba(255,255,255,.96);text-shadow:0 1px 10px rgba(255,255,255,.85),0 1px 2px rgba(255,255,255,.9)}
+html[data-theme="dark"] .knj-topbar{background:#000000}
+html:not([data-theme="dark"]) .knj-topbar{background:#EFE9DB}
+main h2,main h3{color:var(--orange)}
+.logo-choice-brand{color:var(--ink)}
+.logo-choice-brand span{color:var(--orange)}
+.scroll-btn{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;width:38px!important;height:38px!important;min-height:38px!important;right:10px!important;bottom:10px!important;opacity:.55;transition:opacity .25s ease}
+.scroll-btn svg{width:19px;height:19px}
+.scroll-btn:hover,.scroll-btn:focus-visible{opacity:1}
+.scroll-btn.scroll-btn-up{bottom:52px!important}
+.knj-scroll-pair{gap:4px}
+.knj-wa-float{position:fixed;right:15px;bottom:96px!important;z-index:71;width:28px;height:28px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.knj-wa-float svg{width:16px;height:16px;fill:#fff;display:block}
+.knj-wa-float:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:560px){.scroll-btn{right:8px!important;bottom:8px!important}.scroll-btn.scroll-btn-up{bottom:50px!important}.knj-wa-float{right:13px;bottom:94px!important}}
+@media(prefers-reduced-motion:reduce){.scroll-btn{transition:none}}
+</style>
+<style>/* KNJ PADRAO 2026-12-18 (tarde 2): titulo sobre a imagem sem contorno (escuro branco, claro preto, negrito), lampada sem circulo, logo fundido na barra escura, resumo legivel */
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] .hero h1 em,html[data-theme="dark"] .hero .brand,html[data-theme="dark"] .hero .sub{color:#fff;font-weight:700;-webkit-text-stroke:0;-webkit-text-stroke-width:0;text-shadow:none}
+html:not([data-theme="dark"]) .hero h1,html:not([data-theme="dark"]) .hero h1 em,html:not([data-theme="dark"]) .hero .brand,html:not([data-theme="dark"]) .hero .sub{color:#16130e;font-weight:700;-webkit-text-stroke:0;-webkit-text-stroke-width:0;text-shadow:none}
+.theme-btn{border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.theme-btn:hover{background:transparent!important}
+html[data-theme="dark"] .fixed-logo{background:#000!important}
+html[data-theme="dark"] .resumo{background:#17171a;color:var(--ink)}
+html:not([data-theme="dark"]) .resumo{background:#fff;color:var(--ink)}
+html[data-theme="dark"] .hero-list{background:#17171a}
+html:not([data-theme="dark"]) .hero-list{background:#fff}
+html[data-theme="dark"] .fact{background:#17171a;color:var(--ink)}
+html:not([data-theme="dark"]) .fact{background:#fff;color:var(--ink)}
+</style>
+<style>/* KNJ PADRAO 2026-12-18 (tarde 3): barra fixa de verdade, conteudo abaixo da barra */
+.knj-topbar{position:fixed!important;top:0!important;left:0!important;right:0!important}
+body{padding-top:var(--knj-barh,59px)}
+html{scroll-padding-top:calc(var(--knj-barh,59px) + 14px)}
+</style>
+<style>/* KNJ PADRAO 2026-12-18 (correcao barra-lampada): logo e lampada DENTRO da barra, no fluxo — sem camadas fixed separadas, sem padding de reserva */
+.knj-topbar .knj-topbar-inner{display:flex!important;position:relative;padding:6px 14px!important;flex-wrap:nowrap!important}
+.knj-topbar-inner nav{flex:1 1 auto!important;min-width:0!important}
+.knj-topbar-inner .knj-topbar-brand{flex:0 0 auto}
+.knj-topbar.has-more .knj-topbar-inner,.knj-topbar.no-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:14px!important}
+.knj-topbar-inner .fixed-logo{position:static!important;flex:0 0 auto!important;width:46px!important;height:46px!important;box-shadow:none!important}
+.knj-topbar-inner .theme-btn{position:static!important;flex:0 0 auto!important;width:46px!important;height:46px!important;min-height:46px!important;border:none!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.knj-topbar-inner .knj-topbar-more{right:68px!important;top:50%!important;transform:translateY(-50%)!important}
+.knj-topbar.has-more nav{padding-right:34px}
+.knj-topbar .knj-topbar-more{background:#000!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--orange)!important;width:28px!important;height:44px!important}
+html:not([data-theme="dark"]) .knj-topbar .knj-topbar-more{background:#EFE9DB!important}
+@media(max-width:560px){
+.knj-topbar .knj-topbar-inner{padding:5px 10px!important}
+.knj-topbar.has-more .knj-topbar-inner,.knj-topbar.no-more .knj-topbar-inner,.knj-topbar:not(.no-more) .knj-topbar-inner{padding-right:10px!important}
+.knj-topbar-inner .theme-btn{width:38px!important;height:38px!important;min-height:38px!important}
+.knj-topbar-inner .knj-topbar-more{right:54px!important}
+}
+</style>
 </body>
 </html>
