@@ -55,21 +55,25 @@ window.KNJ_AVALIACOES_GOOGLE = [
   {
     "autor": "Gabriela Lopes",
     "estrelas": 5,
+    "foto": "https://lh3.googleusercontent.com/a-/ALV-UjWmnMUYbiSYCBqRH6E2N35B8cJpHc8VKGBwb_ADnMPtl1nCYP_gfw=w72-h72-p-rp-mo-ba12-br100",
     "texto": "Tivemos uma experiência excelente com a KNJ TUR. O Kenji nos auxiliou em absolutamente todos os detalhes da viagem, sempre com muita atenção, suporte e agilidade. Mesmo diante de imprevistos, bastava uma mensagem para tudo ser resolvido rapidamente. O atendimento foi extremamente humano, personalizado e nos trouxe muita segurança antes e durante toda a viagem…"
   },
   {
     "autor": "Murilo Camargo",
     "estrelas": 5,
+    "foto": "https://lh3.googleusercontent.com/a-/ALV-UjWWbD1CvnX3_YJDIjKQLV_3k4yx8RfsYn4yIk_avkBws573VqXVtw=w72-h72-p-rp-mo-ba12-br100",
     "texto": "Recebi um excelente atendimento, rápido, prático e com todas as informações que eu precisava. Passagens aéreas, reservas de hotel, dicas de cada destino…"
   },
   {
     "autor": "Kaio Oliveira",
     "estrelas": 5,
+    "foto": "https://lh3.googleusercontent.com/a-/ALV-UjWPvSSn83wxX_2AUv6ns8HdvnDfrO4FhrwnTGyukxFGI-IndVJ0=w72-h72-p-rp-mo-br100",
     "texto": "Kenji é um excelente profissional: entende exatamente o que você precisa e se dedica a encontrar as melhores opções de roteiros e acomodações."
   },
   {
     "autor": "Eduardo Bergamo",
     "estrelas": 5,
+    "foto": "https://lh3.googleusercontent.com/a-/ALV-UjXKeFR87PvS0ojTyvR2Ua-5AcUIb6FhfZkZ3hqWnpAuAElYX5Iytw=w72-h72-p-rp-mo-ba12-br100",
     "texto": "Falei diretamente com o Kenji que me orientou em diversos detalhes para o agendamento e preparação. Agência excelente e atendimento impecável."
   }
 ];
