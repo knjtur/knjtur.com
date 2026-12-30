@@ -53,6 +53,12 @@
    ============================================================================ */
 window.KNJ_AVALIACOES_GOOGLE = [
   {
+    "autor": "Juliana de Canopo",
+    "estrelas": 5,
+    "foto": "https://lh3.googleusercontent.com/a-/ALV-UjXR04CpxraikEACAZCeOljF4CdarUeWv609uKsJqchEqzyHk45n=w72-h72-p-rp-mo-br100",
+    "texto": "Foi ótimo o Kenji é extremamente atencioso, me ajudou em cada detalhe sempre buscando o melhor custo benefício e nossa viagem foi simplesmente incrível ❤️"
+  },
+  {
     "autor": "Gabriela Lopes",
     "estrelas": 5,
     "foto": "https://lh3.googleusercontent.com/a-/ALV-UjWmnMUYbiSYCBqRH6E2N35B8cJpHc8VKGBwb_ADnMPtl1nCYP_gfw=w72-h72-p-rp-mo-ba12-br100",
