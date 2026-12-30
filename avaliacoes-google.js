@@ -11,9 +11,20 @@
      {
        "autor":    "Nome Sobrenome",   // nome exatamente como está no Google
        "estrelas": 5,                  // nota de 1 a 5 (número, sem aspas)
-       "texto":    "Texto da avaliação, exatamente como publicado no Google."
+       "texto":    "Texto da avaliação, exatamente como publicado no Google.",
+       "foto":     "https://..."       // OPCIONAL: URL da foto de perfil do
+                                       // autor no Google (ver abaixo)
      }
-   - As iniciais do avatar são geradas automaticamente a partir do nome.
+   - As iniciais do avatar são geradas automaticamente a partir do nome
+     e aparecem quando o registro NÃO tem "foto" (ou se a foto falhar
+     ao carregar — a página troca sozinha para as iniciais).
+   - FOTO: só preencher "foto" com a URL REAL da foto de perfil daquele
+     autor no Google, confirmada numa fonte do próprio Google (ex.:
+     campo photoUri das authorAttributions na API Places, ou a foto
+     exibida ao lado da avaliação no perfil da empresa no Google).
+     Foto não confirmada NÃO entra: sem certeza, omitir o campo e a
+     avaliação fica com as iniciais. Nunca usar foto de banco de
+     imagens nem de outra pessoa.
    - A ordem da lista é a ordem na página: a PRIMEIRA avaliação da lista
      é a primeira exibida. Avaliação nova entra no TOPO da lista.
    - Não inventar avaliação, nome, nota nem texto: só entra o que estiver
@@ -23,7 +34,9 @@
 
    COMO ADICIONAR UMA AVALIAÇÃO NOVA (passo a passo):
      1. Abrir o perfil da KNJ TUR no Google e copiar nome, nota e texto
-        da avaliação nova, exatamente como publicados.
+        da avaliação nova, exatamente como publicados. Se a foto de
+        perfil do autor puder ser confirmada no Google, copiar também
+        a URL dela para o campo "foto"; se não puder, omitir o campo.
      2. Abrir este arquivo (avaliacoes-google.js) e inserir um objeto novo
         logo depois da linha "window.KNJ_AVALIACOES_GOOGLE = [", seguindo
         o formato acima, com vírgula no fim do objeto.
