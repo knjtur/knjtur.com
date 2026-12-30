@@ -1068,5 +1068,15 @@ html:not([data-theme="dark"]) .knj-topbar .knj-topbar-more{background:#EFE9DB!im
 .knj-topbar-inner .knj-topbar-more{right:54px!important}
 }
 </style>
+<style>
+/* KNJ 2026-12-30: quadro de resumo no padrao aprovado das paginas de aereo (quadro unico continuo, compacto, centralizado, sem sobra de fundo, fundo solido legivel nos dois temas) */
+.hero-list{list-style:none;margin:18px auto 0;padding:12px 20px;width:fit-content;max-width:min(520px,100%);display:grid;gap:0;text-align:left;border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+.hero-list li{background:transparent;border:0;border-radius:0;padding:5px 0;line-height:1.5;color:var(--ink-soft);white-space:nowrap}
+.hero-list li + li{border-top:1px solid var(--line)}
+.hero-list li b{color:var(--ink)}
+html[data-theme="dark"] .hero-list{background:#17171a}
+html:not([data-theme="dark"]) .hero-list{background:#fff}
+@media(max-width:560px){.hero-list{width:fit-content;max-width:100%;padding:10px 16px}.hero-list li{white-space:normal}}
+</style>
 </body>
 </html>
