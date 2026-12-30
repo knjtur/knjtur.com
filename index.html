@@ -291,24 +291,6 @@ section .lead{margin-left:auto;margin-right:auto}
 .reviews-dark .google-pill small{color:rgba(255,255,255,.62)}
 .reviews-dark .btn-ghost{color:#FFFFFF;border-color:rgba(255,255,255,.35)}
 .reviews-dark .btn-ghost:hover{border-color:var(--orange)}
-/* Fundo preto também dentro do widget do Google (Elfsight) */
-.reviews-dark .elfsight-wrap{background:#000000!important;border-radius:28px}
-.reviews-dark .elfsight-wrap,
-.reviews-dark .elfsight-wrap>div,
-.reviews-dark [class*="elfsight-app"],
-.reviews-dark .es-widget-container,
-.reviews-dark [class*="WidgetBackground__Wrapper"],
-.reviews-dark [class*="WidgetBackground"],
-.reviews-dark [class*="eapps-google-reviews"]{background:#000000!important;background-color:#000000!important;color:#FFFFFF!important}
-.reviews-dark .elfsight-wrap iframe{background:#000000!important}
-.reviews-dark [class*="ReviewCard"],
-.reviews-dark [class*="review-card"],
-.reviews-dark .es-review-card,
-.reviews-dark [class*="Card__Container"],
-.reviews-dark [class*="Slide__"]{background:#111111!important;background-color:#111111!important;border-color:#2A2A2A!important;color:#FFFFFF!important}
-.reviews-dark .elfsight-wrap p,
-.reviews-dark .elfsight-wrap span,
-.reviews-dark .elfsight-wrap div{border-color:rgba(255,255,255,.14)}
 /* Paginas setorizadas: cada setor abre sozinho, como no site antigo */
 .page{display:none}
 .page.active{display:block}
@@ -561,27 +543,6 @@ html[data-theme="light"] .google-pill .stars,html[data-theme="light"] .tcard .st
 html[data-theme="light"] .gsrc .gdot{border:1px solid var(--line)}
 html[data-theme="light"] .avatar{color:#8F4D00}
 html[data-theme="light"] .avatar-photo{box-shadow:0 6px 18px rgba(80,58,25,.25)}
-/* widget de terceiro (Elfsight): espelho do que o site já força no
-   preto. Conferir ao vivo antes de publicar — o miolo é deles. */
-html[data-theme="light"] .reviews-dark .elfsight-wrap{background:var(--bg)!important}
-html[data-theme="light"] .reviews-dark .elfsight-wrap,
-html[data-theme="light"] .reviews-dark .elfsight-wrap>div,
-html[data-theme="light"] .reviews-dark [class*="elfsight-app"],
-html[data-theme="light"] .reviews-dark .es-widget-container,
-html[data-theme="light"] .reviews-dark [class*="WidgetBackground__Wrapper"],
-html[data-theme="light"] .reviews-dark [class*="WidgetBackground"],
-html[data-theme="light"] .reviews-dark [class*="eapps-google-reviews"]{background:var(--bg)!important;background-color:var(--bg)!important;color:var(--ink)!important}
-html[data-theme="light"] .reviews-dark .elfsight-wrap iframe{background:var(--bg)!important}
-html[data-theme="light"] .reviews-dark [class*="ReviewCard"],
-html[data-theme="light"] .reviews-dark [class*="review-card"],
-html[data-theme="light"] .reviews-dark .es-review-card,
-html[data-theme="light"] .reviews-dark [class*="Card__Container"],
-html[data-theme="light"] .reviews-dark [class*="Slide__"]{background:#FFFDF8!important;background-color:#FFFDF8!important;border-color:var(--line)!important;color:var(--ink)!important}
-html[data-theme="light"] .reviews-dark .elfsight-wrap p{color:var(--ink-2)!important}
-html[data-theme="light"] .reviews-dark .elfsight-wrap p,
-html[data-theme="light"] .reviews-dark .elfsight-wrap span,
-html[data-theme="light"] .reviews-dark .elfsight-wrap div{border-color:var(--line)}
-
 /* ---------------- blog, Blog e Notícias, FAQ, artigo ---------------- */
 html[data-theme="light"] .insta{background:var(--bg-soft);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 html[data-theme="light"] .insta h2{color:var(--ink)}
@@ -1103,11 +1064,62 @@ header .brand .bsub{display:block;white-space:nowrap;margin-top:6px;line-height:
         <span class="go">Ver no Google ↗</span>
       </a>
     </div>
-    <!-- Elfsight Google Reviews | Avaliações ao vivo do perfil da KNJ TUR no Google -->
-    <div class="elfsight-wrap" style="margin-top:44px;background:#000000">
-      <script src="https://elfsightcdn.com/platform.js" async></script>
-      <div class="elfsight-app-d2a76b72-90fb-4869-b02e-698662fef911" data-elfsight-app-lazy></div>
-    </div>
+    <!-- Avaliações do Google: seção própria da KNJ (sem widget de terceiros).
+         Os dados ficam em avaliacoes-google.js — para atualizar, editar só lá. -->
+    <div class="tgrid" id="avaliacoes-google"></div>
+    <script src="avaliacoes-google.js"></script>
+    <script>
+    (function(){
+      var lista = window.KNJ_AVALIACOES_GOOGLE || [];
+      var grade = document.getElementById('avaliacoes-google');
+      if(!grade) return;
+      function iniciais(nome){
+        var p = nome.trim().split(/\s+/);
+        return (p[0].charAt(0) + (p.length > 1 ? p[p.length-1].charAt(0) : '')).toUpperCase();
+      }
+      lista.forEach(function(av){
+        var n = Math.max(1, Math.min(5, parseInt(av.estrelas, 10) || 5));
+        var card = document.createElement('article');
+        card.className = 'tcard reveal';
+        var head = document.createElement('div');
+        head.className = 'thead';
+        var stars = document.createElement('span');
+        stars.className = 'stars';
+        stars.setAttribute('aria-label', n + ' de 5 estrelas');
+        stars.textContent = '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+        var gsrc = document.createElement('span');
+        gsrc.className = 'gsrc';
+        var gdot = document.createElement('span');
+        gdot.className = 'gdot';
+        gdot.textContent = 'G';
+        gsrc.appendChild(gdot);
+        gsrc.appendChild(document.createTextNode('Google'));
+        head.appendChild(stars);
+        head.appendChild(gsrc);
+        var quote = document.createElement('blockquote');
+        quote.textContent = '“' + av.texto + '”';
+        var who = document.createElement('div');
+        who.className = 'twho';
+        var avatar = document.createElement('span');
+        avatar.className = 'avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = iniciais(av.autor);
+        var idbox = document.createElement('div');
+        var b = document.createElement('b');
+        b.textContent = av.autor;
+        var small = document.createElement('small');
+        small.textContent = 'Avaliação no Google';
+        idbox.appendChild(b);
+        idbox.appendChild(small);
+        who.appendChild(avatar);
+        who.appendChild(idbox);
+        card.appendChild(head);
+        card.appendChild(quote);
+        card.appendChild(who);
+        grade.appendChild(card);
+      });
+    })();
+    </script>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px">
       <a class="btn btn-ghost" href="https://www.google.com/search?q=KNJ+TUR+Indaiatuba" target="_blank" rel="noopener">Ver todas no Google →</a>
       <a class="btn btn-ghost" href="https://www.google.com/search?q=KNJ+TUR+Indaiatuba" target="_blank" rel="noopener">Avaliar no Google ↗</a>

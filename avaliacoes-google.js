@@ -1,0 +1,62 @@
+/* ============================================================================
+   KNJ TUR — Avaliações do Google exibidas na página inicial do site
+   ----------------------------------------------------------------------------
+   Este é o ÚNICO arquivo que guarda as avaliações mostradas na seção
+   "Histórias que Começaram Conosco" (index.html, seção .reviews-dark).
+   A página lê esta lista e monta os cartões sozinha. Para atualizar a
+   seção NÃO é preciso mexer no index.html: basta editar este arquivo,
+   commitar e dar push no repositório knjtur/knjtur.com.
+
+   FORMATO DE CADA REGISTRO (um objeto por avaliação):
+     {
+       "autor":    "Nome Sobrenome",   // nome exatamente como está no Google
+       "estrelas": 5,                  // nota de 1 a 5 (número, sem aspas)
+       "texto":    "Texto da avaliação, exatamente como publicado no Google."
+     }
+   - As iniciais do avatar são geradas automaticamente a partir do nome.
+   - A ordem da lista é a ordem na página: a PRIMEIRA avaliação da lista
+     é a primeira exibida. Avaliação nova entra no TOPO da lista.
+   - Não inventar avaliação, nome, nota nem texto: só entra o que estiver
+     publicado de verdade no perfil da KNJ TUR no Google.
+   - Textos muito longos podem ser cortados no fim com "…" (como o Google
+     faz na prévia), nunca reescritos.
+
+   COMO ADICIONAR UMA AVALIAÇÃO NOVA (passo a passo):
+     1. Abrir o perfil da KNJ TUR no Google e copiar nome, nota e texto
+        da avaliação nova, exatamente como publicados.
+     2. Abrir este arquivo (avaliacoes-google.js) e inserir um objeto novo
+        logo depois da linha "window.KNJ_AVALIACOES_GOOGLE = [", seguindo
+        o formato acima, com vírgula no fim do objeto.
+     3. Conferir a sintaxe: cada objeto entre { } e separado por vírgula;
+        textos entre aspas duplas, sem aspas duplas dentro do texto.
+     4. Salvar, commitar e dar push na branch main do repositório
+        knjtur/knjtur.com. O GitHub Pages publica sozinho em ~1-2 minutos.
+     5. Conferir no ar: https://www.knjtur.com (a seção fica na página
+        inicial, abaixo de "Histórias que Começaram Conosco").
+   Observação: a atualização NÃO é automática em tempo real. Ela acontece
+   quando alguém (ou a rotina periódica de conferência) repete os passos
+   acima. O total "32 avaliações" da pílula acima dos cartões é texto do
+   index.html e só muda editando lá.
+   ============================================================================ */
+window.KNJ_AVALIACOES_GOOGLE = [
+  {
+    "autor": "Gabriela Lopes",
+    "estrelas": 5,
+    "texto": "Tivemos uma experiência excelente com a KNJ TUR. O Kenji nos auxiliou em absolutamente todos os detalhes da viagem, sempre com muita atenção, suporte e agilidade. Mesmo diante de imprevistos, bastava uma mensagem para tudo ser resolvido rapidamente. O atendimento foi extremamente humano, personalizado e nos trouxe muita segurança antes e durante toda a viagem…"
+  },
+  {
+    "autor": "Murilo Camargo",
+    "estrelas": 5,
+    "texto": "Recebi um excelente atendimento, rápido, prático e com todas as informações que eu precisava. Passagens aéreas, reservas de hotel, dicas de cada destino…"
+  },
+  {
+    "autor": "Kaio Oliveira",
+    "estrelas": 5,
+    "texto": "Kenji é um excelente profissional: entende exatamente o que você precisa e se dedica a encontrar as melhores opções de roteiros e acomodações."
+  },
+  {
+    "autor": "Eduardo Bergamo",
+    "estrelas": 5,
+    "texto": "Falei diretamente com o Kenji que me orientou em diversos detalhes para o agendamento e preparação. Agência excelente e atendimento impecável."
+  }
+];
