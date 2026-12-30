@@ -805,7 +805,7 @@ html:not([data-theme="dark"]) .voo-grid.alt .voo-card{background:#faf6ec}
  </div>
 </div>
 
-<div class="knj-topbar"><div class="knj-topbar-inner"><button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-latam">LATAM</a><a href="#opcao-american">American</a><a href="#opcao-delta">Delta</a><a href="#opcao-united">United</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a></nav><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button></div></div>
+<div class="knj-topbar"><div class="knj-topbar-inner"><button type="button" class="fixed-logo" id="logo-btn" aria-haspopup="dialog" aria-controls="logo-choice" aria-label="KNJ TUR: escolher Instagram ou site" title="KNJ TUR — Instagram ou site"><img src="/logo-knj.png" alt="KNJ TUR" /></button><span class="knj-topbar-brand">KNJ <span>TUR</span>&reg;<small>Agência de Turismo</small></span><nav aria-label="Seções do orçamento"><a href="#periodo">Período</a><a href="#voos">Voos</a><a href="#opcao-latam">LATAM</a><a href="#bagagem">Bagagem</a><a href="#valores">Condições de pagamento</a></nav><button type="button" class="knj-topbar-more" aria-label="Ver mais seções" title="Arraste para ver mais"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="theme-btn" id="theme-btn" aria-pressed="true" aria-label="Mudar para fundo claro" title="Fundo claro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="lamp-rays"><path d="M12 1.6v1.8M4.5 4.5l1.3 1.3M19.5 4.5l-1.3 1.3M1.8 11h1.8M20.4 11h1.8"/></g><path class="lamp-glass" d="M12 5.2a5 5 0 0 1 2.9 9.1c-.55.4-.9.9-.9 1.6v.6h-4v-.6c0-.7-.35-1.2-.9-1.6A5 5 0 0 1 12 5.2Z"/><path class="lamp-base" d="M10.1 18.9h3.8M10.7 21.1h2.6"/></svg></button></div></div>
 <script>
 (function(){var bar=document.querySelector(".knj-topbar");if(!bar)return;var nav=bar.querySelector("nav"),btn=bar.querySelector(".knj-topbar-more");if(!nav||!btn)return;
 function fit(){var max=nav.scrollWidth-nav.clientWidth;var scrollable=max>4;var end=scrollable&&nav.scrollLeft>=max-4;bar.classList.toggle("has-more",scrollable);bar.classList.toggle("no-more",!scrollable);bar.classList.toggle("at-end",end);btn.setAttribute("aria-label",end?"Voltar ao inicio das secoes":"Ver mais secoes");}
@@ -822,7 +822,7 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
   <p class="client">Cliente: <b>Erika</b></p>
   <p class="client passenger">Passageira: <b>Akina Kitazawa</b></p>
   <ul class="hero-list">
-   <li><b>Origem:</b> Nova York (JFK/EWR)</li>
+   <li><b>Origem:</b> Nova York (JFK)</li>
    <li><b>Destino:</b> São Paulo/Guarulhos</li>
    <li><b>Ida:</b> quinta-feira, 15/04/2027</li>
    <li><b>Volta:</b> quarta-feira, 21/04/2027</li>
@@ -841,13 +841,10 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
     <th scope="col">Parcelamento</th>
    </tr></thead>
    <tbody>
-     <tr><td><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="Logo LATAM" loading="lazy"><b>LATAM</b></td><td><b class="total">R$ 7.837,53</b><span>por passageiro</span></td><td><span class="parc">4x sem juros</span></td></tr>
-     <tr><td><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American" loading="lazy"><b>American</b></td><td><b class="total">R$ 7.858,30</b><span>por passageiro</span></td><td><span class="parc">6x sem juros</span></td></tr>
-     <tr><td><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta" loading="lazy"><b>Delta</b></td><td><b class="total">R$ 7.981,77</b><span>por passageiro</span></td><td><span class="parc">6x sem juros</span></td></tr>
-     <tr><td><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United" loading="lazy"><b>United</b></td><td><b class="total">R$ 8.228,68</b><span>por passageiro</span></td><td><span class="parc">5x sem juros</span></td></tr>
+     <tr><td><img class="fare-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt="Logo LATAM" loading="lazy"><b>LATAM</b></td><td><b class="total">R$ 7.717,13</b><span>por passageiro</span></td><td><span class="parc">4x sem juros</span></td></tr>
    </tbody>
   </table>
- </div>
+ </div><p class="knj-fare-diff" style="margin:14px 2px 0;font-size:1rem;line-height:1.55"><b>Atualização em relação ao primeiro orçamento:</b> o total LATAM passou de <b>R$ 7.837,53</b> para <b>R$ 7.717,13</b> por passageiro — redução de <b>R$ 120,40</b>.<br>Tarifa R$ 6.747,48 · Taxa de embarque R$ 497,33 · Taxa DU R$ 472,32 · Total R$ 7.717,13 por passageiro.</p>
  <p class="knj-fare-hint" aria-hidden="true">Arraste para o lado <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f88800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h16M14 6l6 6-6 6"/></svg></p>
 </div>
 </section>
@@ -894,96 +891,24 @@ window.addEventListener("resize",fit);window.addEventListener("load",fit);fit();
 </ul>
 </article>
 </div>
-<div class="knj-opcao-div">Opção 2</div>
-<div class="voo-grid alt" id="opcao-american">
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Ida</span></div>
-<h3>Quinta-feira, 15/04/2027</h3>
-<p class="voo-route"><b>20h20</b> JFK Nova York → <b>06h55 · 16/04</b> GRU São Paulo/Guarulhos</p>
-<ul class="voo-list">
-<li><b>American 951</b> · JFK Nova York <b>20h20</b> → GRU São Paulo/Guarulhos <b>06h55 · 16/04</b> · Direto · duração de 9h35</li>
-<li><b>Classe econômica (MC)</b> · 1 bagagem despachada incluída</li>
-</ul>
-</article>
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt="Logo American"><span class="voo-dir">Volta</span></div>
-<h3>Quarta-feira, 21/04/2027</h3>
-<p class="voo-route"><b>22h30</b> GRU São Paulo/Guarulhos → <b>07h10 · 22/04</b> JFK Nova York</p>
-<ul class="voo-list">
-<li><b>American 950</b> · GRU São Paulo/Guarulhos <b>22h30</b> → JFK Nova York <b>07h10 · 22/04</b> · Direto · duração de 9h40</li>
-</ul>
-</article>
-</div>
-<div class="knj-opcao-div">Opção 3</div>
-<div class="voo-grid" id="opcao-delta">
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Ida</span></div>
-<h3>Quinta-feira, 15/04/2027</h3>
-<p class="voo-route"><b>21h45</b> JFK Nova York → <b>08h50 · 16/04</b> GRU São Paulo/Guarulhos</p>
-<ul class="voo-list">
-<li><b>Delta 227</b> · JFK Nova York <b>21h45</b> → GRU São Paulo/Guarulhos <b>08h50 · 16/04</b> · Direto · duração de 9h05</li>
-<li><b>Classe econômica (MAI)</b> · 1 bagagem despachada incluída</li>
-</ul>
-</article>
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt="Logo Delta"><span class="voo-dir">Volta</span></div>
-<h3>Quarta-feira, 21/04/2027</h3>
-<p class="voo-route"><b>20h30</b> GRU São Paulo/Guarulhos → <b>05h26 · 22/04</b> JFK Nova York</p>
-<ul class="voo-list">
-<li><b>Delta 226</b> · GRU São Paulo/Guarulhos <b>20h30</b> → JFK Nova York <b>05h26 · 22/04</b> · Direto · duração de 10h56</li>
-</ul>
-</article>
-</div>
-<div class="knj-opcao-div">Opção 4</div>
-<div class="voo-grid alt" id="opcao-united">
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Ida</span></div>
-<h3>Quinta-feira, 15/04/2027</h3>
-<p class="voo-route"><b>20h30</b> EWR Newark → <b>07h10 · 16/04</b> GRU São Paulo/Guarulhos</p>
-<ul class="voo-list">
-<li><b>United 149</b> · EWR Newark <b>20h30</b> → GRU São Paulo/Guarulhos <b>07h10 · 16/04</b> · Direto · duração de 8h40</li>
-<li><b>Classe econômica (ECO)</b> · 1 bagagem despachada incluída</li>
-</ul>
-</article>
-<article class="voo-card">
-<div class="voo-top"><img src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt="Logo United"><span class="voo-dir">Volta</span></div>
-<h3>Quarta-feira, 21/04/2027</h3>
-<p class="voo-route"><b>21h00</b> GRU São Paulo/Guarulhos → <b>05h35 · 22/04</b> EWR Newark</p>
-<ul class="voo-list">
-<li><b>United 148</b> · GRU São Paulo/Guarulhos <b>21h00</b> → EWR Newark <b>05h35 · 22/04</b> · Direto · duração de 10h35</li>
-</ul>
-</article>
-</div>
 </section>
 
 <section id="bagagem">
  <div class="sec-head"><h2>Bagagem</h2>
-<p><b>Bagagem despachada:</b> 1 incluída nas quatro opções, já dentro do valor total de cada opção</p></div>
+<p><b>Bagagem despachada:</b> 1 incluída, já dentro do valor total</p></div>
  <div class="bag-grid">
 <article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
 <h3>LATAM</h3>
 <p><b>Bagagem de mão:</b> até 55 × 35 × 25 cm, incluindo alças e rodinhas</p>
 <p><b>Bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
-<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
-<h3>American</h3>
-<p><b>Bagagem de mão:</b> até 56 × 36 × 23 cm, incluindo alças e rodinhas</p>
-<p><b>Bagagem despachada:</b> até 158 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
-<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
-<h3>Delta</h3>
-<p><b>Bagagem de mão:</b> até 56 × 35 × 23 cm, incluindo alças e rodinhas</p>
-<p><b>Bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
-<article class="bag"><svg width="96" height="116" viewBox="0 0 86 104" aria-hidden="true"><rect x="30" y="4" width="26" height="18" rx="6" fill="none" stroke="#4a453c" stroke-width="3"/><rect x="14" y="24" width="58" height="66" rx="9" fill="#f88800"/><line x1="30" y1="24" x2="30" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><line x1="56" y1="24" x2="56" y2="90" stroke="#16130e" stroke-width="3" opacity=".35"/><circle cx="26" cy="97" r="5" fill="#16130e"/><circle cx="60" cy="97" r="5" fill="#16130e"/></svg>
-<h3>United</h3>
-<p><b>Bagagem de mão:</b> até 56 × 35 × 22 cm, incluindo alças e rodinhas</p>
-<p><b>Bagagem despachada:</b> até 157 cm na soma das medidas (comprimento + largura + altura) e até 23 kg</p></article>
 </div>
-<p class="bag-src">Medidas máximas conforme as páginas oficiais de bagagem de cada companhia.</p>
+<p class="bag-src">Medidas máximas conforme a página oficial de bagagem da LATAM.</p>
 </section>
 
 <section id="valores">
 <div class="sec-head"><h2>Condições de pagamento</h2></div>
 <div class="panel knj-fare-card">
- <ul class="sec-list"><li>Somente passagens aéreas</li><li><b>Pagamento:</b> em reais (R$), pelo valor total de cada opção</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt=""><b>LATAM:</b> até 4x sem juros nos cartões Visa, Master, Amex, Diners e Elo · cartão LATAM Itaú em até 10x sem juros · parcela mínima de 70,00 · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/AA.png" alt=""><b>American:</b> até 6x sem juros nos cartões Visa, Master, Amex e Diners · sem parcela mínima · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/DL.png" alt=""><b>Delta:</b> até 6x sem juros nos cartões Visa, Master, Amex e Diners · parcela mínima de US$ 300,00 · duas formas de pagamento · parcelamento válido somente para cartões de pessoa física emitidos no Brasil</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/UA.png" alt=""><b>United:</b> até 5x sem juros nos cartões Visa, Master, Amex, Diners e Elo · parcela mínima de US$ 50,00 · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><b>Taxas:</b> todas as taxas são cobradas na primeira parcela</li><li><b>Câmbio:</b> valores orçados em reais, no câmbio do dólar a 5,7691 (US$ 1 = R$ 5,7691)</li></ul>
+ <ul class="sec-list"><li>Somente passagens aéreas</li><li><b>Pagamento:</b> em reais (R$), pelo valor total</li><li><img class="seg-logo" src="https://www.gstatic.com/flights/airline_logos/70px/LA.png" alt=""><b>LATAM:</b> até 4x sem juros nos cartões Visa, Master, Amex, Diners e Elo · cartão LATAM Itaú em até 10x sem juros · parcela mínima de R$ 70,00 · duas formas de pagamento · somente cartões de pessoa física emitidos no Brasil</li><li><b>Taxas:</b> todas as taxas são cobradas na primeira parcela</li></ul>
 </div>
 <p class="knj-aviso-valores">Os valores apresentados são orçados e estão sujeitos a alterações.</p>
 </section>
